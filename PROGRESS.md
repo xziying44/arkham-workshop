@@ -21,6 +21,19 @@
   条目合并进 cache-seed 后全量验收，升级卡无一达标（137 反跌 0.95→0.63），
   且破坏约 22 张已过线卡（最低 0.85）——证实解码路线不可行，已回滚至 2 条基线。
 
+## 阶段三（UI 重构）进度
+
+- **骨架完成（2026-06-12）**：spec/plan 见 docs/superpowers/{specs,plans}/2026-06-12-phase2-*。
+  - arkham-core：工作区/文件树/CRUD/配置/最近项目（5 单测）；
+  - src-tauri：Tauri 2 壳 + 18 命令（工作区/文件/卡图/配置），渲染单例 Pipeline，
+    vendor RPATH 链接验证通过；
+  - app/：React 18 + antd5 骨架——首页（最近项目/打开目录）、工作区侧边栏、
+    三栏主编辑器（文件树/配置驱动表单/debounce 预览），语言包与卡型配置
+    从旧前端原样迁移；pnpm build 通过。
+  - 渲染回归：154/154 保持绿；全量测试 38 通过。
+- 待办：GUI 交互冒烟需有显示器环境（用户侧 `pnpm --dir app tauri dev`）；
+  复杂表单控件（class-selector/富文本工具栏）、DeckBuilder、内容包随后续任务。
+
 ## 里程碑
 
 | 里程碑 | 状态 |
