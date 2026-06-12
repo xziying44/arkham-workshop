@@ -1,0 +1,23 @@
+[package]
+name = "arkham-workshop-app"
+version = "0.1.0"
+edition = "2021"
+description = "阿卡姆印牌姬（Tauri 2 重构版）"
+
+[lib]
+name = "arkham_workshop_app"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+base64 = { workspace = true }
+image = { workspace = true }
+arkham-core = { path = "../crates/arkham-core" }
+arkham-render = { path = "../crates/arkham-render" }

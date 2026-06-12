@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/arkham-render", "crates/arkham-cli", "crates/arkham-core"]
+members = ["crates/arkham-render", "crates/arkham-cli", "crates/arkham-core", "src-tauri"]
 resolver = "2"
 
 [workspace.dependencies]
