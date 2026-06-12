@@ -29,7 +29,7 @@ pub struct Card {
     pub width: i64,
     pub height: i64,
     /// RGBA 画布（Card.__init__ 创建全透明底）
-    pub image: RgbaImage,
+    pub image: PilImage,
     pub card_type: String,
     pub card_class: String,
     pub is_back: bool,
@@ -44,7 +44,10 @@ impl Card {
         Self {
             width,
             height,
-            image: RgbaImage::new(width as u32, height as u32),
+            image: PilImage {
+                mode: ImageMode::Rgba,
+                pixels: RgbaImage::new(width as u32, height as u32),
+            },
             card_type: card_type.to_string(),
             card_class: card_class.to_string(),
             is_back,
@@ -61,7 +64,7 @@ impl Card {
         Self {
             width: w as i64,
             height: h as i64,
-            image,
+            image: PilImage { mode: ImageMode::Rgba, pixels: image },
             card_type: "纯图片".to_string(),
             card_class: "default".to_string(),
             is_back: false,
@@ -152,8 +155,8 @@ impl Card {
             img = Self::extend_image_right(&img, extension);
         }
         match img.mode {
-            ImageMode::Rgba => paste_masked(&mut self.image, &img.pixels, region[0], region[1]),
-            ImageMode::Rgb => paste_overwrite(&mut self.image, &img.pixels, region[0], region[1]),
+            ImageMode::Rgba => paste_masked(&mut self.image.pixels, &img.pixels, region[0], region[1]),
+            ImageMode::Rgb => paste_overwrite(&mut self.image.pixels, &img.pixels, region[0], region[1]),
         }
     }
 
@@ -224,8 +227,8 @@ impl Card {
 
         // 6. 粘贴
         match processed.mode {
-            ImageMode::Rgba => paste_masked(&mut self.image, &processed.pixels, paste_x, paste_y),
-            ImageMode::Rgb => paste_overwrite(&mut self.image, &processed.pixels, paste_x, paste_y),
+            ImageMode::Rgba => paste_masked(&mut self.image.pixels, &processed.pixels, paste_x, paste_y),
+            ImageMode::Rgb => paste_overwrite(&mut self.image.pixels, &processed.pixels, paste_x, paste_y),
         }
     }
 
@@ -259,7 +262,7 @@ impl Card {
         let mut mask = GrayImage::new(mask_size, mask_size);
         draw_ellipse_fill_gray(&mut mask, 0, 0, mask_size as i32, mask_size as i32, 255);
 
-        paste_masked_l(&mut self.image, &cropped, &mask, tgt_x - tgt_r, tgt_y - tgt_r);
+        paste_masked_l(&mut self.image.pixels, &cropped, &mask, tgt_x - tgt_r, tgt_y - tgt_r);
     }
 
     /// _draw_double_vertical_line 对等：两条宽 2 竖线，间距 4
@@ -267,9 +270,9 @@ impl Card {
         let ink = [35, 31, 32, 255];
         let line_width = 2;
         let gap = 4;
-        draw_wide_line(&mut self.image, x as i32, y as i32, x as i32, (y + height) as i32, ink, line_width);
+        draw_wide_line(&mut self.image.pixels, x as i32, y as i32, x as i32, (y + height) as i32, ink, line_width);
         let x2 = (x + gap + line_width as i64) as i32;
-        draw_wide_line(&mut self.image, x2, y as i32, x2, (y + height) as i32, ink, line_width);
+        draw_wide_line(&mut self.image.pixels, x2, y as i32, x2, (y + height) as i32, ink, line_width);
     }
 
     /// _apply_boundary_offset 对等：按上下左右边界对顶点施加偏移（角点累加）
@@ -445,7 +448,7 @@ mod tests {
                 }
                 other => panic!("未知夹具操作: {other}"),
             }
-            assert_rgba_eq(&card.image, &expected, name);
+            assert_rgba_eq(&card.image.pixels, &expected, name);
         }
     }
 
