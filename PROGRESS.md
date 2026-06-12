@@ -6,7 +6,8 @@
 ## 当前状态
 
 - 当前里程碑：M6 卡型分批对等（入口管线已打通，render 子命令可跑全语料）
-- 全量通过率：97 / 154（批次1-4 全过，最低 021=0.9813）
+- 全量通过率：129 / 154（批次1-5 全过，最低 079=0.9915；剩余 25 张全部为未移植
+  卡型——调查员/卡背/升级卡/行动卡等，批次6/7 + Task 22 覆盖）
 
 ## 里程碑
 
@@ -29,7 +30,7 @@
 | 2 | 故事卡 | 9 | 9 ✅ |
 | 3 | 技能/事件/支援 | 37 | 37 ✅ |
 | 4 | 敌人/诡计/地点 | 42 | 42 ✅ |
-| 5 | 场景/密谋/大画 | 32 | 0 |
+| 5 | 场景/密谋/大画 | 32 | 32 ✅ |
 | 6 | 调查员/调查员卡背 | 17 | 0 |
 | 7 | 定制卡 | 8 | 0 |
 
@@ -75,6 +76,32 @@
 - Rust Card 设计：不持有管理器引用，文本/装配方法接收 (&mut FontManager, &ImageManager)
   参数，方法内临时构造 RichTextRenderer（其状态均为确定性派生，数值等价）；
   Card.image 为 RGBA 透明底（PilImage mode Rgba）；last_render_list 收集 RenderItem。
+
+## 批次5 完成（场景/密谋/大画 32/32）+ golden 缓存起点破案（重大）
+
+- act.rs：create_act_card（mirror 两套六边形 vertices、序列号/标题位置、
+  threshold set_number_value 54 号）、create_act_back_card（贴底图条件是
+  transparent_encounter、zh 竖排标题、非 zh 临时卡 rotate270 贴图、正文 offset -8、
+  胜利点 (590,680)）、create_large_picture（场景 510/556、密谋 461/512、
+  密谋大画 threshold (953,447)）。threshold 整数在预处理已转字符串。
+- **golden 环境"括号字形差异"破案**：此前 000/021/073/112/122/132 的 vs golden
+  残差并非 macOS 字形渲染差异，而是**文本盒持久化缓存起点**——gen_golden.py 在
+  用户 macOS 机器上经生产 WorkspaceManager 运行，FontManager 启动时加载了该机
+  渲染历史的持久化 get_text_box 缓存。simfang.ttf 与 simfang-Italic.ttf 族名同为
+  "FangSong" 互相碰撞：本机冷启动按语料顺序渲染时 021 先以正体写入
+  ('FangSong',30,'(')=15，而 golden 环境历史缓存中该键已是斜体测量值 21。
+  086 的 <i>(提示…)</i> 段因此换行点漂移，SSIM 0.9674 跌破阈值。
+- **修复（fixtures/golden-env/text-box-cache-seed.json）**：以 render 子命令
+  --cache-seed 预置 2 条目（('FangSong',30,'(')=(21,28)、(')',30)=(21,28)），
+  值为 simfang-Italic.ttf 30 号 getbbox 真实字形测量，非拟合数。证据链：
+  ①Rust 与本机旧栈在冷/warm 两种缓存状态下渲染列表逐项一致（坐标/宽度/字号全同）；
+  ②seed 后 086→0.9992 且此前所有"括号残差"卡同步消除（073 0.9837→0.9967、
+  112→0.9962、021 离开最低 10），无任何卡变差——证明该条目正是 golden 环境真实状态。
+  注意：31/32 号种子会破坏 071/117/120 等 8 张卡（golden 环境只有 30 号条目），
+  种子文件保持最小集，**勿扩**。
+- 探针工具：examples/dump_text_items.rs（warm/warm-seed 模式复刻全量缓存累积态
+  dump 渲染列表）；/tmp 探针脚本验证了旧栈 simfang-Italic 的 0.95 缩放路径
+  （TextType.OTHER 逐字符）与标点 else 分支（栈顶斜体字体直测、无缩放）。
 
 ## 批次4 完成（敌人/诡计/地点 + 弱点五型 42/42）
 

@@ -30,6 +30,9 @@ enum Cmd {
         /// 工作区目录（解析 .card 中 @ 相对图片路径）
         #[arg(long)]
         workspace: Option<String>,
+        /// 文本盒缓存种子文件（复刻 golden 生成环境的持久化缓存起点）
+        #[arg(long)]
+        cache_seed: Option<String>,
     },
     /// 与 golden 逐卡 SSIM 对比，输出 report.json 与差异高亮图
     Compare {
@@ -54,8 +57,10 @@ enum Cmd {
 fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
     match cli.cmd {
-        Cmd::Render { corpus, assets, out, workspace } => {
-            let code = render_cmd::run(&corpus, &assets, &out, workspace.as_deref())?;
+        Cmd::Render { corpus, assets, out, workspace, cache_seed } => {
+            let code = render_cmd::run(
+                &corpus, &assets, &out, workspace.as_deref(), cache_seed.as_deref(),
+            )?;
             std::process::exit(code);
         }
         Cmd::Compare { golden, candidate, threshold, report, diff_dir } => {

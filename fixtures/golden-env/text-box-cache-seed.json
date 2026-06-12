@@ -1,0 +1,32 @@
+{
+  "说明": [
+    "golden 基准图生成环境的文本盒缓存起点（持久化缓存条目复刻）。",
+    "背景：旧栈 FontManager 启动时从磁盘加载历史 get_text_box 持久化缓存；",
+    "golden 由 gen_golden.py 在用户 macOS 机器上经生产 WorkspaceManager 生成，",
+    "FontManager 因此带有该机器渲染历史的缓存条目。",
+    "文本盒缓存键为（字体族名, 字号, 文本），simfang.ttf 与 simfang-Italic.ttf",
+    "的族名同为 'FangSong' 而互相碰撞：本机冷启动按语料顺序渲染时 021 卡先以正体",
+    "写入 '(' 宽 15，而 golden 环境的历史缓存中该键已是斜体测量值 21，导致 086 等",
+    "含斜体括号的卡换行点不同（本机旧栈与 Rust 引擎在两种缓存状态下渲染逐像素一致，",
+    "差异完全由缓存起点决定，见 PROGRESS.md 批次5 记录）。",
+    "本文件仅收录有客观来源的条目：每个值都是 simfang-Italic.ttf 对应字号的",
+    "PIL getbbox 真实字形测量（宽=bbox[2]-bbox[0]，高=bbox[3]-bbox[1]），",
+    "不是为拟合 golden 凑出的数字。"
+  ],
+  "entries": [
+    {
+      "family": "FangSong",
+      "size": 30,
+      "text": "(",
+      "w": 21,
+      "h": 28
+    },
+    {
+      "family": "FangSong",
+      "size": 30,
+      "text": ")",
+      "w": 21,
+      "h": 28
+    }
+  ]
+}

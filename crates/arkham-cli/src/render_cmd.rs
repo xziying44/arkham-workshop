@@ -21,7 +21,13 @@ fn save_pil(img: &PilImage, path: &Path) -> Result<()> {
     Ok(())
 }
 
-pub fn run(corpus: &str, assets: &str, out: &str, workspace: Option<&str>) -> Result<i32> {
+pub fn run(
+    corpus: &str,
+    assets: &str,
+    out: &str,
+    workspace: Option<&str>,
+    cache_seed: Option<&str>,
+) -> Result<i32> {
     let corpus_dir = Path::new(corpus);
     let out_dir = Path::new(out);
     std::fs::create_dir_all(out_dir)?;
@@ -37,6 +43,22 @@ pub fn run(corpus: &str, assets: &str, out: &str, workspace: Option<&str>) -> Re
     let mut pipeline = Pipeline::new(Path::new(assets));
     if let Some(ws) = workspace {
         pipeline.image_manager.set_working_directory(Path::new(ws));
+    }
+    // golden 环境文本盒缓存起点（旧栈持久化缓存语义复刻，见种子文件内说明）
+    if let Some(seed_path) = cache_seed {
+        let seed: Value = serde_json::from_str(&std::fs::read_to_string(seed_path)?)?;
+        let entries = seed
+            .get("entries")
+            .and_then(|v| v.as_array())
+            .ok_or_else(|| anyhow::anyhow!("种子文件缺少 entries 数组"))?;
+        for e in entries {
+            let s = |k: &str| e.get(k).and_then(|v| v.as_str()).unwrap_or("");
+            let n = |k: &str| e.get(k).and_then(|v| v.as_i64()).unwrap_or(0);
+            pipeline.font_manager.seed_text_box_cache(
+                s("family"), n("size"), s("text"), n("w"), n("h"),
+            );
+        }
+        println!("已加载文本盒缓存种子：{} 条", entries.len());
     }
     let mut ok = 0usize;
     let mut failures: Vec<Value> = vec![];

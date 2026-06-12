@@ -5,6 +5,7 @@
 //! （绝不静默出错图）。
 
 pub mod common;
+mod act;
 mod encounter;
 mod player;
 mod weakness;
@@ -92,12 +93,12 @@ fn dispatch(ctx: &mut CreatorCtx, card_json: &Value, picture: Option<Picture>) -
         "敌人卡" => encounter::create_enemy_card(ctx, card_json, picture),
         "诡计卡" => encounter::create_treachery_card(ctx, card_json, picture),
         "地点卡" => encounter::create_location_card(ctx, card_json, picture),
-        "场景卡-大画" | "密谋卡-大画" => create_large_picture(ctx, card_json, picture),
+        "场景卡-大画" | "密谋卡-大画" => act::create_large_picture(ctx, card_json, picture),
         "场景卡" | "密谋卡" => {
             if card_json.get("is_back").map(json::py_truthy).unwrap_or(false) {
-                create_act_back_card(ctx, card_json, picture)
+                act::create_act_back_card(ctx, card_json, picture)
             } else {
-                create_act_card(ctx, card_json, picture)
+                act::create_act_card(ctx, card_json, picture)
             }
         }
         "场景卡背" | "密谋卡背" => {
@@ -106,7 +107,7 @@ fn dispatch(ctx: &mut CreatorCtx, card_json: &Value, picture: Option<Picture>) -
             json["type"] = Value::String(
                 if card_type == "场景卡背" { "场景卡" } else { "密谋卡" }.into(),
             );
-            create_act_back_card(ctx, &json, picture)
+            act::create_act_back_card(ctx, &json, picture)
         }
         "特殊图片" => create_special_pictures(ctx, card_json, picture),
         "调查员小卡" => create_investigator_mini_card(ctx, card_json, picture),
@@ -134,9 +135,6 @@ macro_rules! 未移植 {
 未移植!(create_asset_large_card, "大画-支援卡");
 未移植!(create_upgrade_card, "升级卡");
 未移植!(create_action_card, "行动卡");
-未移植!(create_large_picture, "场景/密谋卡-大画");
-未移植!(create_act_card, "场景/密谋卡");
-未移植!(create_act_back_card, "场景/密谋卡背");
 未移植!(create_special_pictures, "特殊图片");
 未移植!(create_investigator_mini_card, "调查员小卡");
 

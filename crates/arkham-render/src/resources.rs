@@ -467,6 +467,15 @@ impl FontManager {
         self.text_box_cache.borrow_mut().clear();
     }
 
+    /// 预置文本盒缓存条目（复刻旧栈持久化缓存起点语义：
+    /// 旧栈 FontManager 启动时从磁盘加载历史 get_text_box 条目，
+    /// golden 生成环境因此带有渲染历史缓存；值必须来自真实字形测量）
+    pub fn seed_text_box_cache(&self, family: &str, size: i64, text: &str, w: i64, h: i64) {
+        self.text_box_cache
+            .borrow_mut()
+            .insert((family.to_string(), size, text.to_string()), (w, h));
+    }
+
     pub fn set_lang(&mut self, lang: &str) {
         if self.lang.as_deref() == Some(lang) {
             return;
