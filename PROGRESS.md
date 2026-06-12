@@ -5,7 +5,7 @@
 
 ## 当前状态
 
-- 当前里程碑：M5 卡牌装配（Card 文本方法与卡型装配）
+- 当前里程碑：M5 入口管线（Card 装配已全部完成，进入 generate_card_image 七步管线）
 - 全量通过率：0 / 154（渲染管线尚未打通，对比器已就绪）
 
 ## 里程碑
@@ -17,7 +17,7 @@
 | M2 关卡0 字形校准 | ✅ 完成（1020/1020 度量全等 + 渲染逐像素一致；raqm FFI + vendor 同源库 + locale 对齐） |
 | M3 关卡1 图像操作校准 | ✅ 完成（compose 11 组 + effects 12 组夹具逐像素一致） |
 | M4 富文本管线 | ✅ 完成（parser 1762 条 + layout 21 组 + effects 12 组 + rich_text 18 组夹具逐像素一致） |
-| M5 资源/卡牌装配/入口 | 部分完成：resources 已移植（字形度量接口待 raster）；card 纯图像装配已过 14 组夹具；文本方法与管线待 FreeType |
+| M5 资源/卡牌装配/入口 | Card 装配全部完成（纯图像 14 组 + 装配方法 33 组夹具逐像素一致）；入口管线进行中 |
 | M6 卡型分批对等 | 未开始 |
 | M7 全量验收 | 未开始 |
 
@@ -76,25 +76,13 @@
   参数，方法内临时构造 RichTextRenderer（其状态均为确定性派生，数值等价）；
   Card.image 为 RGBA 透明底（PilImage mode Rgba）；last_render_list 收集 RenderItem。
 
-## Task 12 进度（Card 装配，进行中）
+## Task 12 完成（Card 装配）
 
-- 已完成：Card.image→PilImage、文本四方法（draw_centered_text/draw_left_text/
-  draw_text/create_left_text_mark）+ TextStyle/CardRenderItem/pil_getbbox。
-- 待移植（Card.py 行号）：add_submit_icon(821)/set_card_level(836)/set_card_cost(902)/
-  add_slots(988)/set_health_and_horror(1005)/set_number_value(1216, 用
-  render_mask_stroke 双遍+调查员标 v)/set_basic_weakness_icon(1275)/
-  set_subclass_icon(1296)/set_location_icon(1316)/set_encounter_icon(1336)/
-  _paste_by_center(1419)/invert_rgba_image(1437)/paste_with_multiply_blend(1466)/
-  set_footer_information(1493)/draw_victory_points(1679)/draw_scenario_card(505)/
-  _render_scenario_items(559)/_get_draw_scenario_card_token(434)/
-  get_upgrade_card_box_position(811)。全部已精读，语义直进直出：
-  get_image 取资源→paste_image contain；draw_centered_text 各种 effects 常量；
-  set_number_value 用 self.draw.text(x,y,number,font,fill,stroke_width=2,
-  stroke_fill)（fill/stroke hex 字符串，font=Bolton/simfang(*)/arkham-icons(x)，
-  X/?/*/x 替换规则、'<调查员>' 第二笔 v size27、X y-4、场景/密谋 x y-4、
-  敌人卡 rate=10 否则 5：y+font_size//rate）。
-- set_footer_information 中文正则 ([一-龥]+)→<font name="思源黑体"
-  addsize="-2" offset="-2(left)/-3(center)">；故事卡 invert 图标+黑字；
-  敌人卡画底部蒙版 paste_with_multiply_blend(底部信息蒙版_敌人,(0,1000))。
-- 夹具策略：gen_card_text_fixtures.py 用真实旧栈（同 gen_rich_text_fixtures 的
-  stub bin 方案）构造 Card(740x1049 等) 调各装配方法，Rust 端同参对比。
+- 全部装配方法已移植并通过 33 组夹具逐像素对比（fixtures/card_text/，
+  覆盖批1 图标/等级/槽位/遭遇组 + 批2 费用/生命恐怖/描边数值/页脚/胜利点/
+  冒险参考卡，含大画特效、镜像/背面位置点、zh/en 双语路径）。
+- set_number_value 的"赛博"分支（generate_random_braille 随机盲文）bail 未移植，
+  Task 22 评估（涉及 MT19937 种子复刻）；语料触发会渲染失败而非静默错图。
+- 夹具环境：tools/parity/.venv（Pillow 12.1.1 wheel，freetype 2.14.1 +
+  harfbuzz 12.3.0，与 vendor/pillow-libs golden 同源）。系统 python3 的
+  Pillow 10.2 不可用于生成夹具。
