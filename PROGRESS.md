@@ -5,7 +5,7 @@
 
 ## 当前状态
 
-- 当前里程碑：M2 字形校准（被系统 FreeType 库阻塞），已先行完成 M3/M4/M5 中不依赖字体的全部模块
+- 当前里程碑：M4 富文本管线（rich_text 移植）
 - 全量通过率：0 / 154（渲染管线尚未打通，对比器已就绪）
 
 ## 里程碑
@@ -14,7 +14,7 @@
 |---|---|
 | M0 工程骨架与资产 | ✅ 完成（系统依赖安装待用户，见备注） |
 | M1 SSIM 对比器 | ✅ 完成（恒等自检 154/154=1.0，扰动自检 0.71 判负） |
-| M2 关卡0 字形校准 | ⛔ 阻塞：等待系统 FreeType 开发库安装 |
+| M2 关卡0 字形校准 | ✅ 完成（1020/1020 度量全等 + 渲染逐像素一致；raqm FFI + vendor 同源库 + locale 对齐） |
 | M3 关卡1 图像操作校准 | ✅ 完成（compose 11 组 + effects 12 组夹具逐像素一致） |
 | M4 富文本管线 | 部分完成：parser（1762 条）/layout（21 组）/effects 已过；rich_text 待 FreeType |
 | M5 资源/卡牌装配/入口 | 部分完成：resources 已移植（字形度量接口待 raster）；card 纯图像装配已过 14 组夹具；文本方法与管线待 FreeType |
@@ -35,10 +35,13 @@
 
 ## 已知问题 / 备注
 
-- **系统 FreeType 开发库待安装（Task 0）**，freetype-rs 依赖推迟到 M2 引入。
-  这是当前唯一外部阻塞项：raster 字形校准、rich_text、card 装配、全部卡型批次都在其下游。
-  需要在会话输入框执行：`! sudo -S apt-get install -y pkg-config libfreetype6-dev cmake`
-- 不依赖 FreeType 的模块已全部移植完毕（parser/layout/compose/effects/resources/
-  card 纯图像装配），夹具校准全部逐像素或逐条一致。
+- 系统依赖已就绪（cmake/pkg-config/libfreetype6-dev，用户以 root 安装）。
+- **字形栈三项关键决策**（务必保持，否则关卡0 退化）：
+  1. 文本布局走 raqm（系统 libraqm.so.0，自写 FFI）——golden 是分数 advance 的 raqm 路径；
+  2. 运行时经 RPATH 加载 `vendor/pillow-libs/` 里与 golden 同源的 FreeType 6.20.4
+     （2.14.1）与 harfbuzz 12.3.0（取自 Pillow 12.1.1 wheel），系统版本行为有差；
+  3. FtLibrary 初始化时 `setlocale(LC_CTYPE, "")`——harfbuzz 默认 language 取进程
+     locale（Python 启动自带），影响字体 locl 特性的 advance。
+- parser/layout/compose/effects/resources/card 纯图像装配全部移植完毕，夹具全过。
 - compose 已覆盖 LANCZOS/BICUBIC/BILINEAR 缩放、带蒙版/无蒙版/L 蒙版 paste、
   alpha 合成、旋转、浮点裁剪、椭圆/直线/宽线、翻转——旧管线全部 PIL 图像操作就绪。
