@@ -68,6 +68,8 @@
     pen x=round((-x_min+sw+x_start)*64)、y=round((-y_max-sw-y_start)*64)；
     每字形 FT_Get_Glyph→StrokeBorder→FT_Glyph_To_Bitmap(NORMAL,{0,0},1)→
     用 FT_BitmapGlyph 的 left/top；蒙版合成公式与 stroke=0 相同。
+- raster 已扩展 FT_Stroker（render_mask_stroke，8 组夹具过）：ImageDraw.text 的
+  stroke 双遍语义已在 raster 测试中重建验证，Card.set_number_value 可直接接。
 - generate_random_braille（赛博数字）依赖 Python random.seed(str)+MT19937，推迟到
   Task 22 评估（语料若无赛博数字卡则不阻塞）。
 - Rust Card 设计：不持有管理器引用，文本/装配方法接收 (&mut FontManager, &ImageManager)
