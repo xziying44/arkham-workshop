@@ -17,7 +17,13 @@ use crate::compose::{
     flip_top_bottom, paste_masked, paste_masked_l, paste_overwrite, resize, rotate_expand,
     ResampleFilter,
 };
-use crate::resources::{ImageMode, PilImage};
+use crate::layout::{DrawObject, RenderItem, TextObject};
+use crate::resources::{FontManager, ImageManager, ImageMode, PilImage};
+use crate::rich_text::{
+    ColorSpec, DrawOptions, LineRenderItem, RichTextRenderer, TextAlignment,
+};
+use anyhow::Result;
+use serde_json::Value;
 
 /// Python int(float)：向零截断
 fn py_int(v: f64) -> i64 {
@@ -37,6 +43,15 @@ pub struct Card {
     pub submit_index: i64,
     pub slots_index: i64,
     pub subclass_num: i64,
+    /// 最近一次渲染项（前端交互/文字层元数据用）
+    pub last_render_list: Vec<CardRenderItem>,
+}
+
+/// last_render_list 条目：块文本（draw_text）或单行文本（draw_*_text）
+#[derive(Debug, Clone)]
+pub enum CardRenderItem {
+    Block(RenderItem),
+    Line(LineRenderItem),
 }
 
 impl Card {
@@ -55,6 +70,7 @@ impl Card {
             submit_index: 0,
             slots_index: 0,
             subclass_num: 0,
+            last_render_list: Vec::new(),
         }
     }
 
@@ -72,6 +88,7 @@ impl Card {
             submit_index: 0,
             slots_index: 0,
             subclass_num: 0,
+            last_render_list: Vec::new(),
         }
     }
 
@@ -276,6 +293,220 @@ impl Card {
     }
 
     /// _apply_boundary_offset 对等：按上下左右边界对顶点施加偏移（角点累加）
+    /// 文本样式可选参数（Python 关键字参数的打包）
+    pub fn text_style() -> TextStyle {
+        TextStyle::default()
+    }
+
+    /// draw_centered_text 对等：居中绘制单行文字
+    #[allow(clippy::too_many_arguments)]
+    pub fn draw_centered_text(
+        &mut self,
+        font_manager: &mut FontManager,
+        image_manager: &ImageManager,
+        position: (i64, i64),
+        text: &str,
+        font_name: &str,
+        font_size: i64,
+        font_color: ColorSpec,
+        style: &TextStyle,
+    ) -> Result<()> {
+        if font_manager.silence && !style.underline {
+            return Ok(());
+        }
+        let lang_is_zh =
+            matches!(font_manager.lang.as_deref(), Some("zh") | Some("zh-CHT"));
+        let (mut font_size, mut position) = (font_size, position);
+        if !lang_is_zh && font_name == "副标题字体" {
+            font_size -= 3;
+            position = (position.0, position.1 - 1);
+        }
+        let font_color = default_text_color(font_color);
+        let lang_font = font_manager.get_lang_font(font_name);
+        let lang = font_manager.lang.clone().unwrap_or_else(|| "zh".into());
+        let options = DrawOptions {
+            font_name: lang_font.name.clone(),
+            font_size: py_int(font_size as f64 * lang_font.size_percent),
+            font_color,
+            has_border: style.has_border,
+            border_color: style.border_color.clone(),
+            border_width: style.border_width,
+            has_underline: style.underline,
+            opacity: style.opacity,
+            effects: style.effects.clone(),
+        };
+        let mut renderer =
+            RichTextRenderer::new(font_manager, image_manager, &mut self.image, &lang);
+        let items = renderer.draw_line(
+            text,
+            (position.0, position.1 + lang_font.vertical_offset),
+            TextAlignment::Center,
+            &options,
+            style.vertical,
+            1.2,
+            Some(style.max_length.unwrap_or(self.width)),
+        )?;
+        self.last_render_list.extend(items.into_iter().map(CardRenderItem::Line));
+        Ok(())
+    }
+
+    /// draw_left_text 对等：左对齐绘制单行文字
+    #[allow(clippy::too_many_arguments)]
+    pub fn draw_left_text(
+        &mut self,
+        font_manager: &mut FontManager,
+        image_manager: &ImageManager,
+        position: (i64, i64),
+        text: &str,
+        font_name: &str,
+        font_size: i64,
+        font_color: ColorSpec,
+        style: &TextStyle,
+    ) -> Result<()> {
+        if font_manager.silence {
+            return Ok(());
+        }
+        let font_color = default_text_color(font_color);
+        let lang_font = font_manager.get_lang_font(font_name);
+        let lang = font_manager.lang.clone().unwrap_or_else(|| "zh".into());
+        let options = DrawOptions {
+            font_name: lang_font.name.clone(),
+            font_size: py_int(font_size as f64 * lang_font.size_percent),
+            font_color,
+            has_border: style.has_border,
+            border_color: style.border_color.clone(),
+            border_width: style.border_width,
+            has_underline: false,
+            opacity: style.opacity,
+            effects: style.effects.clone(),
+        };
+        let mut renderer =
+            RichTextRenderer::new(font_manager, image_manager, &mut self.image, &lang);
+        let items = renderer.draw_line(
+            text,
+            (position.0, position.1 + lang_font.vertical_offset),
+            TextAlignment::Left,
+            &options,
+            false,
+            1.2,
+            Some(style.max_length.unwrap_or(self.width)),
+        )?;
+        self.last_render_list.extend(items.into_iter().map(CardRenderItem::Line));
+        Ok(())
+    }
+
+    /// draw_text 对等：多边形区域内绘制富文本
+    #[allow(clippy::too_many_arguments)]
+    pub fn draw_text(
+        &mut self,
+        font_manager: &mut FontManager,
+        image_manager: &ImageManager,
+        text: &str,
+        vertices: &[(f64, f64)],
+        default_font_name: &str,
+        default_size: i64,
+        color: ColorSpec,
+        padding: i64,
+        boundary_offset: Option<&serde_json::Map<String, Value>>,
+        opacity: i64,
+        effects: Option<Vec<Value>>,
+    ) -> Result<()> {
+        let vertices: Vec<(f64, f64)> = match boundary_offset {
+            Some(b) => {
+                // boundary.get(key, 0) or 0：None/缺失都归零
+                let off = |k: &str| -> f64 {
+                    b.get(k).and_then(|v| v.as_f64()).unwrap_or(0.0)
+                };
+                Self::apply_boundary_offset(
+                    vertices,
+                    off("top"),
+                    off("bottom"),
+                    off("left"),
+                    off("right"),
+                    1e-6,
+                )
+            }
+            None => vertices.to_vec(),
+        };
+        // 旧格式 relish 兼容（密谋/场景/故事卡）
+        let mut text = text.to_string();
+        if (matches!(self.card_type.as_str(), "密谋卡" | "场景卡") && self.is_back)
+            || self.card_type == "故事卡"
+        {
+            text = regex::Regex::new(r"(?s)<relish>(.*?)</relish>")
+                .unwrap()
+                .replace_all(
+                    &text,
+                    "<flavor align=\"left\" quote=\"true\" flex=\"false\">${1}</flavor>",
+                )
+                .into_owned();
+        } else if matches!(self.card_type.as_str(), "密谋卡" | "场景卡") && !self.is_back {
+            text = regex::Regex::new(r"(?s)<relish>(.*?)</relish>")
+                .unwrap()
+                .replace_all(
+                    &text,
+                    "<flavor align=\"left\" padding=\"0\"  flex=\"false\">${1}</flavor>",
+                )
+                .into_owned();
+        }
+        let color = default_text_color(color);
+        let lang_font = font_manager.get_lang_font(default_font_name);
+        let lang = font_manager.lang.clone().unwrap_or_else(|| "zh".into());
+        let options = DrawOptions {
+            font_name: lang_font.name.clone(),
+            font_size: py_int(default_size as f64 * lang_font.size_percent),
+            font_color: color,
+            opacity,
+            effects,
+            ..DrawOptions::default()
+        };
+        let mut renderer =
+            RichTextRenderer::new(font_manager, image_manager, &mut self.image, &lang);
+        let items = renderer.draw_complex_text(&text, &vertices, padding, &options, false)?;
+        self.last_render_list.extend(items.into_iter().map(CardRenderItem::Block));
+        Ok(())
+    }
+
+    /// create_left_text_mark 对等：制作靠左文本透明图层（按内容裁剪高度）
+    pub fn create_left_text_mark(
+        &self,
+        font_manager: &mut FontManager,
+        image_manager: &ImageManager,
+        width: i64,
+        text: &str,
+        font_name: &str,
+        font_size: i64,
+        font_color: ColorSpec,
+    ) -> Result<PilImage> {
+        let h = self.image.pixels.height() as i64;
+        let mut layer = PilImage {
+            mode: ImageMode::Rgba,
+            pixels: RgbaImage::new(width.max(0) as u32, h as u32),
+        };
+        let lang = font_manager.lang.clone().unwrap_or_else(|| "zh".into());
+        let options = DrawOptions {
+            font_name: font_name.to_string(),
+            font_size,
+            font_color,
+            ..DrawOptions::default()
+        };
+        {
+            let mut renderer =
+                RichTextRenderer::new(font_manager, image_manager, &mut layer, &lang);
+            renderer.draw_complex_text(
+                text,
+                &[(0.0, 0.0), (width as f64, 0.0), (width as f64, h as f64), (0.0, h as f64)],
+                0,
+                &options,
+                true,
+            )?;
+        }
+        // Image.getbbox：任一通道非零的包围盒；None 时退化为 (0,0,1,1)
+        let bbox_bottom = pil_getbbox(&layer.pixels).map(|b| b.3).unwrap_or(1);
+        layer.pixels = crop_py(&layer.pixels, (0.0, 0.0, width as f64, bbox_bottom as f64));
+        Ok(layer)
+    }
+
     pub fn apply_boundary_offset(
         vertices: &[(f64, f64)],
         top: f64,
@@ -309,6 +540,64 @@ impl Card {
                 (nx, ny)
             })
             .collect()
+    }
+}
+
+
+/// 文本样式可选参数包（Python 关键字默认参数）
+#[derive(Debug, Clone)]
+pub struct TextStyle {
+    pub has_border: bool,
+    pub border_width: i64,
+    pub border_color: ColorSpec,
+    pub underline: bool,
+    pub vertical: bool,
+    pub max_length: Option<i64>,
+    pub opacity: i64,
+    pub effects: Option<Vec<Value>>,
+}
+
+impl Default for TextStyle {
+    fn default() -> Self {
+        TextStyle {
+            has_border: false,
+            border_width: 1,
+            border_color: ColorSpec::Rgb([0, 0, 0]),
+            underline: false,
+            vertical: false,
+            max_length: None,
+            opacity: 100,
+            effects: None,
+        }
+    }
+}
+
+/// font_color == (0,0,0) → (35,31,32)（仅元组形态匹配，与 Python == 一致）
+fn default_text_color(color: ColorSpec) -> ColorSpec {
+    if color == ColorSpec::Rgb([0, 0, 0]) {
+        ColorSpec::Rgb([35, 31, 32])
+    } else {
+        color
+    }
+}
+
+/// PIL Image.getbbox 对等：任一通道非零像素的包围盒 (l, t, r, b)，全零返回 None
+fn pil_getbbox(img: &RgbaImage) -> Option<(i64, i64, i64, i64)> {
+    let (w, h) = img.dimensions();
+    let (mut min_x, mut min_y, mut max_x, mut max_y) = (i64::MAX, i64::MAX, -1i64, -1i64);
+    for (x, y, p) in img.enumerate_pixels() {
+        if p[0] != 0 || p[1] != 0 || p[2] != 0 || p[3] != 0 {
+            min_x = min_x.min(x as i64);
+            min_y = min_y.min(y as i64);
+            max_x = max_x.max(x as i64);
+            max_y = max_y.max(y as i64);
+        }
+    }
+    let _ = (w, h);
+    if max_x < 0 {
+        None
+    } else {
+        Some((min_x, min_y, max_x + 1, max_y + 1))
     }
 }
 
