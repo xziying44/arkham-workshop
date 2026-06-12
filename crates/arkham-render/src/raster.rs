@@ -179,6 +179,15 @@ impl PilFont {
     /// bounding_box_and_anchors 对等（水平方向，anchor 默认 "la"）。
     /// 返回 (width, height, x_offset, y_offset)，全部像素整数。
     fn bounding_box(&self, glyphs: &[GlyphInfo]) -> Result<(i64, i64, i64, i64)> {
+        self.bounding_box_with_flags(glyphs, ft::face::LoadFlag::DEFAULT)
+    }
+
+    /// bounding_box_and_anchors 的带加载标志版本（stroke 路径用 FT_LOAD_NO_BITMAP）
+    fn bounding_box_with_flags(
+        &self,
+        glyphs: &[GlyphInfo],
+        load_flags: ft::face::LoadFlag,
+    ) -> Result<(i64, i64, i64, i64)> {
         let mut position: i64 = 0;
         let (mut x_min, mut x_max, mut y_min, mut y_max) = (0i64, 0i64, 0i64, 0i64);
         for g in glyphs {
@@ -190,7 +199,7 @@ impl PilFont {
                 x_max = advanced;
             }
             self.face
-                .load_glyph(g.index as u32, ft::face::LoadFlag::DEFAULT)
+                .load_glyph(g.index as u32, load_flags)
                 .context("FT_Load_Glyph 失败")?;
             let glyph = self.face.glyph().get_glyph().context("FT_Get_Glyph 失败")?;
             // FT_GLYPH_BBOX_PIXELS：grid-fit 后取整像素
@@ -228,14 +237,38 @@ impl PilFont {
         x_start: f64,
         y_start: f64,
     ) -> Result<(GrayImage, i64, i64)> {
+        self.render_mask_stroke(text, x_start, y_start, 0.0, false)
+    }
+
+    /// font_render 完整对等（含 FT_Stroker 描边路径，getmask2 stroke_width>0）。
+    /// stroke_filled=true 对应 FT_Glyph_StrokeBorder(inside=0)（ImageDraw.text 的
+    /// stroke 蒙版），false 对应 FT_Glyph_Stroke（空心环）。
+    pub fn render_mask_stroke(
+        &self,
+        text: &str,
+        x_start: f64,
+        y_start: f64,
+        stroke_width: f64,
+        stroke_filled: bool,
+    ) -> Result<(GrayImage, i64, i64)> {
+        use ft::ffi as ftsys;
+
         let glyphs = self.layout(text)?;
-        let (mut width, mut height, x_offset, y_offset) = self.bounding_box(&glyphs)?;
+        let has_stroke = stroke_width != 0.0;
+        // C: load_flags = stroke_width ? FT_LOAD_NO_BITMAP : FT_LOAD_DEFAULT
+        let load_base = if has_stroke {
+            ft::face::LoadFlag::NO_BITMAP
+        } else {
+            ft::face::LoadFlag::DEFAULT
+        };
+        let (mut width, mut height, x_offset, y_offset) =
+            self.bounding_box_with_flags(&glyphs, load_base)?;
 
         // width += ceil(stroke*2 + x_start)（C 中 int += double 截断）
-        width += x_start.ceil() as i64;
-        height += y_start.ceil() as i64;
-        let x_offset = (x_offset as f64).round() as i64;
-        let y_offset = (y_offset as f64).round() as i64;
+        width += (stroke_width * 2.0 + x_start).ceil() as i64;
+        height += (stroke_width * 2.0 + y_start).ceil() as i64;
+        let x_offset = (x_offset as f64 - stroke_width).round() as i64;
+        let y_offset = (y_offset as f64 - stroke_width).round() as i64;
 
         if glyphs.is_empty() || width <= 0 || height <= 0 {
             return Ok((
@@ -249,11 +282,13 @@ impl PilFont {
         // 第一遍：用渲染位图的 bitmap_left/top 求 x_min/y_max（与 font_render 一致）
         let mut x: i64 = 0;
         let (mut x_min, mut y_max) = (0i64, 0i64);
-        let render_flags = ft::face::LoadFlag::DEFAULT | ft::face::LoadFlag::RENDER;
+        let first_pass_flags = load_base | ft::face::LoadFlag::RENDER;
         for g in &glyphs {
             let px = pixel_26_6(x + g.x_offset);
             let py = pixel_26_6(g.y_offset);
-            self.face.load_glyph(g.index as u32, render_flags).context("FT_Load_Glyph 失败")?;
+            self.face
+                .load_glyph(g.index as u32, first_pass_flags)
+                .context("FT_Load_Glyph 失败")?;
             let slot = self.face.glyph();
             if slot.bitmap_top() as i64 + py > y_max {
                 y_max = slot.bitmap_top() as i64 + py;
@@ -264,62 +299,180 @@ impl PilFont {
             x += g.x_advance;
         }
 
-        // 笔位置回到文本原点（26.6）
-        let mut x: i64 = ((-x_min as f64 + x_start) * 64.0).round() as i64;
-        let mut y: i64 = ((-y_max as f64 - y_start) * 64.0).round() as i64;
+        // FT_Stroker_New + FT_Stroker_Set(round(sw*64), ROUND, ROUND, 0)
+        let mut stroker: ftsys::FT_Stroker = std::ptr::null_mut();
+        if has_stroke {
+            unsafe {
+                let face_raw = self.face.raw() as *const ftsys::FT_FaceRec;
+                let slot = (*face_raw).glyph;
+                let library = (*slot).library;
+                if ftsys::FT_Stroker_New(library, &mut stroker) != 0 {
+                    bail!("FT_Stroker_New 失败");
+                }
+                ftsys::FT_Stroker_Set(
+                    stroker,
+                    (stroke_width * 64.0).round() as ftsys::FT_Fixed,
+                    ftsys::FT_STROKER_LINECAP_ROUND,
+                    ftsys::FT_STROKER_LINEJOIN_ROUND,
+                    0,
+                );
+            }
+        }
+        // RAII 守卫：出错提前返回时释放 stroker
+        struct StrokerGuard(ftsys::FT_Stroker);
+        impl Drop for StrokerGuard {
+            fn drop(&mut self) {
+                if !self.0.is_null() {
+                    unsafe { ft::ffi::FT_Stroker_Done(self.0) }
+                }
+            }
+        }
+        let stroker_guard = StrokerGuard(stroker);
+
+        // 笔位置回到文本原点（26.6）：x 加 stroke_width，y 减 stroke_width
+        let mut x: i64 = ((-x_min as f64 + stroke_width + x_start) * 64.0).round() as i64;
+        let mut y: i64 = ((-y_max as f64 - stroke_width - y_start) * 64.0).round() as i64;
+
+        // 第二遍加载标志：无 stroker 时直接 RENDER，有 stroker 时仅加载轮廓
+        let second_pass_flags =
+            if has_stroke { load_base } else { load_base | ft::face::LoadFlag::RENDER };
 
         for g in &glyphs {
             let px = pixel_26_6(x + g.x_offset);
             let py = pixel_26_6(y + g.y_offset);
-            self.face.load_glyph(g.index as u32, render_flags).context("FT_Load_Glyph 失败")?;
-            let slot = self.face.glyph();
-            let bitmap = slot.bitmap();
-            let xx = px + slot.bitmap_left() as i64;
-            let yy0 = -(py + slot.bitmap_top() as i64);
+            self.face
+                .load_glyph(g.index as u32, second_pass_flags)
+                .context("FT_Load_Glyph 失败")?;
 
-            if bitmap.rows() > 0
-                && !matches!(bitmap.pixel_mode(), Ok(ft::bitmap::PixelMode::Gray))
-            {
-                bail!("暂不支持的位图模式（仅支持 8bpp 灰度）");
-            }
-
-            // 列裁剪后逐行合成
-            let buffer = bitmap.buffer();
-            let pitch = bitmap.pitch() as i64;
-            let bw = bitmap.width() as i64;
-            let mut x0 = 0i64;
-            let mut x1 = bw;
-            if xx < 0 {
-                x0 = -xx;
-            }
-            if xx + x1 > width {
-                x1 = width - xx;
-            }
-            for by in 0..bitmap.rows() as i64 {
-                let yy = yy0 + by;
-                if yy < 0 || yy >= height {
-                    continue;
-                }
-                let row = &buffer[(by * pitch) as usize..];
-                for k in x0..x1 {
-                    let src_alpha = row[k as usize] as u32;
-                    if src_alpha > 0 {
-                        let t = mask.get_pixel_mut((xx + k) as u32, yy as u32);
-                        t[0] = if t[0] > 0 {
-                            // CLIP8(src + MULDIV255(target, 255-src))
-                            let tmp = t[0] as u32 * (255 - src_alpha) + 128;
-                            let blended = src_alpha + (((tmp >> 8) + tmp) >> 8);
-                            blended.min(255) as u8
-                        } else {
-                            src_alpha as u8
-                        };
+            if has_stroke {
+                // FT_Get_Glyph → StrokeBorder/Stroke → FT_Glyph_To_Bitmap(NORMAL)
+                unsafe {
+                    let face_raw = self.face.raw() as *const ftsys::FT_FaceRec;
+                    let slot = (*face_raw).glyph;
+                    let mut glyph: ftsys::FT_Glyph = std::ptr::null_mut();
+                    if ftsys::FT_Get_Glyph(slot, &mut glyph) != 0 {
+                        bail!("FT_Get_Glyph 失败");
                     }
+                    let err = if stroke_filled {
+                        ftsys::FT_Glyph_StrokeBorder(&mut glyph, stroker_guard.0, 0, 1)
+                    } else {
+                        ftsys::FT_Glyph_Stroke(&mut glyph, stroker_guard.0, 1)
+                    };
+                    if err != 0 {
+                        ftsys::FT_Done_Glyph(glyph);
+                        bail!("FT_Glyph_Stroke 失败");
+                    }
+                    let mut origin = ftsys::FT_Vector { x: 0, y: 0 };
+                    if ftsys::FT_Glyph_To_Bitmap(
+                        &mut glyph,
+                        ftsys::FT_RENDER_MODE_NORMAL,
+                        &mut origin,
+                        1,
+                    ) != 0
+                    {
+                        ftsys::FT_Done_Glyph(glyph);
+                        bail!("FT_Glyph_To_Bitmap 失败");
+                    }
+                    let bg = glyph as ftsys::FT_BitmapGlyph;
+                    let bm = &(*bg).bitmap;
+                    if bm.rows > 0 && bm.pixel_mode as u32 != ftsys::FT_PIXEL_MODE_GRAY {
+                        ftsys::FT_Done_Glyph(glyph);
+                        bail!("暂不支持的位图模式（仅支持 8bpp 灰度）");
+                    }
+                    let buffer = if bm.buffer.is_null() {
+                        &[][..]
+                    } else {
+                        std::slice::from_raw_parts(
+                            bm.buffer,
+                            (bm.pitch.unsigned_abs() as usize) * bm.rows as usize,
+                        )
+                    };
+                    compose_gray_bitmap(
+                        &mut mask,
+                        buffer,
+                        bm.pitch as i64,
+                        bm.rows as i64,
+                        bm.width as i64,
+                        px + (*bg).left as i64,
+                        -(py + (*bg).top as i64),
+                        width,
+                        height,
+                    );
+                    ftsys::FT_Done_Glyph(glyph);
                 }
+            } else {
+                let slot = self.face.glyph();
+                let bitmap = slot.bitmap();
+                let xx = px + slot.bitmap_left() as i64;
+                let yy0 = -(py + slot.bitmap_top() as i64);
+
+                if bitmap.rows() > 0
+                    && !matches!(bitmap.pixel_mode(), Ok(ft::bitmap::PixelMode::Gray))
+                {
+                    bail!("暂不支持的位图模式（仅支持 8bpp 灰度）");
+                }
+                compose_gray_bitmap(
+                    &mut mask,
+                    bitmap.buffer(),
+                    bitmap.pitch() as i64,
+                    bitmap.rows() as i64,
+                    bitmap.width() as i64,
+                    xx,
+                    yy0,
+                    width,
+                    height,
+                );
             }
             x += g.x_advance;
             y += g.y_advance;
         }
+        drop(stroker_guard);
         Ok((mask, x_offset, y_offset))
+    }
+}
+
+/// 字形灰度位图合成进蒙版：列裁剪 + 逐行
+/// target = target>0 ? CLIP8(src + MULDIV255(target, 255-src)) : src
+#[allow(clippy::too_many_arguments)]
+fn compose_gray_bitmap(
+    mask: &mut GrayImage,
+    buffer: &[u8],
+    pitch: i64,
+    rows: i64,
+    bw: i64,
+    xx: i64,
+    yy0: i64,
+    width: i64,
+    height: i64,
+) {
+    let mut x0 = 0i64;
+    let mut x1 = bw;
+    if xx < 0 {
+        x0 = -xx;
+    }
+    if xx + x1 > width {
+        x1 = width - xx;
+    }
+    for by in 0..rows {
+        let yy = yy0 + by;
+        if yy < 0 || yy >= height {
+            continue;
+        }
+        let row = &buffer[(by * pitch) as usize..];
+        for k in x0..x1 {
+            let src_alpha = row[k as usize] as u32;
+            if src_alpha > 0 {
+                let t = mask.get_pixel_mut((xx + k) as u32, yy as u32);
+                t[0] = if t[0] > 0 {
+                    // CLIP8(src + MULDIV255(target, 255-src))
+                    let tmp = t[0] as u32 * (255 - src_alpha) + 128;
+                    let blended = src_alpha + (((tmp >> 8) + tmp) >> 8);
+                    blended.min(255) as u8
+                } else {
+                    src_alpha as u8
+                };
+            }
+        }
     }
 }
 
@@ -333,6 +486,56 @@ mod tests {
 
     fn root() -> PathBuf {
         PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")
+    }
+
+    #[test]
+    fn 描边文字夹具全部一致() {
+        let dir = root().join("fixtures/stroke");
+        let cases: Vec<Value> =
+            serde_json::from_str(&std::fs::read_to_string(dir.join("cases.json")).unwrap())
+                .unwrap();
+        assert!(!cases.is_empty());
+        let lib = FtLibrary::new().unwrap();
+
+        // '#rrggbb' → RGBA 墨色（alpha 255）
+        fn hex_ink(s: &str) -> [u8; 4] {
+            let h = s.trim_start_matches('#');
+            let b = |i: usize| u8::from_str_radix(&h[i..i + 2], 16).unwrap();
+            [b(0), b(2), b(4), 255]
+        }
+
+        for case in &cases {
+            let name = case["name"].as_str().unwrap();
+            let font_path = root().join("assets/fonts").join(case["font"].as_str().unwrap());
+            let font = PilFont::new(&lib, &font_path, case["size"].as_f64().unwrap()).unwrap();
+            let text = case["text"].as_str().unwrap();
+            let (x, y) =
+                (case["xy"][0].as_f64().unwrap(), case["xy"][1].as_f64().unwrap());
+            let sw = case["stroke_width"].as_f64().unwrap();
+            let ink = hex_ink(case["fill"].as_str().unwrap());
+            let stroke_ink = hex_ink(case["stroke_fill"].as_str().unwrap());
+
+            let mut img =
+                RgbaImage::from_pixel(120, 110, image::Rgba([60, 90, 60, 255]));
+            // ImageDraw.text 的 stroke 双遍：int 截断 + modf 小数
+            let (ix, fx) = (x as i64, x - x.trunc());
+            let (iy, fy) = (y as i64, y - y.trunc());
+            let (mask, xo, yo) =
+                font.render_mask_stroke(text, fx, fy, sw, true).unwrap();
+            fill_mask_l(&mut img, &mask, stroke_ink, ix + xo, iy + yo);
+            if ink != stroke_ink {
+                let (mask, xo, yo) = font.render_mask(text, fx, fy).unwrap();
+                fill_mask_l(&mut img, &mask, ink, ix + xo, iy + yo);
+            }
+
+            let expected = image::open(dir.join(format!("{name}.png"))).unwrap().to_rgba8();
+            let diff = img
+                .pixels()
+                .zip(expected.pixels())
+                .filter(|(a, b)| a != b)
+                .count();
+            assert_eq!(diff, 0, "{name} 有 {diff} 个像素不一致");
+        }
     }
 
     #[test]

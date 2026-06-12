@@ -1,0 +1,106 @@
+[
+ {
+  "name": "bolton_num",
+  "font": "Bolton.ttf",
+  "size": 36,
+  "text": "3",
+  "xy": [
+   40,
+   30
+  ],
+  "fill": "#f8f1e4",
+  "stroke_width": 2,
+  "stroke_fill": "#060001"
+ },
+ {
+  "name": "bolton_two_digit",
+  "font": "Bolton.ttf",
+  "size": 58,
+  "text": "12",
+  "xy": [
+   30,
+   20
+  ],
+  "fill": "#f8f1e4",
+  "stroke_width": 2,
+  "stroke_fill": "#060001"
+ },
+ {
+  "name": "bolton_x_cap",
+  "font": "Bolton.ttf",
+  "size": 36,
+  "text": "X",
+  "xy": [
+   40,
+   26
+  ],
+  "fill": "#f8f1e4",
+  "stroke_width": 2,
+  "stroke_fill": "#060001"
+ },
+ {
+  "name": "icons_x",
+  "font": "arkham-icons.ttf",
+  "size": 36,
+  "text": "x",
+  "xy": [
+   40,
+   30
+  ],
+  "fill": "#f8f1e4",
+  "stroke_width": 2,
+  "stroke_fill": "#060001"
+ },
+ {
+  "name": "simfang_star",
+  "font": "simfang.ttf",
+  "size": 42,
+  "text": "*",
+  "xy": [
+   40,
+   30
+  ],
+  "fill": "#f8f1e4",
+  "stroke_width": 2,
+  "stroke_fill": "#060001"
+ },
+ {
+  "name": "frac_coord",
+  "font": "Bolton.ttf",
+  "size": 40,
+  "text": "7",
+  "xy": [
+   33.6,
+   21.3
+  ],
+  "fill": "#ffffff",
+  "stroke_width": 2,
+  "stroke_fill": "#202020"
+ },
+ {
+  "name": "same_ink",
+  "font": "Bolton.ttf",
+  "size": 40,
+  "text": "9",
+  "xy": [
+   40,
+   25
+  ],
+  "fill": "#101010",
+  "stroke_width": 3,
+  "stroke_fill": "#101010"
+ },
+ {
+  "name": "icons_per",
+  "font": "arkham-icons.ttf",
+  "size": 27,
+  "text": "v",
+  "xy": [
+   45,
+   40
+  ],
+  "fill": "#f8f1e4",
+  "stroke_width": 2,
+  "stroke_fill": "#060001"
+ }
+]
