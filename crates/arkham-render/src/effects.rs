@@ -12,7 +12,7 @@ use anyhow::{bail, Context, Result};
 use image::{GrayImage, RgbaImage};
 use serde_json::Value;
 
-use crate::compose::{alpha_composite, blend, shift_for_div255};
+use crate::compose::{alpha_composite, blend};
 
 // ===== 蒙版膨胀（PIL MaxFilter(3) 迭代）=====
 
