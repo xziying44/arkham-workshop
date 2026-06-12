@@ -77,6 +77,24 @@
   参数，方法内临时构造 RichTextRenderer（其状态均为确定性派生，数值等价）；
   Card.image 为 RGBA 透明底（PilImage mode Rgba）；last_render_list 收集 RenderItem。
 
+## Task 21/22 完成（验收脚本 + 无语料卡型全部补全）
+
+- tools/check_parity.sh：render（含 --cache-seed）+ compare 一键验收，
+  退出码 0 = 全过；当前 146/154 退出码 1（升级卡 8 张见 BLOCKER.md）。
+- 无语料卡型全部移植（分发表 stub 清零）：
+  - large_player.rs：大画-技能卡（draw_left_text 标题、双套 vertices）、
+    大画-事件卡（cost、职阶标题 offset、双套 vertices、padding 18）、
+    大画-支援卡（标题栏/文本框-BS/职业图标、slots 数定标题位、血恐切 traits 位）。
+  - misc.rs：行动卡（action_type 三档框/vertices、747×1043）、规则小卡
+    （页码框 + 按位数选字号 56/56/42）、特殊图片（盒子模型/缩略图
+    THUMBNAIL_REGIONS 全表 + PIL thumbnail round_aspect 尺寸；reducing_gap
+    两步缩放未复刻——缩略图为 UI 辅助资源不在零回归范围）、调查员小卡
+    （484×744、grayscale 滤镜按 PIL L24 公式、custom layout）。
+- 赛博数字（generate_random_braille）评估结论：依赖 Python random.seed(str)
+  的 MT19937 序列，语料无此卡型且输出本质随机装饰；set_number_value 遇
+  "赛博"如实报错（不出近似图），不移植。
+- 全量回归：146/154 不变，32 测试全过——新增卡型未影响任何已过线卡。
+
 ## 批次7 升级卡：引擎对等完成，golden 门 BLOCKER
 
 - upgrade.rs：create_upgrade_card（739×1049、标题 (370,94)52、正文 vertices

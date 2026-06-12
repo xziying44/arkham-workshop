@@ -8,6 +8,8 @@ pub mod common;
 mod act;
 mod encounter;
 mod investigator;
+mod large_player;
+mod misc;
 mod player;
 mod weakness;
 mod scenario;
@@ -83,15 +85,15 @@ fn dispatch(ctx: &mut CreatorCtx, card_json: &Value, picture: Option<Picture>) -
     match card_type {
         "调查员卡" => investigator::create_investigators_card(ctx, card_json, picture),
         "调查员卡背" => investigator::create_investigators_card_back(ctx, card_json, picture),
-        "大画-技能卡" => create_skill_large_card(ctx, card_json, picture),
-        "大画-事件卡" => create_event_large_card(ctx, card_json, picture),
-        "大画-支援卡" => create_asset_large_card(ctx, card_json, picture),
+        "大画-技能卡" => large_player::create_skill_large_card(ctx, card_json, picture),
+        "大画-事件卡" => large_player::create_event_large_card(ctx, card_json, picture),
+        "大画-支援卡" => large_player::create_asset_large_card(ctx, card_json, picture),
         _ if card_class == "弱点" => weakness::create_weakness_back(ctx, card_json, picture),
         "升级卡" => upgrade::create_upgrade_card(ctx, card_json, picture),
         "故事卡" => story::create_story_card(ctx, card_json, picture),
-        "行动卡" => create_action_card(ctx, card_json, picture),
+        "行动卡" => misc::create_action_card(ctx, card_json, picture),
         "冒险参考卡" => scenario::create_scenario_card(ctx, card_json, picture),
-        "规则小卡" => create_rule_mini_card(ctx, card_json),
+        "规则小卡" => misc::create_rule_mini_card(ctx, card_json),
         "敌人卡" => encounter::create_enemy_card(ctx, card_json, picture),
         "诡计卡" => encounter::create_treachery_card(ctx, card_json, picture),
         "地点卡" => encounter::create_location_card(ctx, card_json, picture),
@@ -111,8 +113,8 @@ fn dispatch(ctx: &mut CreatorCtx, card_json: &Value, picture: Option<Picture>) -
             );
             act::create_act_back_card(ctx, &json, picture)
         }
-        "特殊图片" => create_special_pictures(ctx, card_json, picture),
-        "调查员小卡" => create_investigator_mini_card(ctx, card_json, picture),
+        "特殊图片" => misc::create_special_pictures(ctx, card_json, picture),
+        "调查员小卡" => misc::create_investigator_mini_card(ctx, card_json, picture),
         _ => {
             // 玩家卡兜底（class/level 缺省已在预处理保证 class 存在）
             player::create_player_cards(ctx, card_json, picture)
@@ -120,25 +122,6 @@ fn dispatch(ctx: &mut CreatorCtx, card_json: &Value, picture: Option<Picture>) -
     }
 }
 
-// ---- 各卡型版式（按 Task 14-20 批次填充） ----
-
-macro_rules! 未移植 {
-    ($name:ident, $label:literal) => {
-        fn $name(_ctx: &mut CreatorCtx, _card_json: &Value, _picture: Option<Picture>) -> Result<Card> {
-            bail!(concat!("卡型「", $label, "」尚未移植"))
-        }
-    };
-}
-
-未移植!(create_skill_large_card, "大画-技能卡");
-未移植!(create_event_large_card, "大画-事件卡");
-未移植!(create_asset_large_card, "大画-支援卡");
-未移植!(create_action_card, "行动卡");
-未移植!(create_special_pictures, "特殊图片");
-未移植!(create_investigator_mini_card, "调查员小卡");
-
-fn create_rule_mini_card(_ctx: &mut CreatorCtx, _card_json: &Value) -> Result<Card> {
-    bail!("卡型「规则小卡」尚未移植")
-}
+// 全部卡型版式已移植（Task 14-20 + Task 22）
 
 
