@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react'
 import { Card, Flex, Select, Typography, App as AntApp } from 'antd'
 import { useTranslation } from 'react-i18next'
-import { getConfig, setConfig } from '../../api/config'
-import { getCurrentLanguage, setLanguage } from '../../locales'
+import { getConfig, setConfig } from '../../shared/api/config'
+import { getCurrentLanguage, setLanguage } from '../../shared/i18n'
 
 export default function Settings() {
   const { t } = useTranslation()

@@ -1,10 +1,10 @@
 // 主编辑器三栏：文件树 | 表单编辑 | 图像预览（对等旧 WorkspaceMain.vue 桌面布局）
 import { useState } from 'react'
 import { Flex } from 'antd'
-import FileTreePanel from '../../components/FileTreePanel'
-import FormEditPanel from '../../components/FormEditPanel'
-import ImagePreviewPanel from '../../components/ImagePreviewPanel'
-import ResizeSplitter from '../../components/ResizeSplitter'
+import { FileTreePanel } from '../file-tree'
+import { CardFormPanel as FormEditPanel } from '../card-form'
+import { CardPreviewPanel as ImagePreviewPanel } from '../card-preview'
+import ResizeSplitter from '../../shared/ui/ResizeSplitter'
 
 const LEFT_KEY = 'arkham-panel-left'
 const RIGHT_KEY = 'arkham-panel-right'

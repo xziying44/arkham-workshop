@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { Button, Modal, Space, Typography } from 'antd'
 import { useTranslation } from 'react-i18next'
-import { setLanguage } from '../locales'
+import { setLanguage } from '../../shared/i18n'
 
 const STORAGE_KEY = 'arkham-language-selected'
 

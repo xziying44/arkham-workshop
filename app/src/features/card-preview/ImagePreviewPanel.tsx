@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Alert, Empty, Flex, Segmented, Spin } from 'antd'
 import { useTranslation } from 'react-i18next'
-import { generateCard } from '../api/card'
-import { useWorkspaceStore } from '../store/workspace'
+import { generateCard } from '../../shared/api/card'
+import { useWorkspaceStore } from '../../shared/store/workspace'
 
 const DEBOUNCE_MS = 500
 

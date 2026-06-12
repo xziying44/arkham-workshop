@@ -13,7 +13,7 @@ import {
 import { useTranslation } from 'react-i18next'
 import WorkspaceMain from './WorkspaceMain'
 import DeckBuilderStub from './DeckBuilderStub'
-import Settings from './Settings'
+import { SettingsPage as Settings } from '../settings'
 import About from './About'
 
 interface Props {
@@ -33,25 +33,31 @@ export default function WorkspacePage(props: Props) {
 
   return (
     <Layout style={{ height: '100%' }}>
-      <Layout.Sider width={200} collapsible collapsedWidth={56}>
+      <Layout.Sider
+        width={200}
+        collapsible
+        collapsedWidth={56}
+        style={{ borderRight: '1px solid var(--ak-border-subtle)' }}
+      >
         <Flex vertical style={{ height: '100%' }}>
           <Button
             type="text"
             icon={<ArrowLeftOutlined />}
-            style={{ margin: 8, color: '#fff', textAlign: 'left' }}
+            style={{ margin: 8, textAlign: 'left' }}
             onClick={props.onNavigateToHome}
           >
             {t('workspace.sidebar.backToHome')}
           </Button>
           <Typography.Text
             ellipsis
-            style={{ color: 'rgba(255,255,255,0.65)', padding: '0 16px 8px' }}
+            className="ak-display"
+            type="secondary"
+            style={{ padding: '0 16px 8px' }}
             title={props.projectPath}
           >
             {props.projectName}
           </Typography.Text>
           <Menu
-            theme="dark"
             mode="inline"
             selectedKeys={[area]}
             onClick={({ key }) => setArea(key as AreaKey)}
@@ -66,7 +72,7 @@ export default function WorkspacePage(props: Props) {
           <Button
             type="text"
             icon={props.dark ? <SunOutlined /> : <MoonOutlined />}
-            style={{ margin: 8, color: '#fff' }}
+            style={{ margin: 8 }}
             onClick={props.onToggleTheme}
           />
         </Flex>

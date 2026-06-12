@@ -1,0 +1,65 @@
+/* 全局样式：视口约束 + 主题 CSS 变量（与 tokens.ts 同源同值） */
+
+:root {
+  --ak-bg-base: #16140f;
+  --ak-bg-panel: #1e1b15;
+  --ak-bg-elevated: #262219;
+  --ak-text-primary: #e8e0cf;
+  --ak-text-secondary: #a89e88;
+  --ak-accent: #b8923e;
+  --ak-border: #3a342a;
+  --ak-border-subtle: #2b2720;
+  --ak-font-display: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
+  --ak-font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+}
+
+[data-theme='light'] {
+  --ak-bg-base: #efe7d6;
+  --ak-bg-panel: #f5efe2;
+  --ak-bg-elevated: #faf6ec;
+  --ak-text-primary: #2b2418;
+  --ak-text-secondary: #6e614f;
+  --ak-accent: #8a6a24;
+  --ak-border: #d4c8ab;
+  --ak-border-subtle: #e2d8bf;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--ak-bg-base);
+  color: var(--ak-text-primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 标题统一衬线（档案标签质感） */
+h1,
+h2,
+h3,
+.ak-display {
+  font-family: var(--ak-font-display);
+  letter-spacing: 0.02em;
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ak-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

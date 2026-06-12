@@ -16,9 +16,9 @@ import {
   getFileContent,
   getFileTree,
   renameItem,
-} from '../api/workspace'
-import type { FileNode } from '../api/types'
-import { useWorkspaceStore } from '../store/workspace'
+} from '../../shared/api/workspace'
+import type { FileNode } from '../../shared/api/types'
+import { useWorkspaceStore } from '../../shared/store/workspace'
 
 /** FileNode → antd TreeDataNode */
 function toTreeData(node: FileNode): TreeDataNode {

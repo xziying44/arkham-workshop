@@ -14,10 +14,10 @@ import {
 } from 'antd'
 import { SaveOutlined, UploadOutlined } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
-import { cardTypeConfigs, cardTypeOptions } from '../config/cardTypeConfigs'
-import type { FormField } from '../config/cardTypeConfigs'
-import { saveFileContent } from '../api/workspace'
-import { useWorkspaceStore } from '../store/workspace'
+import { cardTypeConfigs, cardTypeOptions } from '../../config/cardTypeConfigs'
+import type { FormField } from '../../config/cardTypeConfigs'
+import { saveFileContent } from '../../shared/api/workspace'
+import { useWorkspaceStore } from '../../shared/store/workspace'
 
 /** showCondition 判定（对等旧 FormEditPanel 显隐逻辑） */
 function isVisible(field: FormField, data: Record<string, unknown>): boolean {
