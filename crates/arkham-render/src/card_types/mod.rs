@@ -5,7 +5,9 @@
 //! （绝不静默出错图）。
 
 pub mod common;
+mod encounter;
 mod player;
+mod weakness;
 mod scenario;
 mod story;
 
@@ -81,15 +83,15 @@ fn dispatch(ctx: &mut CreatorCtx, card_json: &Value, picture: Option<Picture>) -
         "大画-技能卡" => create_skill_large_card(ctx, card_json, picture),
         "大画-事件卡" => create_event_large_card(ctx, card_json, picture),
         "大画-支援卡" => create_asset_large_card(ctx, card_json, picture),
-        _ if card_class == "弱点" => create_weakness_back(ctx, card_json, picture),
+        _ if card_class == "弱点" => weakness::create_weakness_back(ctx, card_json, picture),
         "升级卡" => create_upgrade_card(ctx, card_json, picture),
         "故事卡" => story::create_story_card(ctx, card_json, picture),
         "行动卡" => create_action_card(ctx, card_json, picture),
         "冒险参考卡" => scenario::create_scenario_card(ctx, card_json, picture),
         "规则小卡" => create_rule_mini_card(ctx, card_json),
-        "敌人卡" => create_enemy_card(ctx, card_json, picture),
-        "诡计卡" => create_treachery_card(ctx, card_json, picture),
-        "地点卡" => create_location_card(ctx, card_json, picture),
+        "敌人卡" => encounter::create_enemy_card(ctx, card_json, picture),
+        "诡计卡" => encounter::create_treachery_card(ctx, card_json, picture),
+        "地点卡" => encounter::create_location_card(ctx, card_json, picture),
         "场景卡-大画" | "密谋卡-大画" => create_large_picture(ctx, card_json, picture),
         "场景卡" | "密谋卡" => {
             if card_json.get("is_back").map(json::py_truthy).unwrap_or(false) {
@@ -130,12 +132,8 @@ macro_rules! 未移植 {
 未移植!(create_skill_large_card, "大画-技能卡");
 未移植!(create_event_large_card, "大画-事件卡");
 未移植!(create_asset_large_card, "大画-支援卡");
-未移植!(create_weakness_back, "弱点");
 未移植!(create_upgrade_card, "升级卡");
 未移植!(create_action_card, "行动卡");
-未移植!(create_enemy_card, "敌人卡");
-未移植!(create_treachery_card, "诡计卡");
-未移植!(create_location_card, "地点卡");
 未移植!(create_large_picture, "场景/密谋卡-大画");
 未移植!(create_act_card, "场景/密谋卡");
 未移植!(create_act_back_card, "场景/密谋卡背");

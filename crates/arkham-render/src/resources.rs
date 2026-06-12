@@ -462,6 +462,11 @@ impl FontManager {
     }
 
     /// set_lang 对等：未找到时回退第一个可用语言
+    /// 清空文本盒缓存（每卡渲染前调用，避免族名碰撞跨卡传播）
+    pub fn clear_text_box_cache(&self) {
+        self.text_box_cache.borrow_mut().clear();
+    }
+
     pub fn set_lang(&mut self, lang: &str) {
         if self.lang.as_deref() == Some(lang) {
             return;

@@ -1154,8 +1154,8 @@ impl Card {
         position: (i64, i64),
         text: &str,
         font_size: i64,
-        color: &str,
-        stroke_color: &str,
+        color: &ColorSpec,
+        stroke_color: &ColorSpec,
     ) -> Result<()> {
         use crate::rich_text::getrgb;
         if text.is_empty() {
@@ -1207,8 +1207,16 @@ impl Card {
         if number == "x" && matches!(self.card_type.as_str(), "场景卡" | "密谋卡") {
             y -= 4;
         }
-        let fill = getrgb(color).unwrap_or_else(|| vec![0, 0, 0]);
-        let stroke = getrgb(stroke_color).unwrap_or_else(|| vec![0, 0, 0]);
+        // Python 端 color 可为 hex 字符串或元组（地点卡线索值传 (0,0,0)/(255,255,255)）
+        let resolve = |c: &ColorSpec| -> Vec<u8> {
+            match c {
+                ColorSpec::Str(s) => getrgb(s).unwrap_or_else(|| vec![0, 0, 0]),
+                ColorSpec::Rgb(rgb) => rgb.to_vec(),
+                ColorSpec::Rgba(rgba) => rgba[..3].to_vec(),
+            }
+        };
+        let fill = resolve(color);
+        let stroke = resolve(stroke_color);
         let ink = [fill[0], fill[1], fill[2], 255];
         let stroke_ink = [stroke[0], stroke[1], stroke[2], 255];
         self.draw_text_stroked(font_manager, x, y, &number, font_ref, ink, 2.0, stroke_ink)?;
@@ -2127,8 +2135,8 @@ mod tests {
                     pos("position"),
                     s("text"),
                     i("font_size"),
-                    "#f8f1e4",
-                    "#060001",
+                    &ColorSpec::Str("#f8f1e4".into()),
+                    &ColorSpec::Str("#060001".into()),
                 )
                 .unwrap(),
             "set_footer_information" => {
