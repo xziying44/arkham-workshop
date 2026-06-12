@@ -507,6 +507,311 @@ impl Card {
         Ok(layer)
     }
 
+    /// _paste_by_center 对等：按中心点粘贴（contain）
+    pub fn paste_by_center(&mut self, image: &PilImage, center: (i64, i64), size: (i64, i64)) {
+        let x = center.0 - size.0.div_euclid(2);
+        let y = center.1 - size.1.div_euclid(2);
+        self.paste_image(image, &[x, y, size.0, size.1], "contain", &[], 0);
+    }
+
+    /// invert_rgba_image 对等：RGB 取反，alpha 不变
+    pub fn invert_rgba_image(img: &PilImage) -> PilImage {
+        let mut out = img.clone();
+        for p in out.pixels.pixels_mut() {
+            p[0] = 255 - p[0];
+            p[1] = 255 - p[1];
+            p[2] = 255 - p[2];
+        }
+        out
+    }
+
+    /// paste_with_multiply_blend 对等：正片叠底 + 覆盖层 alpha 蒙版
+    pub fn paste_with_multiply_blend(&mut self, overlay: &PilImage, position: (i64, i64)) {
+        let (x, y) = position;
+        let (w, h) = overlay.pixels.dimensions();
+        // base_crop = self.image.convert('RGB').crop(...)（RGBA 画布 RGB 部分）
+        let base = crop_py(
+            &self.image.pixels,
+            (x as f64, y as f64, (x + w as i64) as f64, (y + h as i64) as f64),
+        );
+        // ImageChops.multiply：逐通道 MULDIV255；RGB 模式 alpha 不参与（恒 255）
+        let mut blended = RgbaImage::new(w, h);
+        for ((b, o), out) in base.pixels().zip(overlay.pixels.pixels()).zip(blended.pixels_mut())
+        {
+            for c in 0..3 {
+                let tmp = b[c] as u32 * o[c] as u32 + 128;
+                out[c] = (((tmp >> 8) + tmp) >> 8) as u8;
+            }
+            out[3] = 255;
+        }
+        // paste(blended, position, mask=overlay.alpha)
+        let mut mask = GrayImage::new(w, h);
+        for (m, p) in mask.pixels_mut().zip(overlay.pixels.pixels()) {
+            m[0] = p[3];
+        }
+        paste_masked_l(&mut self.image.pixels, &blended, &mask, x, y);
+    }
+
+    /// add_submit_icon 对等：添加投入图标
+    pub fn add_submit_icon(&mut self, image_manager: &mut ImageManager, name: &str) {
+        if !matches!(name, "意志" | "战力" | "敏捷" | "智力" | "狂野") {
+            return;
+        }
+        let mut ui_name = format!("投入-{}-{}", self.card_class, name);
+        if matches!(self.card_type.as_str(), "大画-事件卡" | "大画-支援卡" | "大画-技能卡") {
+            ui_name = format!("投入-大画卡-{}-{}", self.card_class, name);
+        }
+        if let Some(img) = image_manager.get_image(&ui_name).cloned() {
+            self.paste_image(&img, &[0, 167 + self.submit_index * 80], "contain", &[], 0);
+        }
+        self.submit_index += 1;
+    }
+
+    /// set_card_level 对等：设置卡牌等级
+    pub fn set_card_level(&mut self, image_manager: &mut ImageManager, level: Option<i64>) {
+        if self.card_type == "大画-技能卡" {
+            let mut ui_name = format!("大画-等级框-{}", self.card_class);
+            if self.card_class == "弱点" {
+                ui_name += "-无等级";
+            } else if let Some(l) = level.filter(|l| (1..6).contains(l)) {
+                ui_name += &format!("-等级{l}");
+            } else {
+                ui_name += "-无等级";
+            }
+            if let Some(img) = image_manager.get_image(&ui_name).cloned() {
+                self.paste_image(&img, &[-4, 12], "contain", &[], 0);
+            }
+            return;
+        }
+        if matches!(self.card_type.as_str(), "大画-事件卡" | "大画-支援卡") {
+            let mut ui_name = format!("大画-费用框-{}", self.card_class);
+            if self.card_class == "弱点" {
+                ui_name += "-无等级";
+            } else if let Some(l) = level.filter(|l| (1..6).contains(l)) {
+                ui_name += &format!("-等级{l}");
+            } else {
+                ui_name += "-无等级";
+            }
+            if let Some(img) = image_manager.get_image(&ui_name).cloned() {
+                self.paste_image(&img, &[0, 0], "contain", &[], 0);
+            }
+            return;
+        }
+        if level == Some(-2)
+            && matches!(self.card_type.as_str(), "事件卡" | "支援卡" | "技能卡")
+        {
+            // 定制标
+            let (position, type_name, position_none): ((i64, i64), &str, (i64, i64)) =
+                match self.card_type.as_str() {
+                    "事件卡" => ((16, 13), "事件支援", (12, 12)),
+                    "支援卡" => ((16, 13), "事件支援", (12, 12)),
+                    _ => ((12, 55), "技能", (15, 55)),
+                };
+            let custom = image_manager
+                .get_image(&format!("定制标-{}-{}", type_name, self.card_class))
+                .cloned();
+            let (img, position) = match custom {
+                Some(img) => (Some(img), position),
+                None => (
+                    image_manager
+                        .get_image(&format!("{}-无等级", self.card_type))
+                        .cloned(),
+                    position_none,
+                ),
+            };
+            if let Some(img) = img {
+                self.paste_image(&img, &[position.0, position.1], "contain", &[], 0);
+            }
+        } else {
+            // 其他
+            let (position_level, position_none): ((i64, i64), (i64, i64)) =
+                match self.card_type.as_str() {
+                    "事件卡" => {
+                        if self.card_class == "多职阶" {
+                            ((25, 74), (12, 12))
+                        } else {
+                            ((25, 73), (12, 12))
+                        }
+                    }
+                    "支援卡" => ((25, 77), (12, 12)),
+                    _ => ((25, 77), (15, 55)),
+                };
+            if let Some(l) = level.filter(|l| (1..6).contains(l)) {
+                if let Some(img) = image_manager
+                    .get_image(&format!("{}-等级{}", self.card_type, l))
+                    .cloned()
+                {
+                    self.paste_image(
+                        &img,
+                        &[position_level.0, position_level.1],
+                        "contain",
+                        &[],
+                        0,
+                    );
+                }
+            } else if level != Some(0) {
+                if let Some(img) = image_manager
+                    .get_image(&format!("{}-无等级", self.card_type))
+                    .cloned()
+                {
+                    self.paste_image(
+                        &img,
+                        &[position_none.0, position_none.1],
+                        "contain",
+                        &[],
+                        0,
+                    );
+                }
+            }
+        }
+    }
+
+    /// add_slots 对等：添加槽位
+    pub fn add_slots(&mut self, image_manager: &mut ImageManager, slots: &str) {
+        if !matches!(
+            slots,
+            "双手" | "双法术" | "塔罗" | "手部" | "法术" | "盟友" | "身体" | "饰品"
+        ) {
+            return;
+        }
+        if self.card_type == "大画-支援卡" {
+            if let Some(img) = image_manager.get_image(&format!("大画-槽位-{slots}")).cloned() {
+                self.paste_image(&img, &[646 - self.slots_index * 50, 42], "contain", &[], 0);
+            }
+            self.slots_index += 1;
+            return;
+        }
+        if let Some(img) = image_manager.get_image(&format!("槽位-{slots}")).cloned() {
+            self.paste_image(&img, &[603 - self.slots_index * 105, 900], "contain", &[], 0);
+        }
+        self.slots_index += 1;
+    }
+
+    /// set_basic_weakness_icon 对等：基础弱点图标
+    pub fn set_basic_weakness_icon(&mut self, image_manager: &mut ImageManager) {
+        let (im, ps): (Option<PilImage>, (i64, i64)) = match self.card_type.as_str() {
+            "技能卡" => (image_manager.get_image("遭遇组-基础弱点-1").cloned(), (631, 15)),
+            "事件卡" => (image_manager.get_image("遭遇组-基础弱点-1").cloned(), (324, 495)),
+            "支援卡" => (image_manager.get_image("遭遇组-基础弱点-1").cloned(), (637, 3)),
+            "诡计卡" => (image_manager.get_image("遭遇组-基础弱点-2").cloned(), (311, 490)),
+            _ => (None, (0, 0)),
+        };
+        if let Some(im) = im {
+            self.paste_image(&im, &[ps.0, ps.1], "contain", &[], 0);
+        }
+    }
+
+    /// set_subclass_icon 对等：多职阶子职业图标（从右到左）
+    pub fn set_subclass_icon(&mut self, image_manager: &mut ImageManager, subclass: &[String]) {
+        if subclass.is_empty() {
+            return;
+        }
+        self.subclass_num = subclass.len() as i64;
+        let start_ps: (i64, i64) = match self.card_type.as_str() {
+            "支援卡" => (634, 4),
+            "事件卡" => {
+                if subclass.len() == 3 {
+                    (418, 498)
+                } else {
+                    (368, 498)
+                }
+            }
+            _ => (0, 0),
+        };
+        for i in 0..subclass.len() {
+            let item = &subclass[subclass.len() - i - 1];
+            if let Some(im) = image_manager.get_image(&format!("多职阶-{item}")).cloned() {
+                self.paste_image(
+                    &im,
+                    &[start_ps.0 - i as i64 * 89, start_ps.1],
+                    "contain",
+                    &[],
+                    0,
+                );
+            }
+        }
+    }
+
+    /// set_location_icon 对等：地点图标（0 为地点本体，1-6 为连接符号）
+    pub fn set_location_icon(&mut self, image_manager: &mut ImageManager, index: i64, icon: &str) {
+        let link_position: [(i64, i64); 6] =
+            [(129, 932), (211, 917), (293, 910), (375, 910), (457, 917), (539, 932)];
+        let im = image_manager.get_image(&format!("地点标识-{icon}")).cloned();
+        if index == 0 {
+            if let Some(base) = image_manager.get_image("地点标识-标识底").cloned() {
+                self.paste_image(&base, &[15, 8], "contain", &[], 0);
+            }
+            if let Some(im) = im {
+                self.paste_image(&im, &[21, 14, 70, 70], "contain", &[], 0);
+            }
+        } else if (1..7).contains(&index) {
+            if let Some(im) = im {
+                let p = link_position[(index - 1) as usize];
+                self.paste_image(&im, &[p.0, p.1], "contain", &[], 0);
+            }
+        }
+    }
+
+    /// set_encounter_icon 对等：遭遇组图标（名称或现成图像）
+    pub fn set_encounter_icon(
+        &mut self,
+        image_manager: &mut ImageManager,
+        icon: Option<&PilImage>,
+        icon_name: Option<&str>,
+        size: Option<(i64, i64)>,
+    ) {
+        let im: Option<PilImage> = match (icon, icon_name) {
+            (Some(img), _) => Some(img.clone()),
+            (None, Some(name)) => image_manager.get_image(name).cloned(),
+            (None, None) => return,
+        };
+        // 各卡型中心点与默认大小
+        let config: Option<((i64, i64), (i64, i64))> = match self.card_type.as_str() {
+            "地点卡" => Some(((370, 518), (60, 60))),
+            "敌人卡" => Some(((369, 574), (60, 60))),
+            "诡计卡" => {
+                if self.card_class == "弱点" {
+                    if let Some(ui) = image_manager.get_image("弱点-诡计卡-遭遇组").cloned() {
+                        self.paste_by_center(&ui, (371, 530), (122, 73));
+                    }
+                }
+                Some(((372, 536), (60, 60)))
+            }
+            "故事卡" => Some(((642, 98), (60, 60))),
+            "冒险参考卡" => Some(((372, 152), (60, 60))),
+            "密谋卡" => {
+                if !self.is_back && self.is_mirror {
+                    Some(((282 + 26, 83), (60, 60)))
+                } else if self.is_back {
+                    Some(((98, 140), (68, 68)))
+                } else {
+                    Some(((742, 85), (60, 60)))
+                }
+            }
+            "场景卡" => {
+                if !self.is_back && self.is_mirror {
+                    Some(((742 + 26, 85), (60, 60)))
+                } else if self.is_back {
+                    Some(((98, 140), (68, 68)))
+                } else {
+                    Some(((282, 83), (60, 60)))
+                }
+            }
+            "密谋卡-大画" => Some(((106, 448), (72, 72))),
+            "场景卡-大画" => Some(((106, 503), (82, 82))),
+            "支援卡" if self.card_class == "中立" => {
+                if let Some(ui) = image_manager.get_image("支援卡-遭遇组").cloned() {
+                    self.paste_by_center(&ui, (671, 44), (88, 88));
+                }
+                Some(((672, 40), (60, 60)))
+            }
+            _ => None,
+        };
+        if let (Some((center, default_size)), Some(im)) = (config, im) {
+            self.paste_by_center(&im, center, size.unwrap_or(default_size));
+        }
+    }
+
     pub fn apply_boundary_offset(
         vertices: &[(f64, f64)],
         top: f64,
