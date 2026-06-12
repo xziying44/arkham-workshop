@@ -13,3 +13,4 @@ base64.workspace = true
 freetype-rs = "0.36"
 regex.workspace = true
 fancy-regex.workspace = true
+mozjpeg = "0.10.13"

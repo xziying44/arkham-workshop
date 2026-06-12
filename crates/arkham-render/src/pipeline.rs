@@ -50,15 +50,11 @@ impl Pipeline {
                 Ok(b) => b,
                 Err(_) => return None, // Python 打印错误后返回 None
             };
-            let img = match image::load_from_memory(&bytes) {
-                Ok(i) => i,
+            let pil = match crate::jpeg::decode_image_bytes(&bytes) {
+                Ok(p) => p,
                 Err(_) => return None,
             };
-            let mode = match img.color() {
-                image::ColorType::Rgba8 | image::ColorType::La8 => ImageMode::Rgba,
-                _ => ImageMode::Rgb,
-            };
-            return Some(Picture::Image(PilImage { mode, pixels: img.to_rgba8() }));
+            return Some(Picture::Image(pil));
         }
         // picture_path 相对路径解析（CLI 语境按当前目录）
         let picture_path = json_data
@@ -112,12 +108,8 @@ impl Pipeline {
             if !path.exists() {
                 bail!("遭遇卡背图片不存在: {}", filename);
             }
-            let img = image::open(&path).with_context(|| format!("打开卡背失败: {filename}"))?;
-            let mode = match img.color() {
-                image::ColorType::Rgba8 | image::ColorType::La8 => ImageMode::Rgba,
-                _ => ImageMode::Rgb,
-            };
-            let pil = PilImage { mode, pixels: img.to_rgba8() };
+            let pil = crate::jpeg::open_image_path(&path)
+                .with_context(|| format!("打开卡背失败: {filename}"))?;
             let pil = Self::center_crop_if_larger(&pil, (739, 1049));
             return Ok(Card::from_pil_image(pil));
         }

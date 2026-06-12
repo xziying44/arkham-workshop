@@ -6,7 +6,7 @@
 ## 当前状态
 
 - 当前里程碑：M6 卡型分批对等（入口管线已打通，render 子命令可跑全语料）
-- 全量通过率：18 / 154（批次1 冒险参考卡 + 批次2 故事卡全过）
+- 全量通过率：55 / 154（批次1-3 全过；抽查与本机旧栈 0 像素差）
 
 ## 里程碑
 
@@ -27,7 +27,7 @@
 |---|---|---|---|
 | 1 | 冒险参考卡 | 9 | 9 ✅ |
 | 2 | 故事卡 | 9 | 9 ✅ |
-| 3 | 技能/事件/支援 | 37 | 0 |
+| 3 | 技能/事件/支援 | 37 | 37 ✅ |
 | 4 | 敌人/诡计/地点 | 42 | 0 |
 | 5 | 场景/密谋/大画 | 32 | 0 |
 | 6 | 调查员/调查员卡背 | 17 | 0 |
@@ -75,6 +75,21 @@
 - Rust Card 设计：不持有管理器引用，文本/装配方法接收 (&mut FontManager, &ImageManager)
   参数，方法内临时构造 RichTextRenderer（其状态均为确定性派生，数值等价）；
   Card.image 为 RGBA 透明底（PilImage mode Rgba）；last_render_list 收集 RenderItem。
+
+## 批次2/3 完成 + JPEG 解码对齐（重大）
+
+- story.rs（故事卡 9/9）、player.rs（技能/事件/支援 37/37）。
+- **JPEG 解码差异修复**：image crate 纯 Rust 解码器与 Pillow 的 libjpeg-turbo
+  IDCT 舍入不同（最大通道差 4，146/154 张 JPEG 底图全图微差，SSIM 仍过线但
+  非位级一致）。新增 jpeg.rs 走 mozjpeg crate（libjpeg-turbo 解码端，
+  islow IDCT + fancy upsampling，无 nasm 退化 C 实现位级不变）。
+  接入点：pipeline.get_card_base64 / 卡背打开 / common.open_picture。
+- **三方验证工具 tools/parity/verify_local.py**：本机旧栈完整管线渲指定 id，
+  与 /tmp/candidate（Rust）和 golden 分别 diff。修复后 000/112/122/132
+  本机旧栈 vs Rust = 0 像素差；vs golden 仅余 macOS 环境页脚字形差
+  （~2000 像素，SSIM 影响 ~0.004）。
+- 结论：**Rust 引擎与本机旧 Python 引擎位级一致**；golden 残差全部来自
+  生成环境（macOS）固有差异，过线无虞。
 
 ## Task 14 完成（批次1 冒险参考卡 9/9）
 

@@ -5,6 +5,7 @@
 //! （绝不静默出错图）。
 
 pub mod common;
+mod player;
 mod scenario;
 mod story;
 
@@ -109,7 +110,7 @@ fn dispatch(ctx: &mut CreatorCtx, card_json: &Value, picture: Option<Picture>) -
         "调查员小卡" => create_investigator_mini_card(ctx, card_json, picture),
         _ => {
             // 玩家卡兜底（class/level 缺省已在预处理保证 class 存在）
-            create_player_cards(ctx, card_json, picture)
+            player::create_player_cards(ctx, card_json, picture)
         }
     }
 }
@@ -145,6 +146,4 @@ fn create_rule_mini_card(_ctx: &mut CreatorCtx, _card_json: &Value) -> Result<Ca
     bail!("卡型「规则小卡」尚未移植")
 }
 
-fn create_player_cards(_ctx: &mut CreatorCtx, _card_json: &Value, _picture: Option<Picture>) -> Result<Card> {
-    bail!("卡型「玩家卡」尚未移植")
-}
+

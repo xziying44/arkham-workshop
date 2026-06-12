@@ -16,14 +16,8 @@ pub fn open_picture(card_json: &Value, picture: Option<&Picture>) -> Result<Opti
     };
     let image = match picture {
         Picture::Image(img) => img.clone(),
-        Picture::Path(path) => match image::open(path) {
-            Ok(img) => {
-                let mode = match img.color() {
-                    image::ColorType::Rgba8 | image::ColorType::La8 => ImageMode::Rgba,
-                    _ => ImageMode::Rgb,
-                };
-                PilImage { mode, pixels: img.to_rgba8() }
-            }
+        Picture::Path(path) => match crate::jpeg::open_image_path(std::path::Path::new(path)) {
+            Ok(pil) => pil,
             Err(_) => return Ok(None),
         },
     };

@@ -9,6 +9,7 @@ pub mod card;
 pub mod card_types;
 pub mod compose;
 pub mod effects;
+pub mod jpeg;
 pub mod json;
 pub mod layout;
 pub mod parser;
