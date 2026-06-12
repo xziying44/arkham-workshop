@@ -31,6 +31,13 @@
     三栏主编辑器（文件树/配置驱动表单/debounce 预览），语言包与卡型配置
     从旧前端原样迁移；pnpm build 通过。
   - 渲染回归：154/154 保持绿；全量测试 38 通过。
+- **架构重组与主题系统（2026-06-13，响应用户反馈"旧 UI 臃肿且 AI 味"）**：
+  - app/ARCHITECTURE.md 硬约束：features 切片 + shared 层、单文件 ≤300 行
+    （pnpm lint:size 强制，当前最大业务文件 122 行）、数据逻辑进 hooks；
+  - 阿卡姆神秘学主题：shared/theme/tokens.ts 唯一视觉来源（炭墨/古金/羊皮纸、
+    衬线标题、低圆角），antd token 映射 + CSS 变量双轨，硬编码色值清零；
+  - 首页重设计（品牌区+操作区分栏）、三栏面板统一 PanelHeader、
+    file-tree/card-form/card-preview 全部 hooks 化拆分。
 - 待办：GUI 交互冒烟需有显示器环境（用户侧 `pnpm --dir app tauri dev`）；
   复杂表单控件（class-selector/富文本工具栏）、DeckBuilder、内容包随后续任务。
 
