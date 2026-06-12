@@ -196,13 +196,13 @@ pub fn resize_lanczos(src: &RgbaImage, out_w: u32, out_h: u32) -> RgbaImage {
 
 /// ImagingUtils.h SHIFTFORDIV255
 #[inline]
-fn shift_for_div255(a: u32) -> u32 {
+pub(crate) fn shift_for_div255(a: u32) -> u32 {
     ((a >> 8) + a) >> 8
 }
 
 /// ImagingUtils.h BLEND（DIV255(in1*(255-mask) + in2*mask)）
 #[inline]
-fn blend(mask: u8, in1: u8, in2: u8) -> u8 {
+pub(crate) fn blend(mask: u8, in1: u8, in2: u8) -> u8 {
     let tmp = in1 as u32 * (255 - mask) as u32 + in2 as u32 * mask as u32 + 128;
     shift_for_div255(tmp) as u8
 }
