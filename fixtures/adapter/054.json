@@ -1,0 +1,29 @@
+{
+ "Notes": "back",
+ "body": "【强制】 - 你调查月下洞穴时技能检定失败后：其隐藏值-2，直到你回合结束。",
+ "card_number": "222",
+ "class": "中立",
+ "clues": "1<调查员>",
+ "encounter_group": "dark_side_of_the_moon",
+ "encounter_group_number": "17/37",
+ "flavor": "“……而在那些破碎立柱呈现的对称性中，似乎也隐含着某些不希望被人解明的深层黑暗含义。”<br>——H.P.洛夫克拉夫特，《梦寻秘境卡达斯》",
+ "footer_copyright": "© 2019 FFG",
+ "footer_icon_font": "<font name=\"packicon_dreameaters\"></font>",
+ "illustrator": "Régis Moulun",
+ "image_mode": 1,
+ "location_icon": "暗红漏斗",
+ "location_link": [
+  "深绿斜二",
+  "橙心"
+ ],
+ "location_type": "已揭示",
+ "name": "月之亮面",
+ "shroud": "5",
+ "subtitle": "",
+ "traits": [
+  "月面",
+  "遗迹"
+ ],
+ "type": "地点卡",
+ "victory": 2
+}

@@ -1,0 +1,24 @@
+{
+ "body": "快速。可在任意⚡时间段期间打出。\n你每控制一张不同职阶的卡牌，获得1资源。",
+ "card_number": "50",
+ "class": "流浪者",
+ "cost": 0,
+ "encounter_group_number": "",
+ "flavor": "要是有什么事是你不该做的，那它当然不会合法。",
+ "footer_copyright": "© 2021 FFG",
+ "footer_icon_font": "<font name=\"packicon_edge\"></font>",
+ "illustrator": "Alexandre Dainche",
+ "image_mode": 1,
+ "level": 1,
+ "name": "欺骗制度",
+ "submit_icon": [
+  "智力",
+  "敏捷"
+ ],
+ "subtitle": "",
+ "traits": [
+  "技巧",
+  "协作"
+ ],
+ "type": "事件卡"
+}

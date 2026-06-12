@@ -1,0 +1,22 @@
+{
+ "body": "场上有至少3个毁灭标记时，预见未来获得❓(场上有至少6个毁灭标记时，改为预见未来获得❓❓)。",
+ "card_number": "34",
+ "class": "潜修者",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "末日将至。",
+ "footer_copyright": "© 2018 FFG",
+ "footer_icon_font": "<font name=\"packicon_circle\"></font>",
+ "illustrator": "Torstein Nordstrand",
+ "image_mode": 1,
+ "level": 0,
+ "name": "预见未来",
+ "submit_icon": [
+  "狂野"
+ ],
+ "subtitle": "",
+ "traits": [
+  "精通"
+ ],
+ "type": "技能卡"
+}

@@ -1,0 +1,27 @@
+{
+ "body": "🔵 在创建场景牌库时，使用本遭遇组新版的场景3替换原版的场景3。将原版的场景3从游戏中移除。\n🔵 在创建宇宙时，加入<i>重返黑色王座</i>遭遇组中3张新的宇宙地点。\n🔵 在游戏开始时，调查员们可以从冒险参考卡牌上移除2个资源标记，使每位调查员开始游戏时都有一个夜魇坐骑剧情支援放置在场。将所有剩余的夜魇坐骑从游戏中移除。",
+ "card_number": "",
+ "class": "中立",
+ "content_hash": "0bfdc327f54ee6929e9e5b597357067e88547595238516aa3efacb4da47b2d32",
+ "created_at": "",
+ "deck_options": [],
+ "encounter_group": "return_to_before_the_black_throne",
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2021 FFG",
+ "footer_icon_font": "<font name=\"packicon_circle\"></font>",
+ "id": "",
+ "illustrator": "",
+ "image_mode": 1,
+ "is_back": true,
+ "language": "zh",
+ "name": "重返黑色王座",
+ "scenario_type": 2,
+ "subtitle": "- 在创建场景牌库时，使用本遭遇组新版的场景3替换原版的场景3。将原版的场景3从游戏中移除。",
+ "tts_config": {
+  "script_id": "6CE0A5AD",
+  "version": "v2"
+ },
+ "type": "冒险参考卡",
+ "version": "1.0"
+}

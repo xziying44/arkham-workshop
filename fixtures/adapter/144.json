@@ -1,0 +1,21 @@
+{
+ "body": "每轮最多2张<trait>抉择</trait>。\n【显现】 - 揭示遭遇牌库顶3张卡牌。选择一位调查员抽取1张揭示的卡牌，弃掉其余卡牌。然后，选择一位调查员发现任意已揭示地点的1个线索。",
+ "card_number": "111",
+ "class": "生存者",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2022 FFG",
+ "footer_icon_font": "<font name=\"packicon_scarlet\"></font>",
+ "illustrator": "David Hovey",
+ "image_mode": 1,
+ "level": 1,
+ "name": "野兽本性",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "抉择",
+  "洞察"
+ ],
+ "type": "事件卡"
+}

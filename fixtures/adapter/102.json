@@ -1,0 +1,25 @@
+{
+ "body": "每次技能检定最多投入1张。\n你剩余神智值为3点或更少才可投入技能检定。",
+ "card_number": "116",
+ "class": "中立",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_carcosa\"></font>",
+ "illustrator": "Melissa Findley",
+ "image_mode": 1,
+ "level": 0,
+ "name": "临危祷告",
+ "submit_icon": [
+  "意志",
+  "意志",
+  "意志",
+  "意志"
+ ],
+ "subtitle": "",
+ "traits": [
+  "绝望"
+ ],
+ "type": "技能卡"
+}

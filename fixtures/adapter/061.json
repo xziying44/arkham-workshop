@@ -1,0 +1,22 @@
+{
+ "body": "",
+ "card_number": "123",
+ "class": "中立",
+ "encounter_group": "in_too_deep",
+ "encounter_group_number": "1/35",
+ "flavor": "",
+ "footer_copyright": "© 2020 FFG",
+ "footer_icon_font": "<font name=\"packicon_innsmouth\">A</font>",
+ "illustrator": "",
+ "image_mode": 1,
+ "name": "深陷危局",
+ "scenario_card": {
+  "cultist": "-2。如果你检定失败，移动到你东面的连接地点，忽略所有屏障。",
+  "elder_thing": "-X。X为你所在地点和所有连接地点之间的屏障数。",
+  "skull": "你同一行东面每有一个地点，-1。",
+  "tablet": "-3。如果你检定失败，选择一个与你所在地点之间没有屏障的连接地点。在该地点与你所在地点之间放置1个屏障。"
+ },
+ "scenario_type": 0,
+ "subtitle": "简单/普通",
+ "type": "冒险参考卡"
+}

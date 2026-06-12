@@ -1,0 +1,22 @@
+{
+ "body": "【显现】 - 附属到你所在地点。\n位于附属地点的每个<trait>蜘蛛</trait>敌人获得反击和警戒。调查员不能移动离开附属地点。\n➡️：检定👊(3)或🦶(3)。如果你检定成功，弃掉恶心蛛网。",
+ "card_number": "103",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "spiders",
+ "encounter_group_number": "5-6/6",
+ "flavor": "",
+ "footer_copyright": "© 2019 FFG",
+ "footer_icon_font": "<font name=\"packicon_dreameaters\"></font>",
+ "illustrator": "Rafał Hrynkiewicz",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "恶心蛛网",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "障碍"
+ ],
+ "type": "诡计卡"
+}

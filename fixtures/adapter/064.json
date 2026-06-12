@@ -1,0 +1,20 @@
+{
+ "Notes": "front",
+ "body": "",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "horror_in_high_gear",
+ "encounter_group_number": "",
+ "flavor": "“左边小溪流淌的乡野要更近一些，通往伊普斯威奇的窄路在月光下一片白亮。”<br>——H. P. 洛夫克拉夫特，《印斯茅斯之影》",
+ "footer_copyright": "© 2020 FFG",
+ "footer_icon_font": "<font name=\"packicon_innsmouth\">A</font>",
+ "illustrator": "Jorge Ramos Márquez",
+ "image_mode": 1,
+ "location_type": "未揭示",
+ "name": "印斯茅斯老路",
+ "subtitle": "",
+ "traits": [
+  "道路"
+ ],
+ "type": "地点卡"
+}

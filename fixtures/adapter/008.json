@@ -1,0 +1,17 @@
+{
+ "body": "阻挡前往客厅道路的屏障消失了。揭示客厅。\n将放在一边的丽塔·钱德勒放置入场，放到客厅。将放在一边的食尸鬼祭司生成在走廊。",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "the_gathering",
+ "encounter_group_number": "",
+ "flavor": "你用在阁楼找到的木桶从地窖内装来冰雪，朝着屏障抛洒过去。屏障吞噬了冰雪，发出一阵震动和闪光，然后便在嘶嘶声中逐渐消失。",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Jose Vega",
+ "image_mode": 1,
+ "is_back": true,
+ "name": "打破屏障",
+ "serial_number": "2b",
+ "subtitle": "",
+ "type": "场景卡"
+}

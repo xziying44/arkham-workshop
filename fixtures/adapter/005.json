@@ -1,0 +1,18 @@
+{
+ "body": "",
+ "card_number": "108",
+ "class": "中立",
+ "encounter_group": "the_gathering",
+ "encounter_group_number": "5/16",
+ "flavor": "你快步上前调查，只见书房的门在眼前消失，留下一道厚实的墙壁。你被困在了书房之中，必须另寻出路。",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Jose Vega",
+ "image_mode": 1,
+ "name": "被困于此",
+ "serial_number": "1a",
+ "stage": 1,
+ "subtitle": "",
+ "threshold": "2<调查员>",
+ "type": "场景卡"
+}

@@ -1,0 +1,15 @@
+{
+ "body": "【强制】 - 在毁灭标记放置到<trait>异教徒</trait>敌人后：将其翻至线索面。\n如果一个敌人上有超过3个线索，将超出的线索移动到彰显的线索上，见下。\n教派拥有的线索数量等于场上<trait>异教徒</trait>敌人的线索总数，加上彰显的线索(见下)上的线索数量。",
+ "card_number": "71",
+ "class": "中立",
+ "encounter_group": "dealings_in_the_dark",
+ "encounter_group_number": "6/30",
+ "flavor": "",
+ "footer_copyright": "© 2022 FFG",
+ "footer_icon_font": "<font name=\"packicon_scarlet\"></font>",
+ "illustrator": "",
+ "image_mode": 1,
+ "name": "彰显",
+ "subtitle": "",
+ "type": "故事卡"
+}

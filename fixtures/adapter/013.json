@@ -1,0 +1,24 @@
+{
+ "attack": "2",
+ "body": "【生成】 - 米斯卡塔尼克大学。\n➡️ 花费2个线索：【谈判】<font name=\"加粗字体\">｡</font>将彼得·沃伦加入胜利区。",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "cult_of_umordoth",
+ "enemy_damage": 1,
+ "enemy_health": "3",
+ "evade": "3",
+ "flavor": "这位神秘学教授一直在阅读关于食人禁忌的怪异书籍。或许他知晓一些我们所不知道的事情?",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "🏅彼得·沃伦",
+ "submit_icon": [],
+ "subtitle": "神秘学教授",
+ "traits": [
+  "类人",
+  "异教徒",
+  "米斯卡塔尼克"
+ ],
+ "type": "敌人卡",
+ "victory": 1
+}

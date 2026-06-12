@@ -1,0 +1,25 @@
+{
+ "body": "快速。可在任何⚡时间段期间打出。\n抽取3张卡牌。",
+ "card_number": "233",
+ "class": "中立",
+ "cost": 2,
+ "encounter_group": "memorials_of_the_lost",
+ "encounter_group_number": "4/9",
+ "flavor": "戴尔教授保留着许多描绘着他遇到的生物的素描。",
+ "footer_copyright": "© 2021 FFG",
+ "footer_icon_font": "<font name=\"packicon_edge\"></font>",
+ "illustrator": "Germán Nóbile",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "戴尔的素描",
+ "submit_icon": [
+  "智力",
+  "狂野"
+ ],
+ "subtitle": "",
+ "traits": [
+  "洞察"
+ ],
+ "type": "事件卡"
+}

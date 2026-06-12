@@ -1,0 +1,23 @@
+{
+ "Notes": "back",
+ "body": "本地点的每个<trait>域外</trait>敌人失去冷漠并得到+1攻击值和+1躲避值。\n⚡如果戴红手套的男子是唯一放在一边的空洞：将他放置入场，置于域外来客之巢的任意调查员控制下。",
+ "card_number": "189",
+ "class": "中立",
+ "clues": "2<调查员>",
+ "encounter_group": "without_a_trace",
+ "encounter_group_number": "9/13",
+ "flavor": "",
+ "footer_copyright": "© 2022 FFG",
+ "footer_icon_font": "<font name=\"packicon_scarlet\"></font>",
+ "illustrator": "Hai Hoang",
+ "image_mode": 1,
+ "location_type": "已揭示",
+ "name": "域外来客之巢",
+ "shroud": "5",
+ "subtitle": "",
+ "traits": [
+  "异界"
+ ],
+ "type": "地点卡",
+ "victory": 1
+}

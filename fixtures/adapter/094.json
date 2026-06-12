@@ -1,0 +1,27 @@
+{
+ "body": "➡️横置夜盗：【调查】<font name=\"加粗字体\">｡</font>如果你检定成功，不发现线索，改为获得3资源。",
+ "card_number": "45",
+ "class": "流浪者",
+ "cost": 1,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "health": -1,
+ "horror": -1,
+ "illustrator": "Sara Biddle",
+ "image_mode": 1,
+ "level": 0,
+ "name": "夜盗",
+ "slots": null,
+ "slots2": null,
+ "submit_icon": [
+  "智力"
+ ],
+ "subtitle": "",
+ "traits": [
+  "才能",
+  "违法"
+ ],
+ "type": "支援卡"
+}

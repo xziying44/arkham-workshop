@@ -1,0 +1,24 @@
+{
+ "body": "你每有一个法术槽位有支援，治愈1点伤害或1点恐惧。",
+ "card_number": "61",
+ "class": "潜修者",
+ "cost": 2,
+ "encounter_group_number": "",
+ "flavor": "你让自己的思想沉沦，冰冷而漫无目的，万物皆忘。虚无如归。",
+ "footer_copyright": "© 2021 FFG",
+ "footer_icon_font": "<font name=\"packicon_edge\"></font>",
+ "illustrator": "Mauro Dal Bo",
+ "image_mode": 1,
+ "level": 0,
+ "name": "冥想放空",
+ "submit_icon": [
+  "意志",
+  "智力"
+ ],
+ "subtitle": "",
+ "traits": [
+  "洞察",
+  "勇气"
+ ],
+ "type": "事件卡"
+}

@@ -1,0 +1,23 @@
+{
+ "attack": "3",
+ "body": "【生成】 - 荒涼平原。\n反击。\n【强制】 - 一个地点翻面后，如果长翼者处于重整状态且未与调查员交战：将其朝该地点移动一次。",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "dim_carcosa",
+ "enemy_damage": 3,
+ "enemy_damage_horror": 1,
+ "enemy_health": "3",
+ "evade": "4",
+ "flavor": "",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "长翼者",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "怪物",
+  "拜亚基"
+ ],
+ "type": "敌人卡"
+}

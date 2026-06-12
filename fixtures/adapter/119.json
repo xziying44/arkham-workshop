@@ -1,0 +1,23 @@
+{
+ "body": "多重。\n⭕在你查找牌库，并且查找过的卡牌中有惊喜的发现时：将其放置入场，放到你的游戏区域。在你执行的能够投入该卡牌的下一次技能检定中，你必须投入该卡牌。如果该技能检定成功，抽取1张卡牌。(每次查找最多使用1次<trait>研究</trait>能力。)",
+ "card_number": "278",
+ "class": "探求者",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2019 FFG",
+ "footer_icon_font": "<font name=\"packicon_dreameaters\"></font>",
+ "illustrator": "Jessie Calderon",
+ "image_mode": 1,
+ "level": 1,
+ "name": "惊喜的发现",
+ "submit_icon": [
+  "狂野"
+ ],
+ "subtitle": "",
+ "traits": [
+  "幸运",
+  "研究"
+ ],
+ "type": "技能卡"
+}

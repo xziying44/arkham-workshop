@@ -1,0 +1,19 @@
+{
+ "Notes": "front",
+ "body": "",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "the_gathering",
+ "encounter_group_number": "",
+ "flavor": "你对近来阿卡姆发生的诸多怪异事件已持续调查了好几天。你的书桌上铺满了新闻报道、警方报告和目击者的陈述。",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Yoann Boissonnet",
+ "image_mode": 1,
+ "location_icon": "黄圆",
+ "location_type": "未揭示",
+ "name": "书房",
+ "subtitle": "",
+ "traits": [],
+ "type": "地点卡"
+}

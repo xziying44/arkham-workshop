@@ -1,0 +1,9 @@
+{
+ "body": "Named <trait>Tome</trait> or <trait>Spell</trait> asset:\n□ 【Living Quill.】 Using attached asset's ➡️ abilities does not provoke attacks of opportunity.\n□ 【Spectral Binding.】 Attached asset does not take up any slots.\n□□ 【Mystic Vane.】 You get +2 skill value while performing skill tests on attached asset.\n□□ 【Endless Inkwell.】 Name two more <trait>Tome</trait> or <trait>Spell</trait> assets:\n□□ 【Energy Sap.】 The Raven Quill gains: \"⚡ Exhaust The Raven Quill: Move 1 secret or charge from an asset you control to attached asset.\"\n□□□ 【Interwoven Ink.】 After you resolve an ➡️ ability on attached asset, you may exhaust The Raven Quill to ready another asset you control.\n□□□□ 【Supernatural Record.】 When you play The Raven Quill, instead of attaching it to a named asset you control, you may search your deck, discard pile, and hand for a copy of a named asset and play it <i>(paying its cost)</i>. Then, attach The Raven Quill to it.",
+ "class": "中立",
+ "flavor": "",
+ "footer_copyright": "© 2022 FFG",
+ "name": "鸦翎羽毛笔",
+ "subtitle": "",
+ "type": "升级卡"
+}

@@ -1,0 +1,23 @@
+{
+ "body": "你每有一张其它手牌，海量研究的打出费用减少1点。\n发现你所在地点的2个线索。",
+ "card_number": "198",
+ "class": "探求者",
+ "cost": 10,
+ "encounter_group_number": "",
+ "flavor": "“这儿也没发现。我们还差多少没查?”“……瞧瞧你背后这面墙?”",
+ "footer_copyright": "© 2019 FFG",
+ "footer_icon_font": "<font name=\"packicon_dreameaters\"></font>",
+ "illustrator": "Andreia Ugrai",
+ "image_mode": 1,
+ "level": 1,
+ "name": "海量研究",
+ "submit_icon": [
+  "智力",
+  "智力"
+ ],
+ "subtitle": "",
+ "traits": [
+  "洞察"
+ ],
+ "type": "事件卡"
+}

@@ -9,6 +9,7 @@ serde_json = "1"
 image = "0.25"
 base64 = "0.22"
 regex = "1"
+fancy-regex = "0.14"
 
 # 发布构建保持调试信息，便于无人值守期间定位崩溃
 [profile.release]

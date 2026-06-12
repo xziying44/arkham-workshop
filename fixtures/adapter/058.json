@@ -1,0 +1,22 @@
+{
+ "body": "险境。隐私。\n【显现】 - 秘密地将本卡牌加入你的手牌。\n本卡牌在你手牌中时，如果你将本卡牌揭示，你可以激活北塔上的能力。如果西塔上的能力结算成功，弃掉本卡牌。如果结算失败，将本卡牌混洗回遭遇牌库。",
+ "card_number": "317",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "where_gods_dwell",
+ "encounter_group_number": "34/41",
+ "flavor": "",
+ "footer_copyright": "© 2019 FFG",
+ "footer_icon_font": "<font name=\"packicon_dreameaters\"></font>",
+ "illustrator": "Diana Martínez",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "混沌低语(西)",
+ "submit_icon": [],
+ "subtitle": "西",
+ "traits": [
+  "力量"
+ ],
+ "type": "诡计卡"
+}

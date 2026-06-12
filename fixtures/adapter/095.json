@@ -1,0 +1,23 @@
+{
+ "body": "快速。只能在你回合期间打出。\n和每个与你交战的敌人解除交战，并移动到一个没有敌人的已揭示地点。",
+ "card_number": "50",
+ "class": "流浪者",
+ "cost": 2,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Adam Schumpert",
+ "image_mode": 1,
+ "level": 0,
+ "name": "逃避隐藏",
+ "submit_icon": [
+  "智力",
+  "敏捷"
+ ],
+ "subtitle": "",
+ "traits": [
+  "策略"
+ ],
+ "type": "事件卡"
+}

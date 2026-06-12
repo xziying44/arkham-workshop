@@ -1,0 +1,18 @@
+{
+ "body": "每个<trait>罪犯</trait>敌人获得冷漠。\n【强制】 - 如果调查员对<trait>罪犯</trait>敌人造成伤害：立即推进。",
+ "card_number": "63",
+ "class": "中立",
+ "encounter_group": "the_house_always_wins",
+ "encounter_group_number": "2/23",
+ "flavor": "你来到四叶草俱乐部寻找摩尔根博士。夜色已深，俱乐部里一片熙熙攘攘，挤满了客人。他们有的想要放松，有的想喝一杯，还有的想玩笔大的。看起来这儿不会有什么危险。",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_dunwich\"></font>",
+ "illustrator": "Matthew Cowdery",
+ "image_mode": 1,
+ "name": "四叶草俱乐部",
+ "serial_number": "1a",
+ "stage": 1,
+ "subtitle": "",
+ "threshold": "4",
+ "type": "密谋卡"
+}

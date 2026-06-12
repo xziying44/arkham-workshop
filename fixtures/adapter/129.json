@@ -1,0 +1,28 @@
+{
+ "body": "使用(充能数等于你控制卡牌的职阶数，包含本卡牌)。\n⚡花费1充能并横置闭环：执行一次基础行动。该行动期间执行的每次技能检定中，你可以不使用原本指示的技能，改为使用🧠。",
+ "card_number": "62",
+ "class": "潜修者",
+ "cost": 2,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2021 FFG",
+ "footer_icon_font": "<font name=\"packicon_edge\"></font>",
+ "health": -1,
+ "horror": -1,
+ "illustrator": "Mark Behm",
+ "image_mode": 1,
+ "level": 1,
+ "name": "闭环",
+ "slots": "法术",
+ "slots2": null,
+ "submit_icon": [
+  "战力",
+  "敏捷"
+ ],
+ "subtitle": "",
+ "traits": [
+  "仪式",
+  "协作"
+ ],
+ "type": "支援卡"
+}

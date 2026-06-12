@@ -1,0 +1,21 @@
+{
+ "body": "【显现】 - 弃掉你全部资源。",
+ "card_number": "97",
+ "class": "弱点",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "那噪音是什么?",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Cristina Vela",
+ "image_mode": 1,
+ "level": -1,
+ "name": "妄想症",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "疯狂"
+ ],
+ "type": "诡计卡",
+ "weakness_type": "基础弱点"
+}

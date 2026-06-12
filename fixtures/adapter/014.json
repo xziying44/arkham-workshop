@@ -1,0 +1,28 @@
+{
+ "Notes": "front",
+ "body": "",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "extracurricular_activity",
+ "encounter_group_number": "",
+ "flavor": "早冬将道边的大树剥了个精光。冷风拂过空无一人的广场，在光秃秃的树枝上吹着口哨。",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_dunwich\"></font>",
+ "illustrator": "Tomasz Jedruszek",
+ "image_mode": 1,
+ "location_icon": "红十",
+ "location_link": [
+  "蓝三角",
+  "暗红漏斗",
+  "红方",
+  "绿菱",
+  "黄圆"
+ ],
+ "location_type": "未揭示",
+ "name": "大学广场",
+ "subtitle": "",
+ "traits": [
+  "米斯卡塔尼克"
+ ],
+ "type": "地点卡"
+}

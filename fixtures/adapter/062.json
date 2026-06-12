@@ -1,0 +1,24 @@
+{
+ "Notes": "back",
+ "body": "➡️花费3资源：【谈判】<font name=\"加粗字体\">｡</font>移除本地点和连接地点之间的1个屏障。\n⚡如果你控制黑色钥匙：【谈判】<font name=\"加粗字体\">｡</font>阅读剧本手册的【记忆闪回VIII】<font name=\"加粗字体\">｡</font>",
+ "card_number": "133",
+ "class": "中立",
+ "clues": "1<调查员>",
+ "encounter_group": "in_too_deep",
+ "encounter_group_number": "11/35",
+ "flavor": "",
+ "footer_copyright": "© 2020 FFG",
+ "footer_icon_font": "<font name=\"packicon_innsmouth\">A</font>",
+ "illustrator": "Ryan Barger",
+ "image_mode": 1,
+ "location_type": "已揭示",
+ "name": "印斯茅斯监狱",
+ "shroud": "3",
+ "subtitle": "",
+ "traits": [
+  "印斯茅斯",
+  "城中"
+ ],
+ "type": "地点卡",
+ "victory": 1
+}

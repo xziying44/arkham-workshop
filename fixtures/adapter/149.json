@@ -1,0 +1,23 @@
+{
+ "attack": "5",
+ "body": "【生成】 - 东城区。\n【强制】 - 比利·库伯所在地点有<trait>怪物</trait>敌人被击败后：将比利·库伯加入胜利区。",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "return_cult",
+ "enemy_damage": 2,
+ "enemy_health": "4",
+ "evade": "2",
+ "flavor": "警方把最近这些失踪案件认定为动物袭击。特别是其中一名警察……",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "🏅比利·库伯",
+ "submit_icon": [],
+ "subtitle": "渎职警察",
+ "traits": [
+  "类人",
+  "异教徒"
+ ],
+ "type": "敌人卡",
+ "victory": 1
+}

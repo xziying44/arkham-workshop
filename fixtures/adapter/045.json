@@ -1,0 +1,22 @@
+{
+ "body": "【显现】 - 每位调查员检定🧠(5)。每位检定失败的调查员必须结算其所在地点的闹鬼能力，或结算幽灵看守人所在地点的闹鬼能力。",
+ "card_number": "272",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "union_and_disillusion",
+ "encounter_group_number": "42/42",
+ "flavor": "",
+ "footer_copyright": "© 2018 FFG",
+ "footer_icon_font": "<font name=\"packicon_circle\"></font>",
+ "illustrator": "Apterus",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "看守人的注视",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "诅咒"
+ ],
+ "type": "诡计卡"
+}

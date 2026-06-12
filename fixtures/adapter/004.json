@@ -1,0 +1,17 @@
+{
+ "body": "将遭遇弃牌堆混洗入遭遇牌库。从遭遇牌库顶开始弃掉卡牌，直到弃掉一个<trait>食尸鬼</trait>敌人。调查员队长抽取该敌人。",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "the_gathering",
+ "encounter_group_number": "",
+ "flavor": "这头野兽依稀还有点人形，却长着蹄子和一副犬类的面孔。它正撕裂你面前的地面。你看见自家地板下出现了错综而旷阔的隧道。恶魔般的嚎叫声从地下岩洞的深处传来。",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Mark Molnar",
+ "image_mode": 1,
+ "is_back": true,
+ "name": "地下隧道",
+ "serial_number": "2b",
+ "subtitle": "",
+ "type": "密谋卡"
+}

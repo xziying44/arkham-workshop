@@ -1,0 +1,15 @@
+{
+ "body": "【如果本卡牌翻面时已没有线索，阅读以下内容：】\n<flavor quote=\"true\" padding=\"20\" flavor align=\"left\" flex=\"false\">你尽量轻声走动，找到拴在船侧的一艘小艇，艇里还留了两把船桨。如果帆船能够靠桨穿越太空，那么这艘救生艇也一定可以。你确保不发出声响，轻轻地跳进救生艇里逃走。</flavor>\n将本地点的每位调查员移动到月之森林。\n将本卡牌从游戏中移除，弃掉位于本地点的所有敌人。\n<hr>\n【如果本卡牌翻面时有至少1个线索，阅读以下内容：】\n<flavor quote=\"true\" padding=\"20\" flavor align=\"left\" flex=\"false\">这艘船在一座由无数石塔形成的巨大城市靠岸，你趁着守卫还在搜寻你的时候溜走了。</flavor>\n本地点的每位调查员的警报等级提高1级。\n将本地点的每位调查员和每个敌人移动到月兽之城。\n将本卡牌从游戏中移除。",
+ "card_number": "214",
+ "class": "中立",
+ "encounter_group": "dark_side_of_the_moon",
+ "encounter_group_number": "9/37",
+ "flavor": "",
+ "footer_copyright": "© 2019 FFG",
+ "footer_icon_font": "<font name=\"packicon_dreameaters\"></font>",
+ "illustrator": "",
+ "image_mode": 1,
+ "name": "下船",
+ "subtitle": "",
+ "type": "故事卡"
+}

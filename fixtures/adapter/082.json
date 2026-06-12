@@ -1,0 +1,17 @@
+{
+ "body": "调查员队长必须决定(选择一项)：\n🔵 查找遭遇牌库和遭遇弃牌堆，找出一个带有隐匿关键词的敌人并将其抽取<i>(结算其隐匿关键词)</i>。混洗遭遇牌库。\n🔵 揭示每位调查员牌库顶的卡牌。每位调查员抽取以此方式揭示的所有弱点。将揭示的所有其他卡牌放在一边，位于场外，作为空洞。",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "dancing_mad",
+ "encounter_group_number": "",
+ "flavor": "一道闪电吸引你抬头看向空中。或者说，那是闪电吗?云朵和扭曲的空间在幽暗的夜色中翻滚。是闪光，是模糊，是污点。旋转的云朵有一片就这么消失了。也许这只是你的想象。但事情有点……奇怪?有没有可能你在伦敦发现的生物甚至可以吞噬这片天空?",
+ "footer_copyright": "© 2022 FFG",
+ "footer_icon_font": "<font name=\"packicon_scarlet\"></font>",
+ "illustrator": "Yoann Boissonnet",
+ "image_mode": 1,
+ "is_back": true,
+ "name": "天空消失",
+ "serial_number": "1b",
+ "subtitle": "",
+ "type": "密谋卡"
+}

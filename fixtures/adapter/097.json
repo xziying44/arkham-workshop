@@ -1,0 +1,21 @@
+{
+ "attack": "4",
+ "body": "【猎物】 - 仅对承受者。\n猎手。\n➡️ 花费4资源：【谈判】<font name=\"加粗字体\">｡</font>弃掉黑帮打手。",
+ "class": "弱点",
+ "cost": -1,
+ "enemy_damage": 1,
+ "enemy_health": "3",
+ "evade": "3",
+ "flavor": "你知道自己不该跟欧巴尼恩帮借钱的。看起来他们总是挑你最糟的时候收债。",
+ "image_mode": 1,
+ "level": -1,
+ "name": "黑帮打手",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "类人",
+  "罪犯"
+ ],
+ "type": "敌人卡",
+ "weakness_type": "基础弱点"
+}

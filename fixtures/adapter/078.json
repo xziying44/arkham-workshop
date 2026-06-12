@@ -1,0 +1,18 @@
+{
+ "body": "【目标】 - 抢在教派之前找到护身符！如果教派或在指定为东门的地点的调查员共同拥有了所需数量的线索，推进。<i>(你在推进时不花费任何线索。)</i>",
+ "card_number": "69",
+ "class": "中立",
+ "encounter_group": "dealings_in_the_dark",
+ "encounter_group_number": "4/30",
+ "flavor": "手稿上说最近已另有其人发现了护身符，带到大巴扎里准备出售。这可不能让那人得逞！",
+ "footer_copyright": "© 2022 FFG",
+ "footer_icon_font": "<font name=\"packicon_scarlet\"></font>",
+ "illustrator": "Borja Pindado",
+ "image_mode": 1,
+ "name": "寻找护身符",
+ "serial_number": "2a",
+ "stage": 2,
+ "subtitle": "",
+ "threshold": "8<调查员>",
+ "type": "场景卡"
+}

@@ -1,0 +1,23 @@
+{
+ "body": "快速。在你所在地点的调查员将要从其牌库或遭遇牌库抽取卡牌时打出。\n指定一张卡牌。如果抽取的卡牌是指定的卡牌，该调查员可以(选择一项)：\n🔵 取消该卡牌的效果并将其弃掉。\n🔵 立刻打出该卡牌且其费用-2。",
+ "card_number": "64",
+ "class": "潜修者",
+ "cost": 0,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2021 FFG",
+ "footer_icon_font": "<font name=\"packicon_edge\"></font>",
+ "illustrator": "Pavel Kolomeyets",
+ "image_mode": 1,
+ "level": 1,
+ "name": "先见",
+ "submit_icon": [
+  "智力",
+  "智力"
+ ],
+ "subtitle": "",
+ "traits": [
+  "预言"
+ ],
+ "type": "事件卡"
+}

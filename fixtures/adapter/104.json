@@ -1,0 +1,24 @@
+{
+ "body": "有敌人与你交战才能投入到技能检定。\n每有一个与你交战的敌人，“放马过来！”获得🧠👊🦶。",
+ "card_number": "272",
+ "class": "生存者",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_carcosa\"></font>",
+ "illustrator": "Aurore Folny",
+ "image_mode": 1,
+ "level": 0,
+ "name": "“放马过来！”",
+ "submit_icon": [
+  "意志",
+  "战力",
+  "敏捷"
+ ],
+ "subtitle": "",
+ "traits": [
+  "天性"
+ ],
+ "type": "技能卡"
+}

@@ -1,0 +1,9 @@
+{
+ "body": "□ 【Improved Timer.】 When you play Makeshift Trap, you may increase or decrease its uses by 1.\n□ 【Tripwire.】 Only trigger Makeshift Trap's forced ability if there are 1 or more enemies at attached location.\n□□ 【Simple.】 Makeshift Trap gains fast and \"play during any ⚡ window.\"\n□□ 【Poisonous.】 When you remove 1 or more time from Makeshift Trap, deal 1 damage to an enemy at attached location.\n□□ 【Remote Configuration.】 When you play Makeshift Trap, you may attach it to a revealed connecting location.\n□□□ 【Net.】 Non-<trait>Elite</trait> enemies at attached location cannot move or make attacks of opportunity.\n□□□□ 【Explosive Device.】 When Makeshift Trap has no time and is discarded, deal 3 damage to each enemy and investigator at attached location.",
+ "class": "中立",
+ "flavor": "",
+ "footer_copyright": "© 2022 FFG",
+ "name": "临时陷阱",
+ "subtitle": "",
+ "type": "升级卡"
+}

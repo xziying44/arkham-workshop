@@ -1,0 +1,22 @@
+{
+ "body": "",
+ "card_number": "205",
+ "class": "中立",
+ "encounter_group": "heart_of_the_elders",
+ "encounter_group_number": "1/8",
+ "flavor": "",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_forgotten\"></font>",
+ "illustrator": "",
+ "image_mode": 1,
+ "name": "久远腹地",
+ "scenario_card": {
+  "cultist": "-2。如果你检定失败，在你所在地点放置1个毁灭标记。",
+  "elder_thing": "-3。如果你检定失败，受到1点恐惧。",
+  "skull": "-1 (如果你位于<trait>洞穴</trait>地点，改为-3)。",
+  "tablet": "-2。如果你已中毒，改为本次检定自动失败。"
+ },
+ "scenario_type": 0,
+ "subtitle": "简单/普通",
+ "type": "冒险参考卡"
+}

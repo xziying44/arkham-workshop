@@ -1,0 +1,20 @@
+{
+ "body": "快速。只能在你回合期间打出。\n直到本轮结束，你得到+X👊和+X🦶，其中X为你身上的恐俱数量。",
+ "card_number": "155",
+ "class": "生存者",
+ "cost": 1,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_carcosa\"></font>",
+ "illustrator": "Priscilla Kim",
+ "image_mode": 1,
+ "level": 0,
+ "name": "战斗或逃跑",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "勇气"
+ ],
+ "type": "事件卡"
+}

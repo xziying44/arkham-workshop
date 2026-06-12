@@ -1,0 +1,27 @@
+{
+ "Notes": "back",
+ "body": "【强制】 - 在你调查本地点时，如果场上有至少1个<trait>异教徒</trait>敌人：本次调查本地点的隐藏值-3。如果揭示了💀、👤、📜、👹或🐙符号，将本地点的1个线索移动到离你最远的<trait>异教徒</trait>敌人上<i>(在结算检定效果前)</i>。",
+ "card_number": "31",
+ "class": "中立",
+ "clues": "2<调查员>",
+ "encounter_group": "return_to_echoes_of_the_past",
+ "encounter_group_number": "4/7",
+ "flavor": "",
+ "footer_copyright": "© 2019 FFG",
+ "footer_icon_font": "<font name=\"packicon_carcosa\"></font>",
+ "illustrator": "Frej Agelii",
+ "image_mode": 1,
+ "location_icon": "青花",
+ "location_link": [
+  "浅褐水滴"
+ ],
+ "location_type": "已揭示",
+ "name": "历史协会",
+ "shroud": "5",
+ "subtitle": "博物馆库房",
+ "traits": [
+  "地下室",
+  "通道"
+ ],
+ "type": "地点卡"
+}

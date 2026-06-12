@@ -1,0 +1,22 @@
+{
+ "body": "如果调查一个地点时本技能检定成功，额外发现该地点的1个线索。",
+ "card_number": "39",
+ "class": "探求者",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "我知道我看过这个符号。我必须赶在一切太迟之前警告其他人！",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Felicia Cano",
+ "image_mode": 1,
+ "level": 0,
+ "name": "推理",
+ "submit_icon": [
+  "智力"
+ ],
+ "subtitle": "",
+ "traits": [
+  "精通"
+ ],
+ "type": "技能卡"
+}

@@ -1,0 +1,25 @@
+{
+ "Notes": "back",
+ "body": "调查教堂阁楼时，将你的手牌张数加入你本次调查的技能值。",
+ "card_number": "176",
+ "class": "中立",
+ "clues": "0<调查员>",
+ "encounter_group": "the_wages_of_sin",
+ "encounter_group_number": "16/40",
+ "flavor": "",
+ "footer_copyright": "© 2018 FFG",
+ "footer_icon_font": "<font name=\"packicon_circle\"></font>",
+ "illustrator": "Dual Brush Studios",
+ "image_mode": 1,
+ "location_icon": "紫月",
+ "location_link": [
+  "红十",
+  "绿菱"
+ ],
+ "location_type": "已揭示",
+ "name": "教堂阁楼",
+ "shroud": "8",
+ "subtitle": "",
+ "traits": [],
+ "type": "地点卡"
+}

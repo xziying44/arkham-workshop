@@ -1,0 +1,18 @@
+{
+ "body": "如果游戏中只有一位调查员，本密谋得到毁灭阈值+1。\n【强制】 - 在你与朱三娘交战时：你所在地的调查员必须共同花费1🕵️个线索。如果不能，改为抽取遭遇牌库顶的卡牌。\n<i>(提示：在本密谋推进时，如果未发现朱三娘所在地点，她会收割附近的魂灵！)</i>",
+ "card_number": "162",
+ "class": "中立",
+ "encounter_group": "shades_of_sorrow",
+ "encounter_group_number": "3/27",
+ "flavor": "你愈发觉得自己并非孤身一人，魂灵无言的尖叫充斥着你的脑海。吉隆坡的街道上一片油腻的浓雾，气氛幽森，使人窒息。",
+ "footer_copyright": "© 2022 FFG",
+ "footer_icon_font": "<font name=\"packicon_scarlet\"></font>",
+ "illustrator": "JB Casacop",
+ "image_mode": 1,
+ "name": "亡灵未眠",
+ "serial_number": "2a",
+ "stage": 2,
+ "subtitle": "",
+ "threshold": "3",
+ "type": "密谋卡"
+}

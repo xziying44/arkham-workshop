@@ -1,0 +1,18 @@
+{
+ "body": "【目标】 - 在一轮结束时，走廊内的调查员可以共同花费所需数量的线索，以推进当前场景。",
+ "card_number": "109",
+ "class": "中立",
+ "encounter_group": "the_gathering",
+ "encounter_group_number": "6/16",
+ "flavor": "一道发光的屏障阻挡了前往客厅的路。你试图靠近，但强烈的高温将你逼退。你抓起一把泥土朝屏障扔了过去。泥土瞬间烧成灰烬，让你胆战心惊。也许地窖或者阁楼有什么东西可以帮你。",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Jose Vega",
+ "image_mode": 1,
+ "name": "灼热屏障",
+ "serial_number": "2a",
+ "stage": 2,
+ "subtitle": "",
+ "threshold": "3<调查员>",
+ "type": "场景卡"
+}

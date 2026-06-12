@@ -1,0 +1,26 @@
+{
+ "Notes": "back",
+ "body": "➡️:你本轮打出的下一张支援费用减少2点。你可以横置一个<trait>同谋</trait>支援，以使本次能力激活改为⚡能力，而非➡️能力。",
+ "card_number": "208",
+ "class": "中立",
+ "clues": "1<调查员>",
+ "encounter_group": "congress_of_the_keys",
+ "encounter_group_number": "15/22",
+ "flavor": "这间古老的厅堂里藏着大量古代书本、保存完好的卷轴和落满灰尘的典籍。世世代代的知识隐匿起来，只有同志会的人才能知晓。",
+ "footer_copyright": "© 2022 FFG",
+ "footer_icon_font": "<font name=\"packicon_scarlet\"></font>",
+ "illustrator": "Pixoloid Studios",
+ "image_mode": 1,
+ "location_icon": "蓝三角",
+ "location_link": [
+  "褐扭"
+ ],
+ "location_type": "已揭示",
+ "name": "同志会藏书室",
+ "shroud": "4",
+ "subtitle": "",
+ "traits": [
+  "圣堂"
+ ],
+ "type": "地点卡"
+}

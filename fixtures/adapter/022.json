@@ -1,0 +1,23 @@
+{
+ "attack": "5",
+ "body": "猎手。不能受到伤害。\n【强制】 - 风琴手通过猎手关键词移动后，如果其未与调查员交战：再次结算其猎手关键词。本阶段风琴手不能攻击。(每轮仅限一次。)",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "a_phantom_of_truth",
+ "enemy_damage_horror": 3,
+ "enemy_health": "-",
+ "evade": "3",
+ "flavor": "……他那地狱般的双眼暗藏杀机。<br>——罗伯特·W·钱伯斯，“龙之朝廷”，《黄衣之王》",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "🏅风琴手",
+ "submit_icon": [],
+ "subtitle": "藐视绝望",
+ "traits": [
+  "类人",
+  "化身",
+  "精英"
+ ],
+ "type": "敌人卡"
+}

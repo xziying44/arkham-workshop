@@ -1,0 +1,21 @@
+{
+ "body": "【显现】 - 重整你所在地点或一个连接地点的所有敌人。连接地点上的每个猎手敌人向你移动1个地点。如果没有敌人以此效果移动，将当场抓获洗回你的牌库。",
+ "card_number": "12",
+ "class": "弱点",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_forgotten\"></font>",
+ "illustrator": "Tiziano Baracchi",
+ "image_mode": 1,
+ "level": -1,
+ "name": "当场抓获",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "疏忽"
+ ],
+ "type": "诡计卡",
+ "weakness_type": "弱点"
+}

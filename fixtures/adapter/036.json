@@ -1,0 +1,22 @@
+{
+ "body": "险境。\n【显现】 - 检定🧠(3)。如果你检定失败，受到1点伤害和1点恐惧。调查员每完成一个场景牌库，本次技能检定难度+1，且检定失败造成的伤害和恐惧各+1。",
+ "card_number": "144",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "threads_of_fate",
+ "encounter_group_number": "32-34/40",
+ "flavor": "",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_forgotten\"></font>",
+ "illustrator": "Romain Leguay",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "密不可泄",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "阴谋"
+ ],
+ "type": "诡计卡"
+}

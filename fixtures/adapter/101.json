@@ -1,0 +1,26 @@
+{
+ "body": "马克·哈里根牌库专用。\n如果攻击期间本次技能检定成功，将马克哈里根上的1点伤害移动到被攻击敌人上。",
+ "card_number": "7",
+ "class": "中立",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "真正的战争现在才开始。",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_carcosa\"></font>",
+ "illustrator": "Eric Deschamps",
+ "image_mode": 1,
+ "level": -1,
+ "name": "保卫后方",
+ "submit_icon": [
+  "战力",
+  "战力",
+  "战力",
+  "战力"
+ ],
+ "subtitle": "",
+ "traits": [
+  "精通",
+  "专家"
+ ],
+ "type": "技能卡"
+}

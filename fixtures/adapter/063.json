@@ -1,0 +1,27 @@
+{
+ "body": "使用(3车票)。\n【强制】 - 在乔·萨金特离场时：将其从游戏中移除。\n⚡花费1车票：移动到一个未完全淹没的连接地点。",
+ "card_number": "150",
+ "class": "中立",
+ "cost": 0,
+ "encounter_group": "in_too_deep",
+ "encounter_group_number": "34/35",
+ "flavor": "",
+ "footer_copyright": "© 2020 FFG",
+ "footer_icon_font": "<font name=\"packicon_innsmouth\">A</font>",
+ "health": 1,
+ "horror": 2,
+ "illustrator": "Cris Griffin",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "🏅乔·萨金特",
+ "slots": null,
+ "slots2": null,
+ "submit_icon": [],
+ "subtitle": "破车司机",
+ "traits": [
+  "盟友",
+  "混血"
+ ],
+ "type": "支援卡"
+}

@@ -1,0 +1,23 @@
+{
+ "body": "快速。只能在你回合期间打出。\n直到本轮结束，你可以用你的📚代替你的👊和🦶。",
+ "card_number": "36",
+ "class": "探求者",
+ "cost": 1,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Maggie Ivy",
+ "image_mode": 1,
+ "level": 0,
+ "name": "心胜于物",
+ "submit_icon": [
+  "战力",
+  "敏捷"
+ ],
+ "subtitle": "",
+ "traits": [
+  "洞察"
+ ],
+ "type": "事件卡"
+}

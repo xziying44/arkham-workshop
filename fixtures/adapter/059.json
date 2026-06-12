@@ -1,0 +1,25 @@
+{
+ "attack": "4",
+ "body": "庞大。\n【强制】 - 在阿特拉克·纳克亚离开一个地点时：如果该地点上没有调查员，在该地点上放置1个毁灭标记。否则，其攻击该地点的每位调查员。\n【强制】 - 你躲避阿特拉克·纳克亚后：其不横置，改为选择你所在地点的一位调查员。它本轮不能攻击所选调查员。",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "weaver_of_the_cosmos",
+ "enemy_damage": 2,
+ "enemy_damage_horror": 2,
+ "enemy_health": "4<调查员>",
+ "evade": "4",
+ "flavor": "",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "🏅阿特拉克·纳克亚",
+ "submit_icon": [],
+ "subtitle": "蜘蛛之神",
+ "traits": [
+  "古神",
+  "蜘蛛",
+  "精英"
+ ],
+ "type": "敌人卡",
+ "victory": 1
+}

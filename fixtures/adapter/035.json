@@ -1,0 +1,23 @@
+{
+ "Notes": "front",
+ "body": "商业区与市政厅相互连接。",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "threads_of_fate",
+ "encounter_group_number": "",
+ "flavor": "阿卡姆的市政厅坐落在独立广场旁边，是一座静谧而不起眼的建筑。一座小小的钟楼从倾斜的屋顶上探出头来，由于年久失修，钟面的数字都消失了。",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_forgotten\"></font>",
+ "illustrator": "Ed Mattinian",
+ "image_mode": 1,
+ "location_link": [
+  "蓝三角"
+ ],
+ "location_type": "未揭示",
+ "name": "市政厅",
+ "subtitle": "",
+ "traits": [
+  "阿卡姆"
+ ],
+ "type": "地点卡"
+}

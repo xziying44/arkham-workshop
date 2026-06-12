@@ -1,0 +1,23 @@
+{
+ "body": "【显现】 - 将附身放置入场，放到你的威胁区域。\n附身可被治愈，如同是你身上的1点恐惧<i>(如果它被治愈，将其弃掉)</i>。\n【强制】 - 你在技能检定期间揭示❄️混乱标记时：你必须受到1点恐惧或本次检定自动失败。(每次检定仅限一次。)",
+ "card_number": "147",
+ "class": "弱点",
+ "cost": -1,
+ "encounter_group": "city_of_the_elder_things",
+ "encounter_group_number": "44-47/47",
+ "flavor": "",
+ "footer_copyright": "© 2021 FFG",
+ "footer_icon_font": "<font name=\"packicon_edge\"></font>",
+ "illustrator": "Stanislav Dikolenko",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "附身",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "疯狂"
+ ],
+ "type": "诡计卡",
+ "weakness_type": "弱点"
+}

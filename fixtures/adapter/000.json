@@ -1,0 +1,78 @@
+{
+ "body": "",
+ "card_number": "104",
+ "class": "中立",
+ "created_at": "",
+ "deck_options": [],
+ "encounter_group": "the_gathering",
+ "encounter_group_number": "1/16",
+ "flavor": "",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "id": "",
+ "illustrator": "",
+ "image_mode": 1,
+ "language": "zh",
+ "name": "聚集于此",
+ "scenario_card": {
+  "cultist": "-1。如果你检定失败，受到1点恐惧。",
+  "skull": "-X。X为位于你所在地点的<trait>食尸鬼</trait>敌人的数量。",
+  "tablet": "-2。如果你所在地点有<trait>食尸鬼</trait>敌人，受到1点伤害。"
+ },
+ "scenario_type": 0,
+ "subtitle": "简单/普通",
+ "tts_script": {
+  "GMNotes": "{\n  \"id\": \"BA49F704\",\n  \"type\": \"AgendaReference\",\n  \"name\": \"聚集于此\"\n}",
+  "LuaScript": "",
+  "config": {
+   "assetConfig": {
+    "uses": []
+   },
+   "enablePhaseButtons": false,
+   "investigatorConfig": {
+    "agilityIcons": 2,
+    "combatIcons": 2,
+    "extraToken": "None",
+    "intellectIcons": 3,
+    "willpowerIcons": 3
+   },
+   "locationConfig": {
+    "location": {
+     "connections": [],
+     "icons": "Diamond",
+     "uses": []
+    }
+   },
+   "phaseButtonConfig": {
+    "buttons": [
+     {
+      "color": "#ffffff",
+      "id": "Mythos",
+      "label": "u"
+     },
+     {
+      "color": "#ff7800",
+      "id": "Investigation",
+      "label": "u"
+     },
+     {
+      "color": "#e011ff",
+      "id": "Enemy",
+      "label": "u"
+     },
+     {
+      "color": "#ffe400",
+      "id": "Upkeep",
+      "label": "u"
+     }
+    ]
+   },
+   "scriptConfig": {
+    "id": "BA49F704"
+   },
+   "signatureConfig": []
+  }
+ },
+ "type": "冒险参考卡",
+ "version": "1.0"
+}

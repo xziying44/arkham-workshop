@@ -1,0 +1,25 @@
+{
+ "attack": "3",
+ "body": "庞大。\n塞拉斯·毕晓普不能进行趁乱攻击。",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "blood_on_the_altar",
+ "enemy_damage": 2,
+ "enemy_damage_horror": 2,
+ "enemy_health": "6<调查员>",
+ "evade": "7",
+ "flavor": "在那个五月的夜晚，到底是什么在山间走动?在那个真十字节，到底是什么样的恐怖把自己和这半人形的血肉怪物联系在一起?<br>——H. P. 洛夫克拉夫特《敦威治恐怖事件》",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "🏅塞拉斯·毕晓普",
+ "submit_icon": [],
+ "subtitle": "注入邪恶",
+ "traits": [
+  "怪物",
+  "异形",
+  "精英"
+ ],
+ "type": "敌人卡",
+ "victory": 2
+}

@@ -1,0 +1,27 @@
+{
+ "body": "⚡花费3资源并横置挥金如土：你本次技能检定得到+2技能值。如果你检定成功，获得3资源。",
+ "card_number": "156",
+ "class": "流浪者",
+ "cost": 2,
+ "encounter_group_number": "",
+ "flavor": "赌得越大，运势越旺",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_forgotten\"></font>",
+ "health": -1,
+ "horror": -1,
+ "illustrator": "Cristina Vela",
+ "image_mode": 1,
+ "level": 2,
+ "name": "挥金如土",
+ "slots": null,
+ "slots2": null,
+ "submit_icon": [
+  "智力",
+  "战力"
+ ],
+ "subtitle": "",
+ "traits": [
+  "才能"
+ ],
+ "type": "支援卡"
+}

@@ -1,0 +1,25 @@
+{
+ "attack": "3",
+ "body": "猎手。反击。\n塞巴斯蒂安·莫罗的攻击不能被取消。",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "the_last_king",
+ "enemy_damage": 2,
+ "enemy_damage_horror": 2,
+ "enemy_health": "5",
+ "evade": "3",
+ "flavor": "“想不想参加我们下一场演出?”",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "🏅塞巴斯蒂安·莫罗",
+ "submit_icon": [],
+ "subtitle": "歇斯底里的蛮子",
+ "traits": [
+  "怪物",
+  "附身",
+  "精英"
+ ],
+ "type": "敌人卡",
+ "victory": 0
+}

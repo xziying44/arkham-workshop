@@ -1,0 +1,22 @@
+{
+ "body": "险境。隐私。\n【显现】 - 将疯狂礼物(悲惨)秘密加入你的手牌。\n你不能触发地点上的➡️能力。\n➡️：从放在一边的<trait>怪物</trait>敌人中随机选择1个敌人，并将其放在场景牌库底下，不要查看内容。从你手牌中弃掉疯狂礼物(悲惨)。",
+ "card_number": "187",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "the_unspeakable_oath",
+ "encounter_group_number": "33/36",
+ "flavor": "",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_carcosa\"></font>",
+ "illustrator": "Jason Ward",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "疯狂礼物(悲惨)",
+ "submit_icon": [],
+ "subtitle": "悲惨",
+ "traits": [
+  "恐怖"
+ ],
+ "type": "诡计卡"
+}

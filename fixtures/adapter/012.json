@@ -1,0 +1,24 @@
+{
+ "Notes": "front",
+ "body": "",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "the_gathering",
+ "encounter_group_number": "",
+ "flavor": "你落在走廊的地面上，一阵恐慌与错乱向你袭来。乾坤颠倒，天旋地转。",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Yoann Boissonnet",
+ "image_mode": 1,
+ "location_icon": "红方",
+ "location_link": [
+  "蓝三角",
+  "红十",
+  "绿菱"
+ ],
+ "location_type": "未揭示",
+ "name": "走廊",
+ "subtitle": "",
+ "traits": [],
+ "type": "地点卡"
+}

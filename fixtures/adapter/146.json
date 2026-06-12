@@ -1,0 +1,28 @@
+{
+ "body": "使用(1充能)。每轮在你的地点第一次有🌟标记揭示时，补满此充能。\n⚡选择你所在地点的一个非<i>精英</i>敌人并花费1充能：该敌人失去警戒、冷漠、逃逸和反击关键词，直到本轮结束。",
+ "card_number": "22",
+ "class": "守护者",
+ "cost": 2,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2024 FFG",
+ "footer_icon_font": "<font name=\"packicon_hemlock\"></font>",
+ "health": -1,
+ "horror": -1,
+ "illustrator": "Kate Swazee",
+ "image_mode": 1,
+ "level": 0,
+ "name": "御札",
+ "slots": null,
+ "slots2": null,
+ "submit_icon": [
+  "意志"
+ ],
+ "subtitle": "",
+ "traits": [
+  "道具",
+  "守护",
+  "祝福"
+ ],
+ "type": "支援卡"
+}

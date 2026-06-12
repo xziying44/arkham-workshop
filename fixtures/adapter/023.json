@@ -1,0 +1,22 @@
+{
+ "body": "【显现】 - 检定🧠(3)。如果你检定失败，从遭遇牌库顶弃掉卡牌，直到弃掉一个敌人。你必须抽取该敌人，或该敌人攻击你<i>(从遭遇弃牌堆)</i>。如果没有敌人被弃掉，改为受到1点恐惧。",
+ "card_number": "224",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "a_phantom_of_truth",
+ "encounter_group_number": "27-29/38",
+ "flavor": "",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_carcosa\"></font>",
+ "illustrator": "Sebastian Rodriguez",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "致命运数",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "征兆"
+ ],
+ "type": "诡计卡"
+}

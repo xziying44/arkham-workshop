@@ -1,0 +1,31 @@
+{
+ "body": "",
+ "card_number": "61",
+ "class": "中立",
+ "cost": 2,
+ "encounter_group": "the_doom_of_eztli",
+ "encounter_group_number": "8/15",
+ "flavor": "你不知道它是什么，也不知道它从前作什么用途。但或许随着时间推移，你就能发现它真正的用途。",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_forgotten\"></font>",
+ "health": -1,
+ "horror": -1,
+ "illustrator": "Sebastian Rodriguez",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "🏅古代遗物",
+ "slots": null,
+ "slots2": null,
+ "submit_icon": [
+  "狂野",
+  "狂野",
+  "狂野"
+ ],
+ "subtitle": "……某种器具",
+ "traits": [
+  "道具",
+  "遗物"
+ ],
+ "type": "支援卡"
+}

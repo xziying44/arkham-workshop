@@ -1,0 +1,25 @@
+{
+ "attack": "X",
+ "body": "庞大。\n本敌人不能进行趁乱攻击。\nX为本敌人所在地点的隐藏值。\n【强制】 - 在你将要躲避本敌人时：其不横置，改为选择你所在地点的一位调查员。本敌人本轮不能攻击所选调查员。",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "weaver_of_the_cosmos",
+ "enemy_damage": 1,
+ "enemy_damage_horror": 1,
+ "enemy_health": "3<调查员>",
+ "evade": "3",
+ "flavor": "",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "阿特拉克·纳克亚之腿",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "古神",
+  "蜘蛛",
+  "精英"
+ ],
+ "type": "敌人卡",
+ "victory": 1
+}

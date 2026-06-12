@@ -1,0 +1,17 @@
+{
+ "body": "将宇宙入口从游戏中移除。将每个虚空格子的卡牌洗入其所有者牌库，将场上除憎恶宫殿以外的所有地点洗入“宇宙”。位于这些地点的所有调查员被抛弃并阵亡。将这些地点的每个敌人与遭遇牌库顶的5张卡牌一同混洗，放到遭遇牌库顶。\n拿取放在一边的旧日支配者皇廷和“宇宙”顶上的2张卡牌，将其混洗至无法分辨。然后，将这3张卡牌与虚空格子一同放置入场，如剧本手册中“场景2的地点摆放位置”所示。\n按玩家顺序，每位调查员抽取遭遇牌库顶1张卡牌。",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "before_the_black_throne",
+ "encounter_group_number": "",
+ "flavor": "坐骑载着你穿过这座梦魇般的宫殿入口，随后你惊讶地发现宫殿内的所有房间宽广而空旷，一如其周围的虚空。这个入口彷佛通向另一个宇宙，与之前一样荒凉、广渺无际。",
+ "footer_copyright": "© 2018 FFG",
+ "footer_icon_font": "<font name=\"packicon_circle\"></font>",
+ "illustrator": "Reiko Murakami",
+ "image_mode": 1,
+ "is_back": true,
+ "name": "旧日支配者宫殿",
+ "serial_number": "1b",
+ "subtitle": "",
+ "type": "场景卡"
+}

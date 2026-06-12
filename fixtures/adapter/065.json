@@ -1,0 +1,26 @@
+{
+ "body": "载具。本载具上仅限2位调查员。\n本载具正在运行。调查员不能进入或离开本载具。\n➡️如果你是本载具的司机：抽取遭遇牌库顶的卡牌。然后，将本载具移动到一个连接的<trait>道路</trait>地点。(每轮最多一次。)\n➡️如果你是本载具的司机：你把车停下。将本载具翻面。",
+ "card_number": "212",
+ "class": "中立",
+ "cost": -1,
+ "encounter_group": "horror_in_high_gear",
+ "encounter_group_number": "28/42",
+ "flavor": "",
+ "footer_copyright": "© 2020 FFG",
+ "footer_icon_font": "<font name=\"packicon_innsmouth\">A</font>",
+ "health": -1,
+ "horror": -1,
+ "illustrator": "Lukasz Jaskolski",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "艾莲娜·哈珀的车",
+ "slots": null,
+ "slots2": null,
+ "submit_icon": [],
+ "subtitle": "运行",
+ "traits": [
+  "载具"
+ ],
+ "type": "支援卡"
+}

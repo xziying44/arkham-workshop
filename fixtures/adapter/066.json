@@ -1,0 +1,28 @@
+{
+ "body": "⚡横置伊哈·恩斯雷雕塑并在混乱袋中加入2个🌑标记：对你所在地点的一个<trait>类人</trait>敌人造成1点伤害。\n➡️花费蓝色、白色、红色或黄色钥匙：重整伊哈·恩斯雷雕塑并将其翻至另一面。",
+ "card_number": "300",
+ "class": "中立",
+ "cost": -1,
+ "encounter_group": "lair_of_dagon",
+ "encounter_group_number": "36/36",
+ "flavor": "",
+ "footer_copyright": "© 2020 FFG",
+ "footer_icon_font": "<font name=\"packicon_innsmouth\">A</font>",
+ "health": -1,
+ "horror": -1,
+ "illustrator": "Mathias Kollros",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "🏅伊哈·恩斯雷雕塑",
+ "slots": null,
+ "slots2": null,
+ "submit_icon": [],
+ "subtitle": "神秘遗物",
+ "traits": [
+  "道具",
+  "遗物",
+  "诅咒萦绕"
+ ],
+ "type": "支援卡"
+}

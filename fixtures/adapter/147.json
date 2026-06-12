@@ -1,0 +1,24 @@
+{
+ "body": "只能作为你的第一个行动打出。\n治愈2点伤害(如果你本轮抽取了一张诡计卡牌，改为治愈3点伤害)。抽取1张卡牌。",
+ "card_number": "32",
+ "class": "守护者",
+ "cost": 0,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2024 FFG",
+ "footer_icon_font": "<font name=\"packicon_hemlock\"></font>",
+ "illustrator": "Tiziano Baracchi",
+ "image_mode": 1,
+ "level": 2,
+ "name": "恢复元气",
+ "submit_icon": [
+  "意志",
+  "狂野"
+ ],
+ "subtitle": "",
+ "traits": [
+  "勇气",
+  "果断"
+ ],
+ "type": "事件卡"
+}

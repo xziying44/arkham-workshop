@@ -1,0 +1,26 @@
+{
+ "body": "遵循<i>失落的时代</i>的剧本手册进行冒险设置，但以下步骤例外：\n🔵 在找出遭遇组的卡牌时，还需要为<i>重返界限彼端</i>找出几个新遭遇组，如下所示：\n<center><img src=\"@exported_icons/return_to_the_doom_of_eztli.png\" width=\"80\" height=\"80\"></img></center>\n<center><img src=\"@exported_icons/temporal_flux.png\" width=\"70\" height=\"70\"> </img><img src=\"@长箭头.png\" width=\"70\" height=\"70\"></img> <img src=\"@exported_icons/temporal_hunters.png\" width=\"70\" height=\"70\"></img></center>\n<center><img src=\"@exported_icons/yigs_venom.png\" width=\"70\" height=\"70\"> </img><img src=\"@长箭头.png\" width=\"70\" height=\"70\"></img> <img src=\"@exported_icons/venomous_hate.png\" width=\"70\" height=\"70\"></img>    <img src=\"@exported_icons/dark_cult.png\" width=\"70\" height=\"70\"> </img><img src=\"@长箭头.png\" width=\"70\" height=\"70\"></img> <img src=\"@exported_icons/cult_of_pnakotus.png\" width=\"70\" height=\"70\"></img></center>\n<right><b>(继续阅读背面。)</b></right>",
+ "card_number": "38",
+ "class": "中立",
+ "content_hash": "3933525f680f7329ca4515782e724b1428943f2482924ce823d9a59256c8f53b",
+ "created_at": "",
+ "deck_options": [],
+ "encounter_group": "return_to_the_boundary_beyond",
+ "encounter_group_number": "1/7",
+ "flavor": "",
+ "footer_copyright": "© 2020 FFG",
+ "footer_icon_font": "<font name=\"packicon_forgotten\"></font>",
+ "id": "",
+ "illustrator": "",
+ "image_mode": 1,
+ "language": "zh",
+ "name": "重返界限彼端",
+ "scenario_type": 2,
+ "subtitle": "(继续阅读背面。)",
+ "tts_config": {
+  "script_id": "ACF06C6E",
+  "version": "v2"
+ },
+ "type": "冒险参考卡",
+ "version": "1.0"
+}

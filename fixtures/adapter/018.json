@@ -1,0 +1,23 @@
+{
+ "body": "",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "lost_in_time_and_space",
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_dunwich\"></font>",
+ "illustrator": "",
+ "image_mode": 1,
+ "is_back": true,
+ "name": "迷失时空",
+ "scenario_card": {
+  "cultist": "再揭示一个标记。如果你检定失败，本次技能检定后，弃掉遭遇牌库顶的卡牌，直到弃掉一个地点。将该地点放置入场并移动至此。",
+  "elder_thing": "-X，X为你所在地点隐藏值的两倍。如果你检定失败且你在<trait>异次元</trait>地点，将其弃掉。",
+  "skull": "场上每有一个<trait>异次元</trait>地点，-1。",
+  "tablet": "-5。如果犹格·索托斯在场上，它本次技能检定后攻击你。"
+ },
+ "scenario_type": 0,
+ "subtitle": "困难/专家",
+ "type": "冒险参考卡"
+}

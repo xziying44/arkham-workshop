@@ -1,0 +1,30 @@
+{
+ "body": "使用(2子弹)。\n➡️花费1子弹：【攻击】<font name=\"加粗字体\">｡</font>本次攻击不造成标准伤害，改为你检定成功且每超过难度1点，造成1点伤害(最小为1，最大为6)。如果你检定失败并将要对另一位调查员造成伤害，每低于难度1点，造成1点伤害(最小为1，最大为6)。",
+ "card_number": "327",
+ "class": "流浪者",
+ "cost": 3,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2019 FFG",
+ "footer_icon_font": "<font name=\"packicon_dreameaters\"></font>",
+ "health": -1,
+ "horror": -1,
+ "illustrator": "Stephen Somers",
+ "image_mode": 1,
+ "level": 5,
+ "name": "短管霰弹枪",
+ "slots": "手部",
+ "slots2": null,
+ "submit_icon": [
+  "战力",
+  "敏捷"
+ ],
+ "subtitle": "",
+ "traits": [
+  "道具",
+  "武器",
+  "枪械",
+  "违法"
+ ],
+ "type": "支援卡"
+}

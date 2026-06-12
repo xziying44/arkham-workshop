@@ -1,0 +1,23 @@
+{
+ "body": "",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "union_and_disillusion",
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2018 FFG",
+ "footer_icon_font": "<font name=\"packicon_circle\"></font>",
+ "illustrator": "",
+ "image_mode": 1,
+ "is_back": true,
+ "name": "聚合幻灭",
+ "scenario_card": {
+  "cultist": "-4。如果你身上没有伤害标记，受到1点伤害。如果你身上没有恐惧标记，受到1点恐惧。",
+  "elder_thing": "-4。如果本次技能检定在【阵法】行动期间且你检定失败，结算你所在地点的每个闹鬼能力。",
+  "skull": "-3。如果本次技能检定在【阵法】行动期间，再抽一个标记。",
+  "tablet": "-4。如果你检定失败，你所在地点的一个<trait>幽灵</trait>敌人攻击你<i>(不论其是否处于横置状态)。</i>"
+ },
+ "scenario_type": 0,
+ "subtitle": "阵法",
+ "type": "冒险参考卡"
+}

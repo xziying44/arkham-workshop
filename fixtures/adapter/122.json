@@ -1,0 +1,22 @@
+{
+ "body": "本次技能检定期间，将每个🌟和🌑标记的通常修正值改为视作+1。",
+ "card_number": "115",
+ "class": "流浪者",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "“哦，别这样。最坏还能发生什么事呢?”",
+ "footer_copyright": "© 2020 FFG",
+ "footer_icon_font": "<font name=\"packicon_innsmouth\">A</font>",
+ "illustrator": "Stanislav Dikolenko",
+ "image_mode": 1,
+ "level": 1,
+ "name": "无神论者",
+ "submit_icon": [
+  "狂野"
+ ],
+ "subtitle": "",
+ "traits": [
+  "精通"
+ ],
+ "type": "技能卡"
+}

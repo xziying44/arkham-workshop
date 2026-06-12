@@ -1,0 +1,23 @@
+{
+ "body": "",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "the_heart_of_madness",
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2021 FFG",
+ "footer_icon_font": "<font name=\"packicon_edge\"></font>",
+ "illustrator": "",
+ "image_mode": 1,
+ "is_back": true,
+ "name": "疯狂之心",
+ "scenario_card": {
+  "cultist": "-1。如果你所在地点有封印，或者你所在地点是迷雾高塔，将本标记视为❄️标记，再-1。",
+  "elder_thing": "-5。如果你检定失败且低于难度至少3点，在当前密谋上放置1个毁灭标记。本效果能导致当前密谋推进。",
+  "skull": "-2(如果你所在地点有<trait>古神</trait>敌人，改为-4)。",
+  "tablet": "-3。抽取忒咳哩-哩牌库顶的1张卡牌。"
+ },
+ "scenario_type": 0,
+ "subtitle": "困难/专家",
+ "type": "冒险参考卡"
+}

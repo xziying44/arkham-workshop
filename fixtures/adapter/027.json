@@ -1,0 +1,22 @@
+{
+ "Notes": "front",
+ "body": "",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "black_stars_rise",
+ "encounter_group_number": "",
+ "flavor": "潮水涨到最高点时，这道城门是通往环山大道的入口，那时只有船只才能进入城内。",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_carcosa\"></font>",
+ "illustrator": "Jose Vega",
+ "image_mode": 1,
+ "location_icon": "黄圆",
+ "location_link": [
+  "褐扭"
+ ],
+ "location_type": "未揭示",
+ "name": "晋升之门",
+ "subtitle": "",
+ "traits": [],
+ "type": "地点卡"
+}

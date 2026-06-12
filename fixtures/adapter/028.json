@@ -1,0 +1,27 @@
+{
+ "Notes": "back",
+ "body": "当前“a”密谋的毁灭标记数量多于当前“c”密谋的毁灭标记时，在北部塔楼的技能检定难度降低1点。",
+ "card_number": "288",
+ "class": "中立",
+ "clues": "1<调查员>",
+ "encounter_group": "black_stars_rise",
+ "encounter_group_number": "17/34",
+ "flavor": "湿滑的石头台阶一路向上，通往修道院。在山巅，漆黑的乌云随时会压垮整个小岛。",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_carcosa\"></font>",
+ "illustrator": "Andreas Rocha",
+ "image_mode": 1,
+ "location_icon": "绿菱",
+ "location_link": [
+  "褐扭",
+  "蓝三角",
+  "深绿斜二"
+ ],
+ "location_type": "已揭示",
+ "name": "北部塔楼",
+ "shroud": "4",
+ "subtitle": "",
+ "traits": [],
+ "type": "地点卡",
+ "victory": 1
+}

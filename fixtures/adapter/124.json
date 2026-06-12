@@ -1,0 +1,31 @@
+{
+ "body": "卓越。封印(最多X🌑)。\n➡️横置外神的长笛并释放其上封印的1个🌑标记：选择你所在地点的一个非<trait>精英</trait>敌人。将所选敌人移动到一个连接地点，或对其所在地点的任意一个敌人造成所选敌人的伤害。本行动不会触发趁乱攻击。",
+ "card_number": "268",
+ "class": "潜修者",
+ "cost": -2,
+ "encounter_group_number": "",
+ "flavor": "",
+ "footer_copyright": "© 2020 FFG",
+ "footer_icon_font": "<font name=\"packicon_innsmouth\">A</font>",
+ "health": -1,
+ "horror": -1,
+ "illustrator": "Carlos Palma Cruchaga",
+ "image_mode": 1,
+ "level": 4,
+ "name": "🏅外神的长笛",
+ "slots": "手部",
+ "slots2": null,
+ "submit_icon": [
+  "意志",
+  "战力",
+  "敏捷"
+ ],
+ "subtitle": "",
+ "traits": [
+  "道具",
+  "乐器",
+  "遗物",
+  "诅咒萦绕"
+ ],
+ "type": "支援卡"
+}

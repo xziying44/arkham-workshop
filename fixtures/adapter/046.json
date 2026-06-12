@@ -1,0 +1,22 @@
+{
+ "body": "【显现】 - 如果你所在地点没有裂口，在其上放置1个裂口。你必须受到X点伤害或恐惧，由你自行分配，其中X为你所在地点上的裂口和毁灭标记总数。",
+ "card_number": "308",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "in_the_clutches_of_chaos",
+ "encounter_group_number": "20-22/22",
+ "flavor": "",
+ "footer_copyright": "© 2018 FFG",
+ "footer_icon_font": "<font name=\"packicon_circle\"></font>",
+ "illustrator": "Matthew Cowdery",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "猛鬼出笼",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "诅咒"
+ ],
+ "type": "诡计卡"
+}

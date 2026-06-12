@@ -1,0 +1,23 @@
+{
+ "body": "你剩余生命值和剩余神志值总和至少为5时，坚定不移获得🧠👊(你剩余生命值和剩余神志值总和至少为10时，改为坚定不移获得🧠🧠👊👊。",
+ "card_number": "22",
+ "class": "守护者",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "勇敢和愚蠢只有一线之隔。",
+ "footer_copyright": "© 2018 FFG",
+ "footer_icon_font": "<font name=\"packicon_circle\"></font>",
+ "illustrator": "Dani Hartel",
+ "image_mode": 1,
+ "level": 0,
+ "name": "坚定不移",
+ "submit_icon": [
+  "意志",
+  "战力"
+ ],
+ "subtitle": "",
+ "traits": [
+  "天性"
+ ],
+ "type": "技能卡"
+}

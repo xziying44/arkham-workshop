@@ -1,0 +1,24 @@
+{
+ "body": "永久。\n你的牌库卡牌张数+5。\n你调查员的牌库构建选项获得：“1张任意职阶(🛡️、🔍、🚶、🧘或🏕️)的其它等级0卡牌。”",
+ "card_number": "167",
+ "class": "中立",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "“不抢风头”不代表你没做好准备。",
+ "footer_copyright": "© 2019 FFG",
+ "footer_icon_font": "<font name=\"packicon_dreameaters\"></font>",
+ "health": -1,
+ "horror": -1,
+ "illustrator": "Dual Brush Studios",
+ "image_mode": 1,
+ "level": 2,
+ "name": "多才多艺",
+ "slots": null,
+ "slots2": null,
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "才能"
+ ],
+ "type": "支援卡"
+}

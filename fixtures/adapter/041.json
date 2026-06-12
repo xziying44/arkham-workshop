@@ -1,0 +1,23 @@
+{
+ "attack": "5",
+ "body": "【猎物】 - 剩余神智值最低。\n警戒。猎手。反击。\n【强制】 - 在敌军阶段结束时：阿撒托斯的吹笛手攻击其所在地点未与其交战的每位调查员<i>(不论其是处于重整状态还是横置状态)</i>。",
+ "class": "遭遇",
+ "cost": -1,
+ "encounter_group": "agents_of_azathoth",
+ "enemy_damage_horror": 2,
+ "enemy_health": "7",
+ "evade": "2",
+ "flavor": "",
+ "image_mode": 1,
+ "is_encounter": true,
+ "level": -1,
+ "name": "阿撒托斯的吹笛手",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "怪物",
+  "精英"
+ ],
+ "type": "敌人卡",
+ "victory": 2
+}

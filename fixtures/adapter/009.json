@@ -1,0 +1,21 @@
+{
+ "Notes": "back",
+ "body": "",
+ "card_number": "111",
+ "class": "中立",
+ "clues": "2<调查员>",
+ "encounter_group": "the_gathering",
+ "encounter_group_number": "8/16",
+ "flavor": "书房的门消失了。",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Yoann Boissonnet",
+ "image_mode": 1,
+ "location_icon": "黄圆",
+ "location_type": "已揭示",
+ "name": "书房",
+ "shroud": "2",
+ "subtitle": "",
+ "traits": [],
+ "type": "地点卡"
+}

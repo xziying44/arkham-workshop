@@ -1,0 +1,24 @@
+{
+ "body": "作为打出鸣枪示警的额外费用，花费你控制的一张<trait>枪械</trait>支援的1子弹。\n将你所在地点的所有非<trait>精英</trait>敌人移动到一个连接地点。本行动不会触发趁乱攻击。",
+ "card_number": "229",
+ "class": "守护者",
+ "cost": 2,
+ "encounter_group_number": "",
+ "flavor": "“退后！”",
+ "footer_copyright": "© 2018 FFG",
+ "footer_icon_font": "<font name=\"packicon_circle\"></font>",
+ "illustrator": "Borja Pindado",
+ "image_mode": 1,
+ "level": 0,
+ "name": "鸣枪示警",
+ "submit_icon": [
+  "战力",
+  "敏捷"
+ ],
+ "subtitle": "",
+ "traits": [
+  "策略",
+  "技巧"
+ ],
+ "type": "事件卡"
+}

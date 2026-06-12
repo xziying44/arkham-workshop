@@ -1,0 +1,26 @@
+{
+ "Notes": "back",
+ "body": "",
+ "card_number": "112",
+ "class": "中立",
+ "clues": "0<调查员>",
+ "encounter_group": "the_gathering",
+ "encounter_group_number": "9/16",
+ "flavor": "墙壁上溅有淤泥，硬木地板不见了，一条泥土小径取而代之。",
+ "footer_copyright": "© 2016 FFG",
+ "footer_icon_font": "<font name=\"packicon_coreset\"></font>",
+ "illustrator": "Yoann Boissonnet",
+ "image_mode": 1,
+ "location_icon": "红方",
+ "location_link": [
+  "蓝三角",
+  "红十",
+  "绿菱"
+ ],
+ "location_type": "已揭示",
+ "name": "走廊",
+ "shroud": "1",
+ "subtitle": "",
+ "traits": [],
+ "type": "地点卡"
+}

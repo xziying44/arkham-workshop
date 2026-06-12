@@ -1,0 +1,26 @@
+{
+ "Notes": "front",
+ "body": "幻景2🕵️(翻译异星文字之记忆)。\n罗尔德·埃尔斯沃思在本地点时，本地点得到-2隐藏。\n【强制】 - 在诡计卡牌的显现效果将其附属到摩艾石像时：该诡计获得涌动(每阶段仅限一次)。",
+ "card_number": "72",
+ "class": "中立",
+ "clues": "2<调查员>",
+ "encounter_group": "fatal_mirage",
+ "encounter_group_number": "24/53",
+ "flavor": "",
+ "footer_copyright": "© 2021 FFG",
+ "footer_icon_font": "<font name=\"packicon_edge\"></font>",
+ "illustrator": "Mark Poole",
+ "image_mode": 1,
+ "location_icon": "深绿斜二",
+ "location_link": [
+  "黄圆"
+ ],
+ "location_type": "已揭示",
+ "name": "摩艾石像",
+ "shroud": "5",
+ "subtitle": "",
+ "traits": [
+  "幻景"
+ ],
+ "type": "地点卡"
+}

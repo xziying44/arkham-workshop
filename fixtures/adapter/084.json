@@ -1,0 +1,24 @@
+{
+ "Notes": "front",
+ "body": "",
+ "card_number": "",
+ "class": "中立",
+ "encounter_group": "on_thin_ice",
+ "encounter_group_number": "",
+ "flavor": "夜风带来了森林深处汹涌的沉默，还有消息来自遥远的山脊和刚刚结冰的湖面。这些都是严冬将至之时淡薄的阴冷气息。<br>——阿尔杰农·布莱克伍德，《温迪戈》",
+ "footer_copyright": "© 2022 FFG",
+ "footer_icon_font": "<font name=\"packicon_scarlet\"></font>",
+ "illustrator": "Emilio Rodriguez",
+ "image_mode": 1,
+ "location_icon": "深蓝T",
+ "location_link": [
+  "红方"
+ ],
+ "location_type": "未揭示",
+ "name": "界外荒地",
+ "subtitle": "",
+ "traits": [
+  "荒地"
+ ],
+ "type": "地点卡"
+}

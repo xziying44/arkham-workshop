@@ -1,0 +1,18 @@
+{
+ "body": "【目标】 - 找到苍白面具下的男子。他就在地下墓穴里。<i>(不要推进场景，直到你受到指示。)</i>",
+ "card_number": "243",
+ "class": "中立",
+ "encounter_group": "the_pallid_mask",
+ "encounter_group_number": "4/36",
+ "flavor": "你的身边有一条长长的隧道，穿过一片黑暗，你看见陌生人的身影，他那苍白的面具在烛光下闪动。“等等！”你喊道。他朝你看了一眼，消失在暗影之中。为了找到答案，你不得不继续追踪……",
+ "footer_copyright": "© 2017 FFG",
+ "footer_icon_font": "<font name=\"packicon_carcosa\"></font>",
+ "illustrator": "Stéphane Gantiez",
+ "image_mode": 1,
+ "name": "穿越墓穴",
+ "serial_number": "1a",
+ "stage": 1,
+ "subtitle": "",
+ "threshold": "-",
+ "type": "场景卡"
+}

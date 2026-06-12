@@ -1,0 +1,21 @@
+{
+ "body": "无畏精神在你手中或投入到技能检定中时，其获得等于你👊的🧠图标，以及等于你🧠的👊图标。",
+ "card_number": "78",
+ "class": "生存者",
+ "cost": -1,
+ "encounter_group_number": "",
+ "flavor": "今天正在变得越来越好。",
+ "footer_copyright": "© 2021 FFG",
+ "footer_icon_font": "<font name=\"packicon_edge\"></font>",
+ "illustrator": "Brian Valenzuela",
+ "image_mode": 1,
+ "level": 1,
+ "name": "无畏精神",
+ "submit_icon": [],
+ "subtitle": "",
+ "traits": [
+  "天性",
+  "熟练"
+ ],
+ "type": "技能卡"
+}
