@@ -23,7 +23,14 @@ use crate::rich_text::{
     ColorSpec, DrawOptions, LineRenderItem, RichTextRenderer, TextAlignment,
 };
 use anyhow::Result;
-use serde_json::Value;
+use serde_json::{Map, Value};
+
+/// 胜利点取值：整数或字符串（对应 Python 的动态类型分支）
+#[derive(Debug, Clone)]
+pub enum VictoryValue {
+    Int(i64),
+    Str(String),
+}
 
 /// Python int(float)：向零截断
 fn py_int(v: f64) -> i64 {
@@ -810,6 +817,1007 @@ impl Card {
         if let (Some((center, default_size)), Some(im)) = (config, im) {
             self.paste_by_center(&im, center, size.unwrap_or(default_size));
         }
+    }
+
+    /// 大画卡费用/数值的辉光+描边特效常量
+    fn big_art_glow_stroke(glow_opacity: i64, stroke_size: i64) -> Vec<Value> {
+        vec![
+            serde_json::json!({"type": "glow", "size": 8, "spread": 22,
+                "opacity": glow_opacity, "color": [3, 0, 0]}),
+            serde_json::json!({"type": "stroke", "size": stroke_size,
+                "opacity": 100, "color": [165, 157, 153]}),
+        ]
+    }
+
+    /// set_card_cost 对等：设置卡牌费用
+    pub fn set_card_cost(
+        &mut self,
+        font_manager: &mut FontManager,
+        image_manager: &ImageManager,
+        cost: i64,
+    ) -> Result<()> {
+        if matches!(self.card_type.as_str(), "大画-事件卡" | "大画-支援卡") {
+            let (pos, text, size): ((i64, i64), String, i64) = if (0..100).contains(&cost) {
+                ((75, 53), cost.to_string(), 62)
+            } else if cost == -2 {
+                ((75, 53), "X".to_string(), 62)
+            } else {
+                ((75, 55), "—".to_string(), 68)
+            };
+            let style = TextStyle {
+                effects: Some(Self::big_art_glow_stroke(100, 3)),
+                ..TextStyle::default()
+            };
+            return self.draw_centered_text(
+                font_manager,
+                image_manager,
+                pos,
+                &text,
+                "Arkhamic",
+                size,
+                ColorSpec::Rgb([3, 0, 0]),
+                &style,
+            );
+        }
+        let (pos, text, size): ((i64, i64), String, i64) = if (0..100).contains(&cost) {
+            ((71, 53), cost.to_string(), 62)
+        } else if cost == -2 {
+            ((71, 53), "X".to_string(), 62)
+        } else {
+            ((71, 55), "—".to_string(), 68)
+        };
+        let style = TextStyle {
+            has_border: true,
+            border_width: 2,
+            border_color: ColorSpec::Rgb([0, 0, 0]),
+            ..TextStyle::default()
+        };
+        self.draw_centered_text(
+            font_manager,
+            image_manager,
+            pos,
+            &text,
+            "Arkhamic",
+            size,
+            ColorSpec::Rgb([255, 255, 255]),
+            &style,
+        )
+    }
+
+    /// set_health_and_horror 对等：生命值与恐怖值
+    pub fn set_health_and_horror(
+        &mut self,
+        font_manager: &mut FontManager,
+        image_manager: &mut ImageManager,
+        health: i64,
+        horror: i64,
+    ) -> Result<()> {
+        if self.card_type == "大画-支援卡" {
+            let style = TextStyle {
+                effects: Some(Self::big_art_glow_stroke(100, 3)),
+                ..TextStyle::default()
+            };
+            let (pos, text, font_name, size): ((i64, i64), String, &str, i64) =
+                if (1..100).contains(&health) {
+                    ((605, 615), health.to_string(), "Arkhamic", 60)
+                } else if health == -2 {
+                    ((605, 622), "*".to_string(), "star", 58)
+                } else {
+                    ((605, 615), "x".to_string(), "arkham-icons", 58)
+                };
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                pos,
+                &text,
+                font_name,
+                size,
+                ColorSpec::Rgb([79, 13, 17]),
+                &style,
+            )?;
+            let (pos, text, font_name, size): ((i64, i64), String, &str, i64) =
+                if (1..100).contains(&horror) {
+                    ((688, 647), horror.to_string(), "Arkhamic", 60)
+                } else if horror == -2 {
+                    ((688, 654), "*".to_string(), "star", 58)
+                } else {
+                    ((688, 647), "x".to_string(), "arkham-icons", 58)
+                };
+            return self.draw_centered_text(
+                font_manager,
+                image_manager,
+                pos,
+                &text,
+                font_name,
+                size,
+                ColorSpec::Rgb([25, 38, 79]),
+                &style,
+            );
+        }
+        if health == -999 && horror == -999 {
+            if self.card_type == "支援卡" {
+                if let Some(img) = image_manager.get_image("UI-生命恐惧").cloned() {
+                    self.paste_image(&img, &[293, 925], "contain", &[], 0);
+                }
+            }
+            return Ok(());
+        }
+        if self.card_type == "调查员卡" {
+            let red_border = TextStyle {
+                has_border: true,
+                border_width: 3,
+                border_color: ColorSpec::Rgb([182, 31, 35]),
+                ..TextStyle::default()
+            };
+            if (1..100).contains(&health) {
+                self.draw_centered_text(
+                    font_manager,
+                    image_manager,
+                    (760, 635),
+                    &health.to_string(),
+                    "Bolton",
+                    58,
+                    ColorSpec::Rgb([255, 255, 255]),
+                    &red_border,
+                )?;
+            } else {
+                self.draw_centered_text(
+                    font_manager,
+                    image_manager,
+                    (760, 635 - 7),
+                    "x",
+                    "arkham-icons",
+                    58,
+                    ColorSpec::Rgb([255, 255, 255]),
+                    &red_border,
+                )?;
+            }
+            let blue_border = TextStyle {
+                has_border: true,
+                border_width: 3,
+                border_color: ColorSpec::Rgb([1, 63, 114]),
+                ..TextStyle::default()
+            };
+            if (1..100).contains(&horror) {
+                self.draw_centered_text(
+                    font_manager,
+                    image_manager,
+                    (870, 635),
+                    &horror.to_string(),
+                    "Bolton",
+                    58,
+                    ColorSpec::Rgb([255, 255, 255]),
+                    &blue_border,
+                )?;
+            } else {
+                self.draw_centered_text(
+                    font_manager,
+                    image_manager,
+                    (870, 635 - 7),
+                    "x",
+                    "arkham-icons",
+                    58,
+                    ColorSpec::Rgb([255, 255, 255]),
+                    &blue_border,
+                )?;
+            }
+            return Ok(());
+        } else if self.card_type == "地点卡" {
+            let curve: [(i64, i64); 3] = [(42, 623), (10, 653), (90, 610)];
+            if (1..4).contains(&health) {
+                for i in 0..health {
+                    if let Some(img) = image_manager.get_image("UI-伤害").cloned() {
+                        let p = curve[i as usize];
+                        self.paste_image(&img, &[p.0, p.1], "contain", &[], 0);
+                    }
+                }
+            }
+            if (1..4).contains(&horror) {
+                for i in 0..horror {
+                    if let Some(img) = image_manager.get_image("UI-恐惧").cloned() {
+                        let p = curve[i as usize];
+                        // 左右镜像坐标
+                        let mirrored = self.image.pixels.width() as i64
+                            - p.0
+                            - img.pixels.width() as i64;
+                        self.paste_image(&img, &[mirrored, p.1], "contain", &[], 0);
+                    }
+                }
+            }
+            return Ok(());
+        } else if self.card_type == "敌人卡" {
+            let curve: [i64; 5] = [15, 6, 0, 4, 12];
+            if (1..6).contains(&health) {
+                for i in 0..health {
+                    if let Some(img) = image_manager.get_image("UI-伤害").cloned() {
+                        self.paste_image(
+                            &img,
+                            &[260 - i * 45, 583 - i * 23 - curve[i as usize]],
+                            "contain",
+                            &[],
+                            0,
+                        );
+                    }
+                }
+            }
+            if (1..6).contains(&horror) {
+                for i in 0..horror {
+                    if let Some(img) = image_manager.get_image("UI-恐惧").cloned() {
+                        self.paste_image(
+                            &img,
+                            &[440 + i * 45, 583 - i * 23 - curve[i as usize] + 4],
+                            "contain",
+                            &[],
+                            0,
+                        );
+                    }
+                }
+            }
+            return Ok(());
+        }
+        // 通用：底图 + 数值
+        if let Some(img) = image_manager.get_image("UI-生命恐惧").cloned() {
+            self.paste_image(&img, &[293, 925], "contain", &[], 0);
+        }
+        let red_border = TextStyle {
+            has_border: true,
+            border_width: 3,
+            border_color: ColorSpec::Rgb([182, 31, 35]),
+            ..TextStyle::default()
+        };
+        if (1..100).contains(&health) {
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                (323, 963),
+                &health.to_string(),
+                "Bolton",
+                58,
+                ColorSpec::Rgb([255, 255, 255]),
+                &red_border,
+            )?;
+        } else if health == -2 {
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                (323, 970),
+                "*",
+                "star",
+                64,
+                ColorSpec::Rgb([255, 255, 255]),
+                &red_border,
+            )?;
+        } else {
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                (323, 962),
+                "x",
+                "arkham-icons",
+                58,
+                ColorSpec::Rgb([255, 255, 255]),
+                &red_border,
+            )?;
+        }
+        let blue_border = TextStyle {
+            has_border: true,
+            border_width: 3,
+            border_color: ColorSpec::Rgb([1, 63, 114]),
+            ..TextStyle::default()
+        };
+        if (1..100).contains(&horror) {
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                (430, 963),
+                &horror.to_string(),
+                "Bolton",
+                58,
+                ColorSpec::Rgb([255, 255, 255]),
+                &blue_border,
+            )?;
+        } else if horror == -2 {
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                (434, 970),
+                "*",
+                "star",
+                64,
+                ColorSpec::Rgb([255, 255, 255]),
+                &blue_border,
+            )?;
+        } else {
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                (433, 962),
+                "x",
+                "arkham-icons",
+                58,
+                ColorSpec::Rgb([255, 255, 255]),
+                &blue_border,
+            )?;
+        }
+        Ok(())
+    }
+
+    /// set_number_value 对等：描边数值（敌人/地点/场景等）
+    pub fn set_number_value(
+        &mut self,
+        font_manager: &mut FontManager,
+        position: (i64, i64),
+        text: &str,
+        font_size: i64,
+        color: &str,
+        stroke_color: &str,
+    ) -> Result<()> {
+        use crate::rich_text::getrgb;
+        if text.is_empty() {
+            return Ok(());
+        }
+        let mut font_size = font_size;
+        let mut font_ref = font_manager.get_font("Bolton", font_size);
+        let digits = regex::Regex::new(r"\d+").unwrap();
+        let first_digits = digits.find(text).map(|m| m.as_str().to_string());
+        if first_digits.is_some() && text.contains("赛博") {
+            anyhow::bail!("赛博数字（随机盲文）尚未移植");
+        }
+        let mut number = first_digits.unwrap_or_default();
+        if text.contains('X') || text.contains('x') {
+            number = "X".to_string();
+        }
+        if text.contains('?') || text.contains('？') {
+            number = "?".to_string();
+        }
+        if text.contains('*') {
+            number = "*".to_string();
+            font_size = 42;
+            font_ref = font_manager.get_font("simfang", font_size);
+        }
+        if text.contains('-') || text.contains('一') || text.contains('无') {
+            number = "x".to_string();
+            font_ref = font_manager.get_font("arkham-icons", font_size);
+        }
+        let Some(font_ref) = font_ref else { return Ok(()) };
+        // _get_text_dimensions：直接 getbbox（不走 get_text_box 缓存）
+        let bb = font_manager.font(font_ref).getbbox(&number)?;
+        let (number_width, text_height) = (bb.2 - bb.0, bb.3 - bb.1);
+        // 调查员标
+        let mut investigator: Option<(usize, i64)> = None;
+        if text.contains("<调查员>") || text.contains("<per>") {
+            if number.parse::<i64>().map(|n| n > 0).unwrap_or(false) {
+                if let Some(inv_ref) = font_manager.get_font("arkham-icons", 27) {
+                    let ib = font_manager.font(inv_ref).getbbox("v")?;
+                    investigator = Some((inv_ref, ib.2 - ib.0));
+                }
+            }
+        }
+        let investigator_width = investigator.map(|(_, w)| w).unwrap_or(0);
+        let x = position.0 - number_width.div_euclid(2) - investigator_width.div_euclid(2);
+        let mut y = position.1 - text_height.div_euclid(2);
+        if number == "X" {
+            y -= 4;
+        }
+        if number == "x" && matches!(self.card_type.as_str(), "场景卡" | "密谋卡") {
+            y -= 4;
+        }
+        let fill = getrgb(color).unwrap_or_else(|| vec![0, 0, 0]);
+        let stroke = getrgb(stroke_color).unwrap_or_else(|| vec![0, 0, 0]);
+        let ink = [fill[0], fill[1], fill[2], 255];
+        let stroke_ink = [stroke[0], stroke[1], stroke[2], 255];
+        self.draw_text_stroked(font_manager, x, y, &number, font_ref, ink, 2.0, stroke_ink)?;
+        // 画调查员
+        if let Some((inv_ref, _)) = investigator {
+            let rate = if self.card_type == "敌人卡" { 10 } else { 5 };
+            let x2 = position.0 + number_width.div_euclid(2) - investigator_width.div_euclid(2)
+                + 2;
+            self.draw_text_stroked(
+                font_manager,
+                x2,
+                y + font_size.div_euclid(rate),
+                "v",
+                inv_ref,
+                ink,
+                2.0,
+                stroke_ink,
+            )?;
+        }
+        Ok(())
+    }
+
+    /// ImageDraw.text(stroke_width>0) 对等：stroke 蒙版 + 正常蒙版双遍落笔
+    #[allow(clippy::too_many_arguments)]
+    fn draw_text_stroked(
+        &mut self,
+        font_manager: &FontManager,
+        x: i64,
+        y: i64,
+        text: &str,
+        font_ref: usize,
+        ink: [u8; 4],
+        stroke_width: f64,
+        stroke_ink: [u8; 4],
+    ) -> Result<()> {
+        use crate::effects::fill_mask_l;
+        let font = font_manager.font(font_ref);
+        let (mask, xo, yo) = font.render_mask_stroke(text, 0.0, 0.0, stroke_width, true)?;
+        fill_mask_l(&mut self.image.pixels, &mask, stroke_ink, x + xo, y + yo);
+        if ink != stroke_ink {
+            let (mask, xo, yo) = font.render_mask(text, 0.0, 0.0)?;
+            fill_mask_l(&mut self.image.pixels, &mask, ink, x + xo, y + yo);
+        }
+        Ok(())
+    }
+
+    /// get_upgrade_card_box_position 对等：升级卡复选框坐标
+    pub fn get_upgrade_card_box_position(&self) -> Vec<[i64; 2]> {
+        let mut out = vec![];
+        if self.card_type == "升级卡" {
+            for item in &self.last_render_list {
+                if let CardRenderItem::Block(ri) = item {
+                    if let DrawObject::Text(obj) = &ri.obj {
+                        if obj.text == "□" || obj.text == "☐" {
+                            out.push([ri.x + 10, ri.y + 8]);
+                        }
+                    }
+                }
+            }
+        }
+        out
+    }
+
+    /// set_footer_information 对等：写页脚信息
+    #[allow(clippy::too_many_arguments)]
+    pub fn set_footer_information(
+        &mut self,
+        font_manager: &mut FontManager,
+        image_manager: &mut ImageManager,
+        illustrator: &str,
+        footer_copyright: &str,
+        encounter_group_number: &str,
+        card_number: &str,
+        footer_icon: Option<&PilImage>,
+        footer_icon_font: Option<&str>,
+        footer_effects: Option<Vec<Value>>,
+        footer_opacity: Option<i64>,
+        footer_font_color: Option<[u8; 3]>,
+    ) -> Result<()> {
+        let mut effects = footer_effects;
+        let mut opacity = footer_opacity.unwrap_or(100);
+        let mut font_color = footer_font_color.unwrap_or([255, 255, 255]);
+        if effects.is_none()
+            && matches!(
+                self.card_type.as_str(),
+                "大画-事件卡" | "大画-支援卡" | "大画-技能卡"
+            )
+        {
+            effects = Some(vec![
+                serde_json::json!({"type": "glow", "size": 8, "spread": 22,
+                    "opacity": 36, "color": [3, 0, 0]}),
+                serde_json::json!({"type": "stroke", "size": 2, "opacity": 63,
+                    "color": [165, 157, 153]}),
+            ]);
+            if footer_opacity.is_none() {
+                opacity = 75;
+            }
+            if footer_font_color.is_none() {
+                font_color = [3, 0, 0];
+            }
+        } else if effects.is_some() {
+            if footer_opacity.is_none() {
+                opacity = 75;
+            }
+            if footer_font_color.is_none() {
+                font_color = [3, 0, 0];
+            }
+        }
+        if self.card_type == "纯图片" {
+            return Ok(());
+        }
+        if matches!(self.card_type.as_str(), "密谋卡" | "场景卡" | "调查员卡") && self.is_back {
+            return Ok(());
+        }
+        if self.card_type == "升级卡" {
+            return Ok(());
+        }
+        let mut left_text = String::new();
+        let mut center_text = String::new();
+        let mut encounter_text = String::new();
+        let mut right_text = String::new();
+        // Python 端非 RGBA 图标先 convert；Rust 端 PilImage 蒙版粘贴对 RGBA 语义一致
+        let mut footer_icon_copy: Option<PilImage> = footer_icon.cloned();
+        if !illustrator.is_empty() {
+            left_text = format!("{} {}", font_manager.get_font_text("插画"), illustrator);
+        }
+        if !footer_copyright.is_empty() {
+            center_text = footer_copyright.to_string();
+        }
+        if !encounter_group_number.is_empty() {
+            encounter_text = encounter_group_number.to_string();
+        }
+        if !card_number.is_empty() {
+            right_text = card_number.to_string();
+        }
+        if matches!(self.card_type.as_str(), "故事卡" | "冒险参考卡") {
+            left_text = center_text.clone();
+            center_text = String::new();
+        }
+        // 敌人卡：底部信息蒙版正片叠底
+        if !(left_text.is_empty()
+            && center_text.is_empty()
+            && encounter_text.is_empty()
+            && right_text.is_empty())
+            && self.card_type == "敌人卡"
+        {
+            if let Some(mask) = image_manager.get_image("底部信息蒙版_敌人").cloned() {
+                self.paste_with_multiply_blend(&mask, (0, 1000));
+            }
+        }
+        // 通用位置点
+        let mut card_width = self.image.pixels.width() as i64;
+        let card_height = self.image.pixels.height() as i64;
+        let mut pos_left = (40, card_height - 28);
+        let mut pos_center = (card_width.div_euclid(2), card_height - 28);
+        let mut pos_icon = (card_width - 110, card_height - 34);
+        let mut pos_right = (card_width - 80, card_height - 28);
+        let mut pos_right_encounter_group_number = (card_width - 180, card_height - 28);
+        // 特殊卡牌位置点
+        if matches!(self.card_type.as_str(), "密谋卡" | "场景卡") {
+            card_width = 1049 - 400;
+            let offset_x = if self.is_mirror {
+                if self.card_type == "场景卡" { 400 + 26 } else { 0 }
+            } else if self.card_type == "密谋卡" {
+                400
+            } else {
+                0
+            };
+            pos_left = (offset_x + 40, card_height - 28);
+            pos_center = (offset_x + card_width.div_euclid(2), card_height - 28);
+            pos_icon = (offset_x + card_width - 110, card_height - 34);
+            pos_right = (offset_x + card_width - 80, card_height - 28);
+            pos_right_encounter_group_number = (offset_x + card_width - 180, card_height - 28);
+        }
+        if self.card_type == "调查员卡" {
+            card_width = 1049 - 580;
+            let offset_x = 580;
+            let end_x = 28;
+            pos_left = (offset_x, card_height - 28);
+            pos_center = if !encounter_text.is_empty() {
+                (offset_x + card_width.div_euclid(2), card_height - 28)
+            } else {
+                (offset_x + card_width.div_euclid(2) + 45, card_height - 28)
+            };
+            pos_icon = (offset_x + card_width - 110 + end_x, card_height - 34);
+            pos_right = (offset_x + card_width - 80 + end_x, card_height - 28);
+            pos_right_encounter_group_number =
+                (offset_x + card_width - 160 + end_x, card_height - 28);
+        }
+        if self.card_type == "故事卡" {
+            card_width = 570;
+            let offset_x = 80;
+            let offset_y = -44;
+            pos_left = (offset_x + 40, offset_y + card_height - 28);
+            pos_center = (offset_x + card_width.div_euclid(2), offset_y + card_height - 28);
+            pos_icon = (offset_x + card_width - 110, offset_y + card_height - 34);
+            pos_right = (offset_x + card_width - 80, offset_y + card_height - 28);
+            pos_right_encounter_group_number =
+                (offset_x + card_width - 180, offset_y + card_height - 28);
+            font_color = [0, 0, 0];
+            if let Some(icon) = footer_icon_copy.as_ref() {
+                footer_icon_copy = Some(Self::invert_rgba_image(icon));
+            }
+        }
+        let lang_is_zh =
+            matches!(font_manager.lang.as_deref(), Some("zh") | Some("zh-CHT"));
+        let style = TextStyle {
+            opacity,
+            effects: effects.clone(),
+            ..TextStyle::default()
+        };
+        // 开始绘制
+        if !left_text.is_empty() {
+            let mut text = left_text;
+            if lang_is_zh {
+                let pattern = regex::Regex::new(r"([\u4e00-\u9fa5]+)").unwrap();
+                text = pattern
+                    .replace_all(
+                        &text,
+                        "<font name=\"思源黑体\" addsize=\"-2\" offset=\"-2\">$1</font>",
+                    )
+                    .into_owned();
+            }
+            self.draw_left_text(
+                font_manager,
+                image_manager,
+                pos_left,
+                &text,
+                "收藏信息字体",
+                20,
+                ColorSpec::Rgb(font_color),
+                &style,
+            )?;
+        }
+        if !center_text.is_empty() {
+            let mut text = center_text;
+            if lang_is_zh {
+                let pattern = regex::Regex::new(r"([\u4e00-\u9fa5]+)").unwrap();
+                text = pattern
+                    .replace_all(
+                        &text,
+                        "<font name=\"思源黑体\" addsize=\"-2\" offset=\"-3\">$1</font>",
+                    )
+                    .into_owned();
+            }
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                (pos_center.0, pos_center.1 + 8),
+                &text,
+                "收藏信息字体",
+                20,
+                ColorSpec::Rgb(font_color),
+                &style,
+            )?;
+        }
+        if !encounter_text.is_empty() {
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                (
+                    pos_right_encounter_group_number.0,
+                    pos_right_encounter_group_number.1 + 9,
+                ),
+                &encounter_text,
+                "收藏信息字体",
+                20,
+                ColorSpec::Rgb(font_color),
+                &style,
+            )?;
+        }
+        if let Some(icon) = footer_icon_copy.as_ref() {
+            self.paste_image(icon, &[pos_icon.0, pos_icon.1 + 3, 24, 24], "stretch", &[], 0);
+        } else if let Some(icon_font) = footer_icon_font {
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                (pos_icon.0, pos_icon.1 + 10),
+                icon_font,
+                "收藏信息字体",
+                30,
+                ColorSpec::Rgb(font_color),
+                &style,
+            )?;
+        }
+        if !right_text.is_empty() {
+            self.draw_left_text(
+                font_manager,
+                image_manager,
+                pos_right,
+                &right_text,
+                "收藏信息字体",
+                20,
+                ColorSpec::Rgb(font_color),
+                &style,
+            )?;
+        }
+        Ok(())
+    }
+
+    /// draw_victory_points 对等：统一画胜利点
+    #[allow(clippy::too_many_arguments)]
+    pub fn draw_victory_points(
+        &mut self,
+        font_manager: &mut FontManager,
+        image_manager: &ImageManager,
+        position: (i64, i64),
+        victory_value: &VictoryValue,
+        font_name: &str,
+        font_size: i64,
+        font_color: ColorSpec,
+    ) -> Result<()> {
+        let mut font_color = font_color;
+        let mut effects: Option<Vec<Value>> = None;
+        if matches!(
+            self.card_type.as_str(),
+            "大画-事件卡" | "大画-支援卡" | "大画-技能卡"
+        ) {
+            font_color = ColorSpec::Rgb([255, 255, 255]);
+            effects = Some(vec![
+                serde_json::json!({"type": "shadow", "size": 8, "spread": 20,
+                    "opacity": 100, "color": [3, 0, 0]}),
+                serde_json::json!({"type": "stroke", "size": 2, "opacity": 100,
+                    "color": [3, 0, 0]}),
+            ]);
+        }
+        let mut position = position;
+        let mut font_size = font_size;
+        let lang = font_manager.lang.clone().unwrap_or_default();
+        if !matches!(lang.as_str(), "zh" | "zh-CHT") {
+            position = (position.0 - 10, position.1);
+        }
+        if lang == "pl" && self.card_type == "地点卡" {
+            font_size -= 6;
+        }
+        if lang == "pl" && self.card_type == "支援卡" {
+            font_size -= 8;
+        }
+        let text = match victory_value {
+            VictoryValue::Int(v) => font_manager
+                .get_font_text("胜利点")
+                .replace("<X>", &v.to_string()),
+            VictoryValue::Str(s) => s.replace("<br>", "\n"),
+        };
+        let style = TextStyle {
+            effects,
+            ..TextStyle::default()
+        };
+        if text.contains('\n') {
+            // 多行：从下往上画
+            let (x, mut y) = position;
+            for line in text.split('\n').rev() {
+                self.draw_centered_text(
+                    font_manager,
+                    image_manager,
+                    (x, y),
+                    line,
+                    font_name,
+                    font_size,
+                    font_color.clone(),
+                    &style,
+                )?;
+                y -= font_size;
+            }
+        } else {
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                position,
+                &text,
+                font_name,
+                font_size,
+                font_color,
+                &style,
+            )?;
+        }
+        Ok(())
+    }
+
+    /// _get_draw_scenario_card_token 对等
+    fn get_draw_scenario_card_token(
+        image_manager: &mut ImageManager,
+        name: &str,
+    ) -> Option<PilImage> {
+        match name {
+            "skull" => image_manager.get_image("冒险参考卡-骷髅").cloned(),
+            "cultist" => image_manager.get_image("冒险参考卡-异教徒").cloned(),
+            "tablet" => image_manager.get_image("冒险参考卡-石碑").cloned(),
+            "elder_thing" => image_manager.get_image("冒险参考卡-古神").cloned(),
+            _ => None,
+        }
+    }
+
+    /// draw_scenario_card 对等：画冒险参考卡（旧字段 + groups 混合格式）
+    pub fn draw_scenario_card(
+        &mut self,
+        font_manager: &mut FontManager,
+        image_manager: &mut ImageManager,
+        scenario_card: &Map<String, Value>,
+        resource_name: &str,
+    ) -> Result<()> {
+        const TOKEN_PRIORITY: [&str; 4] = ["skull", "cultist", "tablet", "elder_thing"];
+        let empty = vec![];
+        let groups = scenario_card
+            .get("groups")
+            .and_then(|v| v.as_array())
+            .unwrap_or(&empty);
+        // groups 中已占用的 token（冲突时 groups 优先）
+        let mut tokens_in_groups: Vec<String> = vec![];
+        for group in groups {
+            if let Some(tokens) = group.get("tokens").and_then(|v| v.as_array()) {
+                for t in tokens {
+                    if let Some(s) = t.as_str() {
+                        tokens_in_groups.push(s.to_string());
+                    }
+                }
+            }
+        }
+        // (priority, 类型, tokens, text)
+        let mut render_items: Vec<(usize, bool, Vec<String>, String)> = vec![];
+        for group in groups {
+            let tokens: Vec<String> = group
+                .get("tokens")
+                .and_then(|v| v.as_array())
+                .map(|a| {
+                    a.iter()
+                        .filter_map(|t| t.as_str().map(|s| s.to_string()))
+                        .collect()
+                })
+                .unwrap_or_default();
+            if tokens.is_empty() {
+                continue;
+            }
+            // 组内最高优先级（Python 端组内全为非法 token 会抛异常，语料不会出现）
+            let Some(min_priority) = tokens
+                .iter()
+                .filter_map(|t| TOKEN_PRIORITY.iter().position(|p| p == t))
+                .min()
+            else {
+                continue;
+            };
+            let text = group
+                .get("text")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            if !text.is_empty() {
+                render_items.push((min_priority, true, tokens, text));
+            }
+        }
+        for (priority, token) in TOKEN_PRIORITY.iter().enumerate() {
+            if !tokens_in_groups.iter().any(|t| t == token) {
+                let text = scenario_card
+                    .get(*token)
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .to_string();
+                if !text.is_empty() {
+                    render_items.push((priority, false, vec![token.to_string()], text));
+                }
+            }
+        }
+        // 稳定排序（Python sort 同语义）
+        render_items.sort_by_key(|item| item.0);
+        self.render_scenario_items(font_manager, image_manager, &render_items, resource_name)
+    }
+
+    /// _render_scenario_items 对等：渲染冒险参考卡的所有项
+    fn render_scenario_items(
+        &mut self,
+        font_manager: &mut FontManager,
+        image_manager: &mut ImageManager,
+        render_items: &[(usize, bool, Vec<String>, String)],
+        resource_name: &str,
+    ) -> Result<()> {
+        const TOKEN_SIZE: i64 = 84;
+        const TOKEN_GAP: i64 = 6;
+        const DOUBLE_LINE_WIDTH: i64 = 12;
+        const SINGLE_TOKEN_TEXT_WIDTH: i64 = 450;
+        const MULTI_TOKEN_TEXT_WIDTH: i64 = 430;
+
+        let body_font = font_manager.get_lang_font("正文字体").name.clone();
+        // (是否组合, tokens, 文本图层, tokens_height, item_height)
+        let mut item_objects: Vec<(bool, Vec<String>, PilImage, i64, i64)> = vec![];
+        for (_, is_group, tokens, text) in render_items {
+            if !is_group {
+                let text_img = self.create_left_text_mark(
+                    font_manager,
+                    image_manager,
+                    SINGLE_TOKEN_TEXT_WIDTH,
+                    text,
+                    &body_font,
+                    32,
+                    ColorSpec::Rgb([0, 0, 0]),
+                )?;
+                let item_height = (text_img.pixels.height() as i64).max(TOKEN_SIZE);
+                item_objects.push((false, tokens.clone(), text_img, 0, item_height));
+            } else {
+                let text_img = self.create_left_text_mark(
+                    font_manager,
+                    image_manager,
+                    MULTI_TOKEN_TEXT_WIDTH,
+                    text,
+                    &body_font,
+                    32,
+                    ColorSpec::Rgb([0, 0, 0]),
+                )?;
+                let tokens_height =
+                    tokens.len() as i64 * TOKEN_SIZE + (tokens.len() as i64 - 1) * TOKEN_GAP;
+                let item_height = (text_img.pixels.height() as i64).max(tokens_height);
+                item_objects.push((true, tokens.clone(), text_img, tokens_height, item_height));
+            }
+        }
+
+        let mut remaining_height: i64 = 630;
+        if !resource_name.is_empty() {
+            remaining_height = 500;
+            let title_font = font_manager.get_lang_font("标题字体").name.clone();
+            self.draw_centered_text(
+                font_manager,
+                image_manager,
+                (self.width.div_euclid(2), 807),
+                resource_name,
+                &title_font,
+                36,
+                ColorSpec::Rgb([0, 0, 0]),
+                &TextStyle::default(),
+            )?;
+        }
+
+        let total_content_height: i64 = item_objects.iter().map(|o| o.4).sum();
+        remaining_height -= total_content_height;
+        if remaining_height < 0 {
+            remaining_height = 0;
+        }
+        let gap = if item_objects.is_empty() {
+            0
+        } else {
+            remaining_height.div_euclid(item_objects.len() as i64)
+        };
+
+        let start_x: i64 = 88;
+        let start_y: i64 = 300;
+        let mut current_y: i64 = 0;
+        for (is_group, tokens, text_img, tokens_height, item_height) in &item_objects {
+            let mut current_x: i64 = 0;
+            if !is_group {
+                if let Some(token_img) =
+                    Self::get_draw_scenario_card_token(image_manager, &tokens[0])
+                {
+                    let token_gap = (item_height - TOKEN_SIZE).div_euclid(2);
+                    let (tw, th) =
+                        (token_img.pixels.width() as i64, token_img.pixels.height() as i64);
+                    self.paste_image(
+                        &token_img,
+                        &[start_x + current_x, start_y + current_y + token_gap, tw, th],
+                        "contain",
+                        &[],
+                        0,
+                    );
+                }
+                current_x += 94;
+                let text_gap =
+                    (item_height - text_img.pixels.height() as i64).div_euclid(2);
+                let (tw, th) =
+                    (text_img.pixels.width() as i64, text_img.pixels.height() as i64);
+                self.paste_image(
+                    text_img,
+                    &[start_x + current_x, start_y + current_y + text_gap, tw, th],
+                    "contain",
+                    &[],
+                    0,
+                );
+            } else {
+                // 多 token 垂直排列
+                let token_start_y = (item_height - tokens_height).div_euclid(2);
+                for (i, token) in tokens.iter().enumerate() {
+                    if let Some(token_img) =
+                        Self::get_draw_scenario_card_token(image_manager, token)
+                    {
+                        let token_y = start_y
+                            + current_y
+                            + token_start_y
+                            + i as i64 * (TOKEN_SIZE + TOKEN_GAP);
+                        let (tw, th) =
+                            (token_img.pixels.width() as i64, token_img.pixels.height() as i64);
+                        self.paste_image(
+                            &token_img,
+                            &[start_x + current_x, token_y, tw, th],
+                            "contain",
+                            &[],
+                            0,
+                        );
+                    }
+                }
+                current_x += 94;
+                let line_y = start_y + current_y + token_start_y;
+                self.draw_double_vertical_line(start_x + current_x, line_y, *tokens_height);
+                current_x += DOUBLE_LINE_WIDTH;
+                let text_gap =
+                    (item_height - text_img.pixels.height() as i64).div_euclid(2);
+                let (tw, th) =
+                    (text_img.pixels.width() as i64, text_img.pixels.height() as i64);
+                self.paste_image(
+                    text_img,
+                    &[start_x + current_x + 5, start_y + current_y + text_gap, tw, th],
+                    "contain",
+                    &[],
+                    0,
+                );
+            }
+            current_y += item_height + gap;
+        }
+        Ok(())
     }
 
     pub fn apply_boundary_offset(
