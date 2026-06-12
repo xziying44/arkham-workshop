@@ -231,6 +231,10 @@ fn unpremultiply(src: &RgbaImage) -> RgbaImage {
 /// 注意：Pillow 对 RGBA 先转预乘 alpha（RGBa）再缩放，最后转回；
 /// 对 RGB 模式（alpha 恒 255）预乘/反预乘是恒等变换，可统一走此入口。
 pub fn resize(src: &RgbaImage, out_w: u32, out_h: u32, filter: ResampleFilter) -> RgbaImage {
+    // Image.resize 同尺寸早退（在 RGBa 预乘转换之前，避免有损往返）
+    if src.dimensions() == (out_w, out_h) {
+        return src.clone();
+    }
     let (in_w, in_h) = (src.width() as i32, src.height() as i32);
     // 先水平后垂直（ImagingResampleInner 顺序）
     let need_h = out_w as i32 != in_w;
@@ -537,6 +541,30 @@ pub fn paste_overwrite(bg: &mut RgbaImage, fg: &RgbaImage, x: i64, y: i64) {
         for dx in dx0..dx1 {
             let fp = *fg.get_pixel((dx - x) as u32, (dy - y) as u32);
             bg.put_pixel(dx as u32, dy as u32, fp);
+        }
+    }
+}
+
+/// PIL img.paste(fg, (x, y), L蒙版) 对等：Paste.c paste_mask_L
+/// （四通道含 alpha 统一 BLEND(mask, bg, fg)），蒙版与 fg 同尺寸，越界裁剪
+pub fn paste_masked_l(bg: &mut RgbaImage, fg: &RgbaImage, mask: &GrayImage, x: i64, y: i64) {
+    assert_eq!(fg.dimensions(), mask.dimensions(), "paste 蒙版与源图尺寸必须一致");
+    let (bw, bh) = (bg.width() as i64, bg.height() as i64);
+    let (fw, fh) = (fg.width() as i64, fg.height() as i64);
+    let dx0 = x.max(0);
+    let dy0 = y.max(0);
+    let dx1 = (x + fw).min(bw);
+    let dy1 = (y + fh).min(bh);
+    for dy in dy0..dy1 {
+        for dx in dx0..dx1 {
+            let sx = (dx - x) as u32;
+            let sy = (dy - y) as u32;
+            let m = mask.get_pixel(sx, sy)[0];
+            let fp = *fg.get_pixel(sx, sy);
+            let bp = bg.get_pixel_mut(dx as u32, dy as u32);
+            for c in 0..4 {
+                bp[c] = blend(m, bp[c], fp[c]);
+            }
         }
     }
 }
