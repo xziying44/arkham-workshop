@@ -6,8 +6,7 @@
 ## 当前状态
 
 - 当前里程碑：M6 卡型分批对等（入口管线已打通，render 子命令可跑全语料）
-- 全量通过率：129 / 154（批次1-5 全过，最低 079=0.9915；剩余 25 张全部为未移植
-  卡型——调查员/卡背/升级卡/行动卡等，批次6/7 + Task 22 覆盖）
+- 全量通过率：146 / 154（批次1-6 全过；剩余 8 张全部为升级卡，批次7 覆盖）
 
 ## 里程碑
 
@@ -31,7 +30,7 @@
 | 3 | 技能/事件/支援 | 37 | 37 ✅ |
 | 4 | 敌人/诡计/地点 | 42 | 42 ✅ |
 | 5 | 场景/密谋/大画 | 32 | 32 ✅ |
-| 6 | 调查员/调查员卡背 | 17 | 0 |
+| 6 | 调查员/调查员卡背 | 17 | 17 ✅ |
 | 7 | 定制卡 | 8 | 0 |
 
 ## 已知问题 / 备注
@@ -76,6 +75,17 @@
 - Rust Card 设计：不持有管理器引用，文本/装配方法接收 (&mut FontManager, &ImageManager)
   参数，方法内临时构造 RichTextRenderer（其状态均为确定性派生，数值等价）；
   Card.image 为 RGBA 透明底（PilImage mode Rgba）；last_render_list 收集 RenderItem。
+
+## 批次6 完成（调查员/调查员卡背 17/17，一次全过）
+
+- investigator.rs：create_investigators_card（-底图 → 贴底图 → -UI/-平行框、
+  标题 (320,36)48/副标题 (320,88)32、四维 (600+120i,57) Bolton 48、特性 (810,160)、
+  正文 vertices (596,178)-(1016,600) padding=10、set_health_and_horror）、
+  create_investigators_card_back（-卡背框、标题 (750,32)/副标题 (750,86)、
+  body 覆盖 card_back.other、test_text 内联版构建——**requirement 行结尾无句号**
+  （区别于 build_investigators_card_back_test，照抄内联版）、story → tidy_body_flavor
+  align=left、六职业 vertices_map、padding=15）。
+- 12 张 SSIM=1.0 逐像素完美；5 张卡背 0.989-0.995（golden 环境字形微差）。
 
 ## 批次5 完成（场景/密谋/大画 32/32）+ golden 缓存起点破案（重大）
 

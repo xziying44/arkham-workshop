@@ -7,6 +7,7 @@
 pub mod common;
 mod act;
 mod encounter;
+mod investigator;
 mod player;
 mod weakness;
 mod scenario;
@@ -79,8 +80,8 @@ fn dispatch(ctx: &mut CreatorCtx, card_json: &Value, picture: Option<Picture>) -
     let card_class = card_json.get("class").and_then(|v| v.as_str()).unwrap_or("");
 
     match card_type {
-        "调查员卡" => create_investigators_card(ctx, card_json, picture),
-        "调查员卡背" => create_investigators_card_back(ctx, card_json, picture),
+        "调查员卡" => investigator::create_investigators_card(ctx, card_json, picture),
+        "调查员卡背" => investigator::create_investigators_card_back(ctx, card_json, picture),
         "大画-技能卡" => create_skill_large_card(ctx, card_json, picture),
         "大画-事件卡" => create_event_large_card(ctx, card_json, picture),
         "大画-支援卡" => create_asset_large_card(ctx, card_json, picture),
@@ -128,8 +129,6 @@ macro_rules! 未移植 {
     };
 }
 
-未移植!(create_investigators_card, "调查员卡");
-未移植!(create_investigators_card_back, "调查员卡背");
 未移植!(create_skill_large_card, "大画-技能卡");
 未移植!(create_event_large_card, "大画-事件卡");
 未移植!(create_asset_large_card, "大画-支援卡");
