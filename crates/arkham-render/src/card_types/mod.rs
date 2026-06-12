@@ -6,6 +6,7 @@
 
 pub mod common;
 mod scenario;
+mod story;
 
 use anyhow::{bail, Result};
 use serde_json::Value;
@@ -81,7 +82,7 @@ fn dispatch(ctx: &mut CreatorCtx, card_json: &Value, picture: Option<Picture>) -
         "大画-支援卡" => create_asset_large_card(ctx, card_json, picture),
         _ if card_class == "弱点" => create_weakness_back(ctx, card_json, picture),
         "升级卡" => create_upgrade_card(ctx, card_json, picture),
-        "故事卡" => create_story_card(ctx, card_json, picture),
+        "故事卡" => story::create_story_card(ctx, card_json, picture),
         "行动卡" => create_action_card(ctx, card_json, picture),
         "冒险参考卡" => scenario::create_scenario_card(ctx, card_json, picture),
         "规则小卡" => create_rule_mini_card(ctx, card_json),
@@ -130,7 +131,6 @@ macro_rules! 未移植 {
 未移植!(create_asset_large_card, "大画-支援卡");
 未移植!(create_weakness_back, "弱点");
 未移植!(create_upgrade_card, "升级卡");
-未移植!(create_story_card, "故事卡");
 未移植!(create_action_card, "行动卡");
 未移植!(create_enemy_card, "敌人卡");
 未移植!(create_treachery_card, "诡计卡");
