@@ -1,6 +1,7 @@
 //! 阿卡姆制卡渲染引擎命令行：渲染语料 / SSIM 对比。
 //! 这是无人值守验收的唯一入口：render 渲染候选图，compare 出具 report.json。
 
+mod compare_cmd;
 mod ssim;
 
 use clap::{Parser, Subcommand};
@@ -50,6 +51,9 @@ fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
     match cli.cmd {
         Cmd::Render { .. } => anyhow::bail!("render 尚未实现"),
-        Cmd::Compare { .. } => anyhow::bail!("compare 尚未实现"),
+        Cmd::Compare { golden, candidate, threshold, report, diff_dir } => {
+            let code = compare_cmd::run(&golden, &candidate, threshold, &report, &diff_dir)?;
+            std::process::exit(code);
+        }
     }
 }
