@@ -2,10 +2,12 @@
 name = "arkham-render"
 version = "0.1.0"
 edition = "2021"
+build = "build.rs"
 
 [dependencies]
 anyhow.workspace = true
 serde_json.workspace = true
 image.workspace = true
 base64.workspace = true
-# freetype-rs 在系统依赖（libfreetype6-dev/pkg-config）就绪后于 M2 引入
+# 链接系统 FreeType（与 Pillow 同源 C 库），保证字形栅格化行为一致
+freetype-rs = "0.36"
