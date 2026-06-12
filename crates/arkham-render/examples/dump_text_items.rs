@@ -15,13 +15,22 @@ fn main() -> anyhow::Result<()> {
     let seed = args.get(5).map(|s| s == "warm-seed").unwrap_or(false);
     let mut pipeline = Pipeline::new(Path::new(assets));
     if seed {
-        // 实验：预置 golden 环境持久化缓存条目（斜体括号真实字形测量）
-        pipeline.font_manager.seed_text_box_cache("FangSong", 30, "(", 21, 28);
-        pipeline.font_manager.seed_text_box_cache("FangSong", 30, ")", 21, 28);
-        pipeline.font_manager.seed_text_box_cache("FangSong", 31, "(", 21, 29);
-        pipeline.font_manager.seed_text_box_cache("FangSong", 31, ")", 21, 29);
-        pipeline.font_manager.seed_text_box_cache("FangSong", 32, "(", 22, 30);
-        pipeline.font_manager.seed_text_box_cache("FangSong", 32, ")", 22, 30);
+        // 与 render --cache-seed 一致：加载正式种子文件（勿再硬编码扩展条目，
+        // 31/32 号实验条目已实证破坏已过线卡）
+        let seed_json: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(
+            "fixtures/golden-env/text-box-cache-seed.json",
+        )?)?;
+        if let Some(entries) = seed_json.get("entries").and_then(|v| v.as_array()) {
+            for e in entries {
+                pipeline.font_manager.seed_text_box_cache(
+                    e["family"].as_str().unwrap_or_default(),
+                    e["size"].as_i64().unwrap_or_default(),
+                    e["text"].as_str().unwrap_or_default(),
+                    e["w"].as_i64().unwrap_or_default(),
+                    e["h"].as_i64().unwrap_or_default(),
+                );
+            }
+        }
     }
     // warm 模式：先按序渲染 id 之前的所有卡，复刻全量渲染的缓存累积状态
     if warm {

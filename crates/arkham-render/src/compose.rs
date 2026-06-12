@@ -924,6 +924,8 @@ struct Edge {
     xmax: i32,
     ymax: i32,
     dx: f32,
+    /// 与 Draw.c 结构逐位对应保留（当前算法路径未读取）
+    #[allow(dead_code)]
     d: i32,
 }
 

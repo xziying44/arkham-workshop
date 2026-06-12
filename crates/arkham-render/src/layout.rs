@@ -165,6 +165,8 @@ pub struct VirtualTextBox {
     pub padding: i64,
     pub paragraph_spacing: i64,
 
+    /// 与旧栈 VirtualTextBox 字段逐位对应保留（当前算法路径未读取）
+    #[allow(dead_code)]
     min_y: i64,
     max_y: i64,
 
