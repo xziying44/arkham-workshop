@@ -1,0 +1,82 @@
+// 工作区容器：侧边栏导航（主编辑器/牌库占位/设置/关于），对等旧 WorkspacePage.vue
+import { useState } from 'react'
+import { Layout, Menu, Button, Flex, Typography } from 'antd'
+import {
+  ArrowLeftOutlined,
+  EditOutlined,
+  InfoCircleOutlined,
+  MoonOutlined,
+  SettingOutlined,
+  SunOutlined,
+  TableOutlined,
+} from '@ant-design/icons'
+import { useTranslation } from 'react-i18next'
+import WorkspaceMain from './WorkspaceMain'
+import DeckBuilderStub from './DeckBuilderStub'
+import Settings from './Settings'
+import About from './About'
+
+interface Props {
+  mode: 'file' | 'folder'
+  projectPath: string
+  projectName: string
+  dark: boolean
+  onToggleTheme: () => void
+  onNavigateToHome: () => void
+}
+
+type AreaKey = 'main' | 'deck' | 'settings' | 'about'
+
+export default function WorkspacePage(props: Props) {
+  const { t } = useTranslation()
+  const [area, setArea] = useState<AreaKey>('main')
+
+  return (
+    <Layout style={{ height: '100%' }}>
+      <Layout.Sider width={200} collapsible collapsedWidth={56}>
+        <Flex vertical style={{ height: '100%' }}>
+          <Button
+            type="text"
+            icon={<ArrowLeftOutlined />}
+            style={{ margin: 8, color: '#fff', textAlign: 'left' }}
+            onClick={props.onNavigateToHome}
+          >
+            {t('workspace.sidebar.backToHome')}
+          </Button>
+          <Typography.Text
+            ellipsis
+            style={{ color: 'rgba(255,255,255,0.65)', padding: '0 16px 8px' }}
+            title={props.projectPath}
+          >
+            {props.projectName}
+          </Typography.Text>
+          <Menu
+            theme="dark"
+            mode="inline"
+            selectedKeys={[area]}
+            onClick={({ key }) => setArea(key as AreaKey)}
+            items={[
+              { key: 'main', icon: <EditOutlined />, label: t('workspace.sidebar.navItems.workspace') },
+              { key: 'deck', icon: <TableOutlined />, label: t('workspace.sidebar.navItems.deckBuilder') },
+              { key: 'settings', icon: <SettingOutlined />, label: t('workspace.sidebar.navItems.settings') },
+              { key: 'about', icon: <InfoCircleOutlined />, label: t('workspace.sidebar.navItems.about') },
+            ]}
+            style={{ flex: 1 }}
+          />
+          <Button
+            type="text"
+            icon={props.dark ? <SunOutlined /> : <MoonOutlined />}
+            style={{ margin: 8, color: '#fff' }}
+            onClick={props.onToggleTheme}
+          />
+        </Flex>
+      </Layout.Sider>
+      <Layout.Content style={{ height: '100%', overflow: 'hidden' }}>
+        {area === 'main' && <WorkspaceMain />}
+        {area === 'deck' && <DeckBuilderStub />}
+        {area === 'settings' && <Settings />}
+        {area === 'about' && <About />}
+      </Layout.Content>
+    </Layout>
+  )
+}
