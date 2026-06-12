@@ -1,6 +1,8 @@
 //! 阿卡姆制卡渲染引擎命令行：渲染语料 / SSIM 对比。
 //! 这是无人值守验收的唯一入口：render 渲染候选图，compare 出具 report.json。
 
+mod ssim;
+
 use clap::{Parser, Subcommand};
 
 #[derive(Parser)]
