@@ -7,7 +7,7 @@ use super::Picture;
 use crate::card::Card;
 use crate::compose;
 use crate::json::py_truthy;
-use crate::resources::{FontManager, ImageMode, PilImage};
+use crate::resources::{FontManager, PilImage};
 
 /// _open_picture 对等：路径或已解码图 → PilImage（失败返回 None，与旧实现吞错一致）
 pub fn open_picture(card_json: &Value, picture: Option<&Picture>) -> Result<Option<PilImage>> {

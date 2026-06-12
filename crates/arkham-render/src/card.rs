@@ -17,7 +17,7 @@ use crate::compose::{
     flip_top_bottom, paste_masked, paste_masked_l, paste_overwrite, resize, rotate_expand,
     ResampleFilter,
 };
-use crate::layout::{DrawObject, RenderItem, TextObject};
+use crate::layout::{DrawObject, RenderItem};
 use crate::resources::{FontManager, ImageManager, ImageMode, PilImage};
 use crate::rich_text::{
     ColorSpec, DrawOptions, LineRenderItem, RichTextRenderer, TextAlignment,

@@ -323,7 +323,7 @@ fn extract_thumbnail(image: &PilImage, card_type: &str) -> PilImage {
 
 /// 调查员小卡（固定 484x744，纯图片）
 pub fn create_investigator_mini_card(
-    ctx: &mut CreatorCtx,
+    _ctx: &mut CreatorCtx,
     data: &Value,
     picture: Option<Picture>,
 ) -> Result<Card> {

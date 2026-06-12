@@ -74,7 +74,7 @@ fn line_box_blur8(
     }
     acc = acc.wrapping_add(pix(lastx).wrapping_mul((radius - edge_a + 1) as u32));
 
-    let mut move_acc = |acc: &mut u32, subtract: i32, add: i32| {
+    let move_acc = |acc: &mut u32, subtract: i32, add: i32| {
         *acc = acc.wrapping_add(pix(add)).wrapping_sub(pix(subtract));
     };
     let add_far =
