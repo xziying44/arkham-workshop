@@ -267,6 +267,28 @@ pub fn fill_mask_l(layer: &mut RgbaImage, mask: &GrayImage, ink: [u8; 4], x: i64
     }
 }
 
+/// L 模式图上的 ImageDraw 位图合成对等：Paste.c fill_mask_L 单通道分支。
+/// mask_draw.text(pos, text, fill=255) 即此路径（把字形蒙版画进合并大蒙版）。
+/// (x, y) 为蒙版粘贴位置，越界部分裁剪。
+pub fn fill_mask_l_gray(layer: &mut GrayImage, mask: &GrayImage, ink: u8, x: i64, y: i64) {
+    let (lw, lh) = (layer.width() as i64, layer.height() as i64);
+    let (mw, mh) = (mask.width() as i64, mask.height() as i64);
+    let dx0 = x.max(0);
+    let dy0 = y.max(0);
+    let dx1 = (x + mw).min(lw);
+    let dy1 = (y + mh).min(lh);
+    if dx0 >= dx1 || dy0 >= dy1 {
+        return;
+    }
+    for dy in dy0..dy1 {
+        for dx in dx0..dx1 {
+            let mv = mask.get_pixel((dx - x) as u32, (dy - y) as u32)[0];
+            let p = layer.get_pixel_mut(dx as u32, dy as u32);
+            p[0] = blend(mv, p[0], ink);
+        }
+    }
+}
+
 // ===== Python 数值行为辅助 =====
 
 /// Python int(a * b / c)：真除法后向零截断（操作数非负时等价 floor）
@@ -475,13 +497,23 @@ impl EnhancedDraw {
     /// text() 对等：mask 为与画布同尺寸的整幅文字蒙版。
     /// fill 为 RGB 或 RGBA；opacity 0-100。
     pub fn draw_mask(&mut self, mask: &GrayImage, fill: &[u8], opacity: i64, effects: &[Effect]) {
-        // 各特效独立成层后 lighter 合并，避免透明度叠加
+        self.apply_effects(mask, effects);
+        self.draw_text_mask(mask, fill, opacity, 0, 0);
+    }
+
+    /// text_batch() 的特效阶段对等：各特效独立成层后 lighter 合并，避免透明度叠加。
+    /// mask 为该批次合并后的整幅蒙版（特效按组只计算一次）。
+    pub fn apply_effects(&mut self, mask: &GrayImage, effects: &[Effect]) {
         for effect in effects {
             let temp = RgbaImage::new(self.image.width(), self.image.height());
             let temp = effect.apply(&temp, mask);
             self.effect_layer = lighter_rgba(&self.effect_layer, &temp);
         }
+    }
 
+    /// text_batch() 的文字阶段对等：text_draw.text(pos, text, fill=RGBA) 到文字缓存层。
+    /// mask 为单条文本的局部蒙版，(x, y) 为粘贴位置。
+    pub fn draw_text_mask(&mut self, mask: &GrayImage, fill: &[u8], opacity: i64, x: i64, y: i64) {
         // 文字颜色：RGB 用 int(opacity*255/100)，RGBA 用 int(fill_a*opacity/100)
         let ink = if fill.len() == 3 {
             [fill[0], fill[1], fill[2], py_int_muldiv(opacity, 255, 100) as u8]
@@ -493,7 +525,7 @@ impl EnhancedDraw {
                 py_int_muldiv(fill[3] as i64, opacity, 100) as u8,
             ]
         };
-        fill_mask_l(&mut self.text_layer, mask, ink, 0, 0);
+        fill_mask_l(&mut self.text_layer, mask, ink, x, y);
     }
 
     /// get_image() 对等：背景 → 特效层 → 文字层依次 alpha 合成，清空缓存层

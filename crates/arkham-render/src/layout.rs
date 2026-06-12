@@ -40,6 +40,9 @@ pub struct TextObject {
     pub offset_y: i64,
     pub opacity: i64,
     pub effects: Option<Vec<serde_json::Value>>,
+    /// 渲染阶段字体句柄（FontManager 缓存索引）；布局不消费，仅透传。
+    /// Python 版 TextObject 直接持有 PIL font 对象，Rust 版以索引解耦。
+    pub font_ref: usize,
 }
 
 impl TextObject {
@@ -58,6 +61,7 @@ impl TextObject {
             offset_y: 0,
             opacity: 100,
             effects: None,
+            font_ref: 0,
         }
     }
 }

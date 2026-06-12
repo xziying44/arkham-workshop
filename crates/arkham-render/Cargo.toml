@@ -11,3 +11,4 @@ image.workspace = true
 base64.workspace = true
 # 链接系统 FreeType（与 Pillow 同源 C 库），保证字形栅格化行为一致
 freetype-rs = "0.36"
+regex.workspace = true

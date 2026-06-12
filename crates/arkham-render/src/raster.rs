@@ -106,6 +106,11 @@ impl PilFont {
         Ok(Self { face, size })
     }
 
+    /// FreeTypeFont.getname()[0] 对等：FT face 的族名
+    pub fn family_name(&self) -> Option<String> {
+        self.face.family_name()
+    }
+
     /// text_layout_raqm 对等：UCS4 → raqm（fribidi + harfbuzz + FT 度量）
     pub fn layout(&self, text: &str) -> Result<Vec<GlyphInfo>> {
         let ucs4: Vec<u32> = text.chars().map(|c| c as u32).collect();

@@ -319,7 +319,7 @@ pub struct LanguageConfig {
     pub texts: HashMap<String, String>,
 }
 
-/// 字体管理器：字体路径映射 + 语言配置 + 多语言文案
+/// 字体管理器：字体路径映射 + 语言配置 + 多语言文案 + 字体对象缓存
 pub struct FontManager {
     /// 英文键 -> 字体文件路径
     font_map: HashMap<String, PathBuf>,
@@ -331,6 +331,20 @@ pub struct FontManager {
     language_configs: Vec<(String, LanguageConfig)>,
     pub lang: Option<String>,
     pub silence: bool,
+    /// FreeType 库句柄（懒初始化，全程复用）
+    ft_library: Option<crate::raster::FtLibrary>,
+    /// 字体对象池：font_ref（句柄）-> PilFont。
+    /// Python 版缓存有 top-N 淘汰策略，但淘汰只影响性能不影响数值，
+    /// Rust 版用简单只增池（句柄被 TextObject.font_ref 引用，不可失效）。
+    fonts: Vec<crate::raster::PilFont>,
+    /// (字体名小写, 字号) -> font_ref
+    font_index: HashMap<(String, i64), usize>,
+    /// get_text_box 缓存：键为（字体族名, 字号, 文本）。
+    /// 旧实现用 font.getname()[0]（族名）做键——同族不同样式（如
+    /// ArnoPro-Regular 与 ArnoPro-Italic 同为 "Arno Pro"）且同字号时会
+    /// 发生缓存碰撞、返回先到者的宽高。该碰撞参与了 golden 渲染，
+    /// 必须逐位复刻，不能"修复"。
+    text_box_cache: std::cell::RefCell<HashMap<(String, i64, String), (i64, i64)>>,
 }
 
 const SUPPORTED_FONT_EXT: &[&str] = &["ttf", "otf", "ttc"];
@@ -346,6 +360,10 @@ impl FontManager {
             language_configs: Vec::new(),
             lang: None,
             silence: false,
+            ft_library: None,
+            fonts: Vec::new(),
+            font_index: HashMap::new(),
+            text_box_cache: std::cell::RefCell::new(HashMap::new()),
         };
         mgr.load_fonts();
         mgr.load_language_configs(assets_root);
@@ -481,6 +499,62 @@ impl FontManager {
             }
         }
         FontInfo { name: font_type.to_string(), size_percent: 1.0, vertical_offset: 0 }
+    }
+
+    /// get_font 对等：按（字体名小写, 字号）缓存的字体对象，返回句柄。
+    /// 路径不存在或加载失败返回 None（与 Python 返回 None 一致）。
+    pub fn get_font(&mut self, font_name: &str, size: i64) -> Option<usize> {
+        let key = (font_name.to_lowercase(), size);
+        if let Some(&font_ref) = self.font_index.get(&key) {
+            return Some(font_ref);
+        }
+        let font_path = self.get_font_path(font_name)?.to_path_buf();
+        if self.ft_library.is_none() {
+            self.ft_library = crate::raster::FtLibrary::new().ok();
+        }
+        let library = self.ft_library.as_ref()?;
+        let font = crate::raster::PilFont::new(library, &font_path, size as f64).ok()?;
+        let font_ref = self.fonts.len();
+        self.fonts.push(font);
+        self.font_index.insert(key, font_ref);
+        Some(font_ref)
+    }
+
+    /// 按句柄取字体对象（句柄由 get_font 签发，只增不灭）
+    pub fn font(&self, font_ref: usize) -> &crate::raster::PilFont {
+        &self.fonts[font_ref]
+    }
+
+    /// get_text_box 对等：font.getbbox(text) 的 (宽, 高)，带族名键缓存。
+    /// font_name 显式给出时优先做键（Card 路径），否则取字体族名
+    /// （RichTextRenderer 路径，存在同族碰撞语义，见字段注释）。
+    pub fn get_text_box_named(
+        &self,
+        text: &str,
+        font_ref: usize,
+        font_name: Option<&str>,
+    ) -> (i64, i64) {
+        let font = &self.fonts[font_ref];
+        let resolved_name = match font_name {
+            Some(n) if !n.is_empty() => n.to_string(),
+            _ => font.family_name().unwrap_or_default(),
+        };
+        let key = (resolved_name, font.size as i64, text.to_string());
+        if let Some(&v) = self.text_box_cache.borrow().get(&key) {
+            return v;
+        }
+        let v = match font.getbbox(text) {
+            Ok((x0, y0, x1, y1)) => (x1 - x0, y1 - y0),
+            // 计算失败不缓存（旧实现 except 分支直接返回）
+            Err(_) => return (0, 0),
+        };
+        self.text_box_cache.borrow_mut().insert(key, v);
+        v
+    }
+
+    /// get_text_box（无显式字体名）：RichTextRenderer._get_text_box 路径
+    pub fn get_text_box(&self, text: &str, font_ref: usize) -> (i64, i64) {
+        self.get_text_box_named(text, font_ref, None)
     }
 
     /// get_font_path 对等：英文键直查，否则经中文映射
