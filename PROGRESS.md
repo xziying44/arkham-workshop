@@ -5,7 +5,7 @@
 
 ## 当前状态
 
-- 当前里程碑：M5 入口管线（Card 装配已全部完成，进入 generate_card_image 七步管线）
+- 当前里程碑：M6 卡型分批对等（入口管线已打通，render 子命令可跑全语料）
 - 全量通过率：0 / 154（渲染管线尚未打通，对比器已就绪）
 
 ## 里程碑
@@ -17,7 +17,7 @@
 | M2 关卡0 字形校准 | ✅ 完成（1020/1020 度量全等 + 渲染逐像素一致；raqm FFI + vendor 同源库 + locale 对齐） |
 | M3 关卡1 图像操作校准 | ✅ 完成（compose 11 组 + effects 12 组夹具逐像素一致） |
 | M4 富文本管线 | ✅ 完成（parser 1762 条 + layout 21 组 + effects 12 组 + rich_text 18 组夹具逐像素一致） |
-| M5 资源/卡牌装配/入口 | Card 装配全部完成（纯图像 14 组 + 装配方法 33 组夹具逐像素一致）；入口管线进行中 |
+| M5 资源/卡牌装配/入口 | ✅ 完成（Card 装配 47 组夹具 + CardAdapter/预处理 154 张全等 + 管线/render 子命令打通） |
 | M6 卡型分批对等 | 未开始 |
 | M7 全量验收 | 未开始 |
 
@@ -75,6 +75,21 @@
 - Rust Card 设计：不持有管理器引用，文本/装配方法接收 (&mut FontManager, &ImageManager)
   参数，方法内临时构造 RichTextRenderer（其状态均为确定性派生，数值等价）；
   Card.image 为 RGBA 透明底（PilImage mode Rgba）；last_render_list 收集 RenderItem。
+
+## Task 13 完成（入口管线）
+
+- json.rs：CardAdapter + _preprocessing_json（fancy-regex 处理 lookbehind；
+  规则带 (?i)；夹具 fixtures/adapter/ 154 张转换 JSON 全等）。
+  注意：旧栈 _preprocessing_json 对 card_back.story 的 \n→<lr> 替换对返回值
+  无效（改的是 dumps 前的旧 dict），Rust 照抄结果不做替换。
+- card_types/mod.rs：create_card 分发表（与旧栈 elif 链同序，class==弱点
+  在大画三型之后拦截）；各 create_* 占位 bail，按 Task 14-20 填充。
+- pipeline.rs：generate_card_image（卡背短路/外部图 LANCZOS 短路/set_lang/
+  分发/遭遇组(无配置跳过，golden 同)/页脚），generate_double_sided_card_image。
+- golden 环境确认：encounter_groups_dir/footer_icon_dir/footer_copyright
+  工作区配置为空（golden 000 遭遇组位置无图标）；语料全部 version 1.0 单面。
+- CLI render：`cargo run -p arkham-cli --release -- render --corpus … --assets
+  assets --out …`，154 张全部到达分发表（当前全部如实报「尚未移植」）。
 
 ## Task 12 完成（Card 装配）
 
