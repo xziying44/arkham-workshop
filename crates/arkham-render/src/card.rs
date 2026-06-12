@@ -2086,4 +2086,158 @@ mod tests {
             assert_eq!(got, want);
         }
     }
+
+    fn card_text_fixtures_dir() -> PathBuf {
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../fixtures/card_text")
+    }
+
+    fn assets_root() -> PathBuf {
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets")
+    }
+
+    /// 夹具调用分发：与 gen_card_text_fixtures.py 的 apply_call 一一对应
+    fn apply_fixture_call(
+        card: &mut Card,
+        font_manager: &mut FontManager,
+        image_manager: &mut ImageManager,
+        call: &Value,
+    ) {
+        let s = |k: &str| call[k].as_str().unwrap();
+        let opt_s = |k: &str| call.get(k).and_then(|v| v.as_str());
+        let i = |k: &str| call[k].as_i64().unwrap();
+        let pos = |k: &str| {
+            let p = call[k].as_array().unwrap();
+            (p[0].as_i64().unwrap(), p[1].as_i64().unwrap())
+        };
+        match s("method") {
+            "set_card_cost" => card
+                .set_card_cost(font_manager, image_manager, i("cost"))
+                .unwrap(),
+            "set_health_and_horror" => card
+                .set_health_and_horror(font_manager, image_manager, i("health"), i("horror"))
+                .unwrap(),
+            "set_number_value" => card
+                .set_number_value(
+                    font_manager,
+                    pos("position"),
+                    s("text"),
+                    i("font_size"),
+                    "#f8f1e4",
+                    "#060001",
+                )
+                .unwrap(),
+            "set_footer_information" => {
+                let icon = opt_s("footer_icon")
+                    .and_then(|n| image_manager.get_image(n).cloned());
+                card.set_footer_information(
+                    font_manager,
+                    image_manager,
+                    opt_s("illustrator").unwrap_or(""),
+                    opt_s("footer_copyright").unwrap_or(""),
+                    opt_s("encounter_group_number").unwrap_or(""),
+                    opt_s("card_number").unwrap_or(""),
+                    icon.as_ref(),
+                    opt_s("footer_icon_font"),
+                    None,
+                    None,
+                    None,
+                )
+                .unwrap();
+            }
+            "draw_victory_points" => {
+                let victory = match &call["victory"] {
+                    Value::Number(n) => VictoryValue::Int(n.as_i64().unwrap()),
+                    Value::String(t) => VictoryValue::Str(t.clone()),
+                    other => panic!("胜利点类型不支持: {other:?}"),
+                };
+                card.draw_victory_points(
+                    font_manager,
+                    image_manager,
+                    pos("position"),
+                    &victory,
+                    "加粗字体",
+                    28,
+                    ColorSpec::Rgb([0, 0, 0]),
+                )
+                .unwrap();
+            }
+            "draw_scenario_card" => card
+                .draw_scenario_card(
+                    font_manager,
+                    image_manager,
+                    call["scenario_card"].as_object().unwrap(),
+                    opt_s("resource_name").unwrap_or(""),
+                )
+                .unwrap(),
+            "set_card_level" => {
+                card.set_card_level(image_manager, call["level"].as_i64());
+            }
+            "add_slots" => card.add_slots(image_manager, s("slots")),
+            "add_submit_icon" => card.add_submit_icon(image_manager, s("icon")),
+            "set_basic_weakness_icon" => card.set_basic_weakness_icon(image_manager),
+            "set_encounter_icon" => {
+                card.set_encounter_icon(image_manager, None, Some(s("icon_name")), None)
+            }
+            "set_location_icon" => card.set_location_icon(image_manager, i("index"), s("icon")),
+            "set_subclass_icon" => {
+                let subclass: Vec<String> = call["subclass"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|v| v.as_str().unwrap().to_string())
+                    .collect();
+                card.set_subclass_icon(image_manager, &subclass);
+            }
+            other => panic!("未知夹具方法: {other}"),
+        }
+    }
+
+    #[test]
+    fn 卡牌装配方法夹具全部逐像素一致() {
+        let cases_path = card_text_fixtures_dir().join("cases.json");
+        let cases: Vec<Value> =
+            serde_json::from_str(&std::fs::read_to_string(&cases_path).unwrap()).unwrap();
+        assert!(!cases.is_empty());
+        for case in &cases {
+            let name = case["name"].as_str().unwrap();
+            let lang = case["lang"].as_str().unwrap();
+            let mut font_manager = FontManager::new(&assets_root(), lang);
+            let mut image_manager = ImageManager::new(&assets_root());
+            let mut card = Card::new(
+                case["width"].as_i64().unwrap(),
+                case["height"].as_i64().unwrap(),
+                case["card_type"].as_str().unwrap(),
+                case["card_class"].as_str().unwrap(),
+                case.get("is_back").and_then(|v| v.as_bool()).unwrap_or(false),
+            );
+            card.is_mirror = case
+                .get("is_mirror")
+                .and_then(|v| v.as_bool())
+                .unwrap_or(false);
+            for call in case["calls"].as_array().unwrap() {
+                apply_fixture_call(&mut card, &mut font_manager, &mut image_manager, call);
+            }
+            let expected = image::open(card_text_fixtures_dir().join(format!("{name}.png")))
+                .unwrap()
+                .to_rgba8();
+            assert_eq!(
+                card.image.pixels.dimensions(),
+                expected.dimensions(),
+                "{name} 尺寸不一致"
+            );
+            let mut diff = 0usize;
+            for (a, b) in card.image.pixels.pixels().zip(expected.pixels()) {
+                if a != b {
+                    diff += 1;
+                }
+            }
+            if diff > 0 {
+                card.image
+                    .pixels
+                    .save(format!("/tmp/rust_card_{name}.png"))
+                    .unwrap();
+            }
+            assert_eq!(diff, 0, "{name}: {diff} 个像素不一致（已存 /tmp/rust_card_{name}.png）");
+        }
+    }
 }

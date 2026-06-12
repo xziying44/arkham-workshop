@@ -1,0 +1,601 @@
+[
+ {
+  "name": "cost_normal",
+  "lang": "zh",
+  "card_type": "支援卡",
+  "card_class": "守护者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_card_cost",
+    "cost": 3
+   }
+  ]
+ },
+ {
+  "name": "cost_x_bigart",
+  "lang": "zh",
+  "card_type": "大画-事件卡",
+  "card_class": "守护者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_card_cost",
+    "cost": -2
+   }
+  ]
+ },
+ {
+  "name": "cost_none",
+  "lang": "zh",
+  "card_type": "事件卡",
+  "card_class": "探求者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_card_cost",
+    "cost": -10
+   }
+  ]
+ },
+ {
+  "name": "hh_generic",
+  "lang": "zh",
+  "card_type": "事件卡",
+  "card_class": "守护者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_health_and_horror",
+    "health": 3,
+    "horror": 2
+   }
+  ]
+ },
+ {
+  "name": "hh_star_x",
+  "lang": "zh",
+  "card_type": "事件卡",
+  "card_class": "守护者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_health_and_horror",
+    "health": -2,
+    "horror": -1
+   }
+  ]
+ },
+ {
+  "name": "hh_none999",
+  "lang": "zh",
+  "card_type": "支援卡",
+  "card_class": "守护者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_health_and_horror",
+    "health": -999,
+    "horror": -999
+   }
+  ]
+ },
+ {
+  "name": "hh_investigator",
+  "lang": "zh",
+  "card_type": "调查员卡",
+  "card_class": "潜修者",
+  "width": 1049,
+  "height": 739,
+  "calls": [
+   {
+    "method": "set_health_and_horror",
+    "health": 9,
+    "horror": -1
+   }
+  ]
+ },
+ {
+  "name": "hh_location",
+  "lang": "zh",
+  "card_type": "地点卡",
+  "card_class": "default",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_health_and_horror",
+    "health": 3,
+    "horror": 2
+   }
+  ]
+ },
+ {
+  "name": "hh_enemy",
+  "lang": "zh",
+  "card_type": "敌人卡",
+  "card_class": "default",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_health_and_horror",
+    "health": 5,
+    "horror": 4
+   }
+  ]
+ },
+ {
+  "name": "hh_bigart",
+  "lang": "zh",
+  "card_type": "大画-支援卡",
+  "card_class": "潜修者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_health_and_horror",
+    "health": 4,
+    "horror": -2
+   }
+  ]
+ },
+ {
+  "name": "num_per_enemy",
+  "lang": "zh",
+  "card_type": "敌人卡",
+  "card_class": "default",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_number_value",
+    "position": [
+     300,
+     500
+    ],
+    "text": "3<per>",
+    "font_size": 44
+   }
+  ]
+ },
+ {
+  "name": "num_dash_scenario",
+  "lang": "zh",
+  "card_type": "场景卡",
+  "card_class": "default",
+  "width": 1049,
+  "height": 739,
+  "calls": [
+   {
+    "method": "set_number_value",
+    "position": [
+     300,
+     300
+    ],
+    "text": "-",
+    "font_size": 44
+   }
+  ]
+ },
+ {
+  "name": "num_star",
+  "lang": "zh",
+  "card_type": "支援卡",
+  "card_class": "守护者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_number_value",
+    "position": [
+     300,
+     500
+    ],
+    "text": "*",
+    "font_size": 44
+   }
+  ]
+ },
+ {
+  "name": "num_qx",
+  "lang": "zh",
+  "card_type": "敌人卡",
+  "card_class": "default",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_number_value",
+    "position": [
+     200,
+     400
+    ],
+    "text": "?",
+    "font_size": 44
+   },
+   {
+    "method": "set_number_value",
+    "position": [
+     400,
+     400
+    ],
+    "text": "X",
+    "font_size": 44
+   }
+  ]
+ },
+ {
+  "name": "footer_zh",
+  "lang": "zh",
+  "card_type": "支援卡",
+  "card_class": "守护者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_footer_information",
+    "illustrator": "张三 Artist",
+    "footer_copyright": "© 2024 FFG 版权",
+    "encounter_group_number": "12/24",
+    "card_number": "101a",
+    "footer_icon_font": "t"
+   }
+  ]
+ },
+ {
+  "name": "footer_enemy",
+  "lang": "zh",
+  "card_type": "敌人卡",
+  "card_class": "default",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_footer_information",
+    "illustrator": "李四",
+    "footer_copyright": "© 2024 测试",
+    "encounter_group_number": "3/8",
+    "card_number": "77"
+   }
+  ]
+ },
+ {
+  "name": "footer_story_icon",
+  "lang": "zh",
+  "card_type": "故事卡",
+  "card_class": "default",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_footer_information",
+    "illustrator": "",
+    "footer_copyright": "© 2024 故事版权",
+    "encounter_group_number": "",
+    "card_number": "9",
+    "footer_icon": "UI-伤害"
+   }
+  ]
+ },
+ {
+  "name": "footer_agenda",
+  "lang": "zh",
+  "card_type": "密谋卡",
+  "card_class": "default",
+  "width": 1049,
+  "height": 739,
+  "calls": [
+   {
+    "method": "set_footer_information",
+    "illustrator": "画师甲",
+    "footer_copyright": "© FFG",
+    "encounter_group_number": "2/6",
+    "card_number": "55"
+   }
+  ]
+ },
+ {
+  "name": "footer_act_mirror",
+  "lang": "zh",
+  "card_type": "场景卡",
+  "card_class": "default",
+  "width": 1049,
+  "height": 739,
+  "is_mirror": true,
+  "calls": [
+   {
+    "method": "set_footer_information",
+    "illustrator": "画师乙",
+    "footer_copyright": "© FFG",
+    "encounter_group_number": "4/6",
+    "card_number": "56"
+   }
+  ]
+ },
+ {
+  "name": "footer_investigator",
+  "lang": "zh",
+  "card_type": "调查员卡",
+  "card_class": "流浪者",
+  "width": 1049,
+  "height": 739,
+  "calls": [
+   {
+    "method": "set_footer_information",
+    "illustrator": "Artist Wang",
+    "footer_copyright": "© 2024",
+    "encounter_group_number": "",
+    "card_number": "60"
+   }
+  ]
+ },
+ {
+  "name": "footer_bigart",
+  "lang": "zh",
+  "card_type": "大画-技能卡",
+  "card_class": "生存者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_footer_information",
+    "illustrator": "插画家",
+    "footer_copyright": "© 大画版权",
+    "encounter_group_number": "",
+    "card_number": "88"
+   }
+  ]
+ },
+ {
+  "name": "footer_en",
+  "lang": "en",
+  "card_type": "支援卡",
+  "card_class": "守护者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_footer_information",
+    "illustrator": "John Doe",
+    "footer_copyright": "© 2024 FFG",
+    "encounter_group_number": "5/10",
+    "card_number": "42"
+   }
+  ]
+ },
+ {
+  "name": "victory_int",
+  "lang": "zh",
+  "card_type": "支援卡",
+  "card_class": "守护者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "draw_victory_points",
+    "position": [
+     369,
+     830
+    ],
+    "victory": 2
+   }
+  ]
+ },
+ {
+  "name": "victory_multi",
+  "lang": "zh",
+  "card_type": "地点卡",
+  "card_class": "default",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "draw_victory_points",
+    "position": [
+     369,
+     700
+    ],
+    "victory": "胜利1。<br>胜利2。"
+   }
+  ]
+ },
+ {
+  "name": "victory_bigart_en",
+  "lang": "en",
+  "card_type": "大画-技能卡",
+  "card_class": "生存者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "draw_victory_points",
+    "position": [
+     369,
+     830
+    ],
+    "victory": 3
+   }
+  ]
+ },
+ {
+  "name": "scenario_single",
+  "lang": "zh",
+  "card_type": "冒险参考卡",
+  "card_class": "default",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "draw_scenario_card",
+    "scenario_card": {
+     "skull": "失败。每有一个<诅咒>标记，难度+1。",
+     "cultist": "<font name=\"思源黑体\">揭示</font>：放置1个毁灭标记。"
+    },
+    "resource_name": ""
+   }
+  ]
+ },
+ {
+  "name": "scenario_groups_res",
+  "lang": "zh",
+  "card_type": "冒险参考卡",
+  "card_class": "default",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "draw_scenario_card",
+    "scenario_card": {
+     "skull": "骷髅效果：检定失败。",
+     "groups": [
+      {
+       "tokens": [
+        "cultist",
+        "tablet"
+       ],
+       "text": "组合效果：受到1点恐惧。"
+      }
+     ],
+     "elder_thing": "古神效果：弃掉一张手牌。"
+    },
+    "resource_name": "测试资源"
+   }
+  ]
+ },
+ {
+  "name": "batch1_level_slots",
+  "lang": "zh",
+  "card_type": "支援卡",
+  "card_class": "守护者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_card_level",
+    "level": 3
+   },
+   {
+    "method": "add_slots",
+    "slots": "手部"
+   },
+   {
+    "method": "add_slots",
+    "slots": "盟友"
+   },
+   {
+    "method": "add_submit_icon",
+    "icon": "意志"
+   },
+   {
+    "method": "add_submit_icon",
+    "icon": "战力"
+   }
+  ]
+ },
+ {
+  "name": "batch1_bigart_level",
+  "lang": "zh",
+  "card_type": "大画-支援卡",
+  "card_class": "潜修者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_card_level",
+    "level": null
+   },
+   {
+    "method": "add_slots",
+    "slots": "手部"
+   },
+   {
+    "method": "add_submit_icon",
+    "icon": "敏捷"
+   }
+  ]
+ },
+ {
+  "name": "batch1_custom_level",
+  "lang": "zh",
+  "card_type": "事件卡",
+  "card_class": "潜修者",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_card_level",
+    "level": -2
+   }
+  ]
+ },
+ {
+  "name": "batch1_weakness_treachery",
+  "lang": "zh",
+  "card_type": "诡计卡",
+  "card_class": "弱点",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_basic_weakness_icon"
+   },
+   {
+    "method": "set_encounter_icon",
+    "icon_name": "遭遇组-基础弱点-1"
+   }
+  ]
+ },
+ {
+  "name": "batch1_location_icons",
+  "lang": "zh",
+  "card_type": "地点卡",
+  "card_class": "default",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_location_icon",
+    "index": 0,
+    "icon": "橙圆"
+   },
+   {
+    "method": "set_location_icon",
+    "index": 1,
+    "icon": "橙心"
+   },
+   {
+    "method": "set_location_icon",
+    "index": 3,
+    "icon": "深紫星"
+   },
+   {
+    "method": "set_encounter_icon",
+    "icon_name": "UI-伤害"
+   }
+  ]
+ },
+ {
+  "name": "batch1_subclass",
+  "lang": "zh",
+  "card_type": "事件卡",
+  "card_class": "多职阶",
+  "width": 739,
+  "height": 1049,
+  "calls": [
+   {
+    "method": "set_subclass_icon",
+    "subclass": [
+     "守护者",
+     "探求者"
+    ]
+   }
+  ]
+ }
+]
