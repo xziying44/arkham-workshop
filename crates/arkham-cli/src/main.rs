@@ -2,6 +2,7 @@
 //! 这是无人值守验收的唯一入口：render 渲染候选图，compare 出具 report.json。
 
 mod compare_cmd;
+mod render_cmd;
 mod ssim;
 
 use clap::{Parser, Subcommand};
@@ -50,7 +51,10 @@ enum Cmd {
 fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
     match cli.cmd {
-        Cmd::Render { .. } => anyhow::bail!("render 尚未实现"),
+        Cmd::Render { corpus, assets, out } => {
+            let code = render_cmd::run(&corpus, &assets, &out)?;
+            std::process::exit(code);
+        }
         Cmd::Compare { golden, candidate, threshold, report, diff_dir } => {
             let code = compare_cmd::run(&golden, &candidate, threshold, &report, &diff_dir)?;
             std::process::exit(code);

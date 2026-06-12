@@ -83,11 +83,16 @@ impl Card {
 
     /// Card(image=...) 纯图片构造
     pub fn from_image(image: RgbaImage) -> Self {
-        let (w, h) = image.dimensions();
+        Self::from_pil_image(PilImage { mode: ImageMode::Rgba, pixels: image })
+    }
+
+    /// Card(image=...) 纯图片构造（保留 PIL 模式，如卡背 JPG 的 RGB）
+    pub fn from_pil_image(image: PilImage) -> Self {
+        let (w, h) = image.pixels.dimensions();
         Self {
             width: w as i64,
             height: h as i64,
-            image: PilImage { mode: ImageMode::Rgba, pixels: image },
+            image,
             card_type: "纯图片".to_string(),
             card_class: "default".to_string(),
             is_back: false,
