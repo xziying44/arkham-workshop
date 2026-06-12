@@ -51,3 +51,25 @@
   禁止"修复"。
 - compose 已覆盖 LANCZOS/BICUBIC/BILINEAR 缩放、带蒙版/无蒙版/L 蒙版 paste、
   alpha 合成、旋转、浮点裁剪、椭圆/直线/宽线、翻转——旧管线全部 PIL 图像操作就绪。
+
+## Card 移植备忘（Task 12 进行中）
+
+- Card.py 已全文读完（1778 行）。文本方法 draw_centered_text/draw_left_text 经
+  draw_line（font_color==(0,0,0)→(35,31,32)、lang_font.size_percent/vertical_offset、
+  非 zh 副标题字体 size-3 y-1、max_length 默认 self.width、silence 检查）；
+  draw_text 经 draw_complex_text（密谋/场景/故事卡 relish→flavor 正则、boundary_offset）。
+- set_number_value 用 draw.text(stroke_width=2, stroke_fill)——需 raster 扩 FT_Stroker：
+  - Pillow 12 双遍：先 getmask2(stroke_width=sw, stroke_filled=True→FT_Glyph_StrokeBorder
+    (inside=0, destroy=1)) ink=stroke_ink 落笔；若 ink != stroke_ink 再 getmask2(stroke=0)
+    ink=fill 落第二遍；两遍各用各的 offset 返回值，无额外平移。
+  - C 端：load_flags=FT_LOAD_NO_BITMAP（第一遍 x_min/y_max 计算加 FT_LOAD_RENDER）；
+    width/height += ceil(sw*2+start)；x_offset=round(x_offset-sw) y_offset 同；
+    FT_Stroker_Set(round(sw*64), LINECAP_ROUND, LINEJOIN_ROUND, 0)；
+    pen x=round((-x_min+sw+x_start)*64)、y=round((-y_max-sw-y_start)*64)；
+    每字形 FT_Get_Glyph→StrokeBorder→FT_Glyph_To_Bitmap(NORMAL,{0,0},1)→
+    用 FT_BitmapGlyph 的 left/top；蒙版合成公式与 stroke=0 相同。
+- generate_random_braille（赛博数字）依赖 Python random.seed(str)+MT19937，推迟到
+  Task 22 评估（语料若无赛博数字卡则不阻塞）。
+- Rust Card 设计：不持有管理器引用，文本/装配方法接收 (&mut FontManager, &ImageManager)
+  参数，方法内临时构造 RichTextRenderer（其状态均为确定性派生，数值等价）；
+  Card.image 为 RGBA 透明底（PilImage mode Rgba）；last_render_list 收集 RenderItem。
