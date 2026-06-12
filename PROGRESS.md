@@ -75,3 +75,26 @@
 - Rust Card 设计：不持有管理器引用，文本/装配方法接收 (&mut FontManager, &ImageManager)
   参数，方法内临时构造 RichTextRenderer（其状态均为确定性派生，数值等价）；
   Card.image 为 RGBA 透明底（PilImage mode Rgba）；last_render_list 收集 RenderItem。
+
+## Task 12 进度（Card 装配，进行中）
+
+- 已完成：Card.image→PilImage、文本四方法（draw_centered_text/draw_left_text/
+  draw_text/create_left_text_mark）+ TextStyle/CardRenderItem/pil_getbbox。
+- 待移植（Card.py 行号）：add_submit_icon(821)/set_card_level(836)/set_card_cost(902)/
+  add_slots(988)/set_health_and_horror(1005)/set_number_value(1216, 用
+  render_mask_stroke 双遍+调查员标 v)/set_basic_weakness_icon(1275)/
+  set_subclass_icon(1296)/set_location_icon(1316)/set_encounter_icon(1336)/
+  _paste_by_center(1419)/invert_rgba_image(1437)/paste_with_multiply_blend(1466)/
+  set_footer_information(1493)/draw_victory_points(1679)/draw_scenario_card(505)/
+  _render_scenario_items(559)/_get_draw_scenario_card_token(434)/
+  get_upgrade_card_box_position(811)。全部已精读，语义直进直出：
+  get_image 取资源→paste_image contain；draw_centered_text 各种 effects 常量；
+  set_number_value 用 self.draw.text(x,y,number,font,fill,stroke_width=2,
+  stroke_fill)（fill/stroke hex 字符串，font=Bolton/simfang(*)/arkham-icons(x)，
+  X/?/*/x 替换规则、'<调查员>' 第二笔 v size27、X y-4、场景/密谋 x y-4、
+  敌人卡 rate=10 否则 5：y+font_size//rate）。
+- set_footer_information 中文正则 ([一-龥]+)→<font name="思源黑体"
+  addsize="-2" offset="-2(left)/-3(center)">；故事卡 invert 图标+黑字；
+  敌人卡画底部蒙版 paste_with_multiply_blend(底部信息蒙版_敌人,(0,1000))。
+- 夹具策略：gen_card_text_fixtures.py 用真实旧栈（同 gen_rich_text_fixtures 的
+  stub bin 方案）构造 Card(740x1049 等) 调各装配方法，Rust 端同参对比。
