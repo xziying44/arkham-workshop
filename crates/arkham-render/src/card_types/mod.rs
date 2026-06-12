@@ -12,6 +12,7 @@ mod player;
 mod weakness;
 mod scenario;
 mod story;
+mod upgrade;
 
 use anyhow::{bail, Result};
 use serde_json::Value;
@@ -86,7 +87,7 @@ fn dispatch(ctx: &mut CreatorCtx, card_json: &Value, picture: Option<Picture>) -
         "大画-事件卡" => create_event_large_card(ctx, card_json, picture),
         "大画-支援卡" => create_asset_large_card(ctx, card_json, picture),
         _ if card_class == "弱点" => weakness::create_weakness_back(ctx, card_json, picture),
-        "升级卡" => create_upgrade_card(ctx, card_json, picture),
+        "升级卡" => upgrade::create_upgrade_card(ctx, card_json, picture),
         "故事卡" => story::create_story_card(ctx, card_json, picture),
         "行动卡" => create_action_card(ctx, card_json, picture),
         "冒险参考卡" => scenario::create_scenario_card(ctx, card_json, picture),
@@ -132,7 +133,6 @@ macro_rules! 未移植 {
 未移植!(create_skill_large_card, "大画-技能卡");
 未移植!(create_event_large_card, "大画-事件卡");
 未移植!(create_asset_large_card, "大画-支援卡");
-未移植!(create_upgrade_card, "升级卡");
 未移植!(create_action_card, "行动卡");
 未移植!(create_special_pictures, "特殊图片");
 未移植!(create_investigator_mini_card, "调查员小卡");
