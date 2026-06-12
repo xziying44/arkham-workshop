@@ -17,7 +17,7 @@
 | M2 关卡0 字形校准 | ⛔ 阻塞：等待系统 FreeType 开发库安装 |
 | M3 关卡1 图像操作校准 | ✅ 完成（compose 11 组 + effects 12 组夹具逐像素一致） |
 | M4 富文本管线 | 部分完成：parser（1762 条）/layout（21 组）/effects 已过；rich_text 待 FreeType |
-| M5 资源/卡牌装配/入口 | 部分完成：resources 已移植（字形度量接口待 raster）；card/管线未开始 |
+| M5 资源/卡牌装配/入口 | 部分完成：resources 已移植（字形度量接口待 raster）；card 纯图像装配已过 14 组夹具；文本方法与管线待 FreeType |
 | M6 卡型分批对等 | 未开始 |
 | M7 全量验收 | 未开始 |
 
@@ -38,5 +38,7 @@
 - **系统 FreeType 开发库待安装（Task 0）**，freetype-rs 依赖推迟到 M2 引入。
   这是当前唯一外部阻塞项：raster 字形校准、rich_text、card 装配、全部卡型批次都在其下游。
   需要在会话输入框执行：`! sudo -S apt-get install -y pkg-config libfreetype6-dev cmake`
-- 不依赖 FreeType 的模块已全部移植完毕（parser/layout/compose/effects/resources），
-  夹具校准全部逐像素或逐条一致。
+- 不依赖 FreeType 的模块已全部移植完毕（parser/layout/compose/effects/resources/
+  card 纯图像装配），夹具校准全部逐像素或逐条一致。
+- compose 已覆盖 LANCZOS/BICUBIC/BILINEAR 缩放、带蒙版/无蒙版/L 蒙版 paste、
+  alpha 合成、旋转、浮点裁剪、椭圆/直线/宽线、翻转——旧管线全部 PIL 图像操作就绪。
