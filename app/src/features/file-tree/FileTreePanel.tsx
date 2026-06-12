@@ -1,6 +1,6 @@
-// 文件树面板：树渲染 + 右键菜单（新建/重命名/删除），对等旧 FileTreePanel.vue
-import { useEffect, useState } from 'react'
-import { Button, Dropdown, Flex, Input, Modal, Tree, Typography, App as AntApp } from 'antd'
+// 文件树面板：树渲染 + 右键菜单（数据逻辑在 useFileTree）
+import { useState } from 'react'
+import { Button, Dropdown, Flex, Tree, App as AntApp } from 'antd'
 import type { TreeDataNode } from 'antd'
 import {
   FileOutlined,
@@ -9,16 +9,10 @@ import {
   ReloadOutlined,
 } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
-import {
-  createDirectory,
-  createFile,
-  deleteItem,
-  getFileContent,
-  getFileTree,
-  renameItem,
-} from '../../shared/api/workspace'
 import type { FileNode } from '../../shared/api/types'
-import { useWorkspaceStore } from '../../shared/store/workspace'
+import PanelHeader from '../../shared/ui/PanelHeader'
+import NameModal, { type NameModalKind } from './NameModal'
+import { useFileTree } from './useFileTree'
 
 /** FileNode → antd TreeDataNode */
 function toTreeData(node: FileNode): TreeDataNode {
@@ -26,148 +20,99 @@ function toTreeData(node: FileNode): TreeDataNode {
   return {
     key: node.path || '/',
     title: node.card_type ? `${node.name}（${node.card_type}）` : node.name,
-    icon: node.is_dir ? <FolderOutlined /> : isCard ? <IdcardOutlined /> : <FileOutlined />,
+    icon: node.is_dir ? (
+      <FolderOutlined />
+    ) : isCard ? (
+      <IdcardOutlined style={{ color: 'var(--ak-accent)' }} />
+    ) : (
+      <FileOutlined />
+    ),
     isLeaf: !node.is_dir,
     children: node.children?.map(toTreeData),
   }
 }
 
-type ModalKind = 'newFolder' | 'newCard' | 'rename' | null
-
 export default function FileTreePanel() {
   const { t } = useTranslation()
-  const { message, modal } = AntApp.useApp()
-  const tree = useWorkspaceStore((s) => s.tree)
-  const setTree = useWorkspaceStore((s) => s.setTree)
-  const openCard = useWorkspaceStore((s) => s.openCard)
+  const { modal } = AntApp.useApp()
+  const { tree, refresh, selectCard, createFolder, createCard, rename, remove } = useFileTree()
 
-  const [modalKind, setModalKind] = useState<ModalKind>(null)
+  const [modalKind, setModalKind] = useState<NameModalKind | null>(null)
   const [modalTarget, setModalTarget] = useState('')
-  const [nameInput, setNameInput] = useState('')
-
-  const refresh = () => {
-    getFileTree()
-      .then(setTree)
-      .catch((e) => message.error(String(e)))
-  }
-
-  useEffect(refresh, [])
-
-  const onSelect = async (keys: React.Key[]) => {
-    const path = String(keys[0] ?? '')
-    if (!path.endsWith('.card')) return
-    try {
-      const text = await getFileContent(path)
-      openCard(path, JSON.parse(text))
-    } catch (e) {
-      message.error(String(e))
-    }
-  }
+  const [modalInitial, setModalInitial] = useState('')
 
   /** 右键目标 → 所属目录（文件取父目录） */
   const dirOf = (path: string, isLeaf: boolean) =>
     isLeaf ? path.split('/').slice(0, -1).join('/') : path === '/' ? '' : path
 
-  const submitModal = async () => {
-    try {
-      if (modalKind === 'newFolder') await createDirectory(modalTarget, nameInput)
-      if (modalKind === 'newCard')
-        await createFile(
-          modalTarget,
-          nameInput.endsWith('.card') ? nameInput : `${nameInput}.card`,
-          JSON.stringify({ type: '技能卡', name: nameInput }, null, 2),
-        )
-      if (modalKind === 'rename') await renameItem(modalTarget, nameInput)
-      setModalKind(null)
-      refresh()
-    } catch (e) {
-      message.error(String(e))
+  const handleMenu = (key: string, path: string, isLeaf: boolean) => {
+    if (key === 'delete') {
+      modal.confirm({
+        title: t('workspaceMain.fileTree.contextMenu.delete'),
+        content: path,
+        okButtonProps: { danger: true },
+        onOk: () => remove(path),
+      })
+      return
     }
+    if (key === 'rename') {
+      setModalTarget(path)
+      setModalInitial(path.split('/').pop() ?? '')
+    } else {
+      setModalTarget(dirOf(path, isLeaf))
+      setModalInitial('')
+    }
+    setModalKind(key as NameModalKind)
   }
 
-  const confirmDelete = (path: string) => {
-    modal.confirm({
-      title: t('workspaceMain.fileTree.contextMenu.delete'),
-      content: path,
-      okButtonProps: { danger: true },
-      onOk: async () => {
-        try {
-          await deleteItem(path)
-          refresh()
-        } catch (e) {
-          message.error(String(e))
-        }
-      },
-    })
+  const submitModal = async (name: string) => {
+    const ops = { newFolder: createFolder, newCard: createCard, rename } as const
+    if (modalKind && (await ops[modalKind](modalTarget, name))) setModalKind(null)
   }
+
+  const menuLabel = (k: string) => t(`workspaceMain.fileTree.contextMenu.${k}`)
 
   return (
-    <Flex vertical style={{ height: '100%', padding: 8 }}>
-      <Flex justify="space-between" align="center" style={{ marginBottom: 8 }}>
-        <Typography.Text strong>{t('workspaceMain.fileTree.title')}</Typography.Text>
-        <Button size="small" type="text" icon={<ReloadOutlined />} onClick={refresh} />
-      </Flex>
-      {tree && (
-        <Tree
-          showIcon
-          treeData={toTreeData(tree).children ?? []}
-          onSelect={onSelect}
-          titleRender={(node) => (
-            <Dropdown
-              trigger={['contextMenu']}
-              menu={{
-                items: [
-                  {
-                    key: 'newFolder',
-                    label: t('workspaceMain.fileTree.contextMenu.newFolder'),
+    <Flex vertical style={{ height: '100%' }}>
+      <PanelHeader
+        title={t('workspaceMain.fileTree.title')}
+        extra={<Button size="small" type="text" icon={<ReloadOutlined />} onClick={refresh} />}
+      />
+      <div style={{ flex: 1, overflow: 'auto', padding: 8 }}>
+        {tree && (
+          <Tree
+            showIcon
+            treeData={toTreeData(tree).children ?? []}
+            onSelect={(keys) => selectCard(String(keys[0] ?? ''))}
+            titleRender={(node) => (
+              <Dropdown
+                trigger={['contextMenu']}
+                menu={{
+                  items: [
+                    { key: 'newFolder', label: menuLabel('newFolder') },
+                    { key: 'newCard', label: menuLabel('newCard') },
+                    { key: 'rename', label: menuLabel('rename') },
+                    { key: 'delete', label: menuLabel('delete'), danger: true },
+                  ],
+                  onClick: ({ key, domEvent }) => {
+                    domEvent.stopPropagation()
+                    handleMenu(key, String(node.key), !!node.isLeaf)
                   },
-                  { key: 'newCard', label: t('workspaceMain.fileTree.contextMenu.newCard') },
-                  { key: 'rename', label: t('workspaceMain.fileTree.contextMenu.rename') },
-                  {
-                    key: 'delete',
-                    label: t('workspaceMain.fileTree.contextMenu.delete'),
-                    danger: true,
-                  },
-                ],
-                onClick: ({ key, domEvent }) => {
-                  domEvent.stopPropagation()
-                  const path = String(node.key)
-                  if (key === 'delete') return confirmDelete(path)
-                  if (key === 'rename') {
-                    setModalTarget(path)
-                    setNameInput(path.split('/').pop() ?? '')
-                  } else {
-                    setModalTarget(dirOf(path, !!node.isLeaf))
-                    setNameInput('')
-                  }
-                  setModalKind(key as ModalKind)
-                },
-              }}
-            >
-              <span>{node.title as React.ReactNode}</span>
-            </Dropdown>
-          )}
-        />
-      )}
-      <Modal
-        open={modalKind !== null}
-        title={
-          modalKind === 'rename'
-            ? t('workspaceMain.fileTree.contextMenu.rename')
-            : modalKind === 'newFolder'
-              ? t('workspaceMain.fileTree.contextMenu.newFolder')
-              : t('workspaceMain.fileTree.contextMenu.newCard')
-        }
-        onOk={submitModal}
+                }}
+              >
+                <span>{node.title as React.ReactNode}</span>
+              </Dropdown>
+            )}
+          />
+        )}
+      </div>
+      <NameModal
+        kind={modalKind}
+        title={modalKind ? menuLabel(modalKind) : ''}
+        initialValue={modalInitial}
+        onSubmit={submitModal}
         onCancel={() => setModalKind(null)}
-      >
-        <Input
-          value={nameInput}
-          onChange={(e) => setNameInput(e.target.value)}
-          onPressEnter={submitModal}
-          autoFocus
-        />
-      </Modal>
+      />
     </Flex>
   )
 }
