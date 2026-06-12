@@ -23,6 +23,9 @@ def main():
         sys.exit(2)
     src, dst = sys.argv[1], sys.argv[2]
     raw = json.load(open(src, encoding="utf-8"))
+    # 兼容紧凑包装格式 {"v":1,"m":{...}}（旧栈持久化实际落盘格式）
+    if isinstance(raw.get("m"), dict):
+        raw = raw["m"]
     entries = []
     for value in raw.values():
         if not (isinstance(value, (list, tuple)) and len(value) == 5):
