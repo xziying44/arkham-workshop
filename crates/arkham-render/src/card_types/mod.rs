@@ -4,6 +4,9 @@
 //! 各 create_* 版式函数。各卡型按 Task 14-20 批次填充，未移植的如实报错
 //! （绝不静默出错图）。
 
+pub mod common;
+mod scenario;
+
 use anyhow::{bail, Result};
 use serde_json::Value;
 
@@ -80,7 +83,7 @@ fn dispatch(ctx: &mut CreatorCtx, card_json: &Value, picture: Option<Picture>) -
         "升级卡" => create_upgrade_card(ctx, card_json, picture),
         "故事卡" => create_story_card(ctx, card_json, picture),
         "行动卡" => create_action_card(ctx, card_json, picture),
-        "冒险参考卡" => create_scenario_card(ctx, card_json, picture),
+        "冒险参考卡" => scenario::create_scenario_card(ctx, card_json, picture),
         "规则小卡" => create_rule_mini_card(ctx, card_json),
         "敌人卡" => create_enemy_card(ctx, card_json, picture),
         "诡计卡" => create_treachery_card(ctx, card_json, picture),
@@ -129,7 +132,6 @@ macro_rules! 未移植 {
 未移植!(create_upgrade_card, "升级卡");
 未移植!(create_story_card, "故事卡");
 未移植!(create_action_card, "行动卡");
-未移植!(create_scenario_card, "冒险参考卡");
 未移植!(create_enemy_card, "敌人卡");
 未移植!(create_treachery_card, "诡计卡");
 未移植!(create_location_card, "地点卡");

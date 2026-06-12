@@ -258,6 +258,15 @@ CASES = [
                    },
                    "resource_name": "测试资源"}],
     },
+    {
+        "name": "footer_scenario_ffg",
+        "lang": "zh", "card_type": "冒险参考卡", "card_class": "default",
+        "width": 739, "height": 1049, "is_back": True,
+        "calls": [{"method": "set_footer_information",
+                   "illustrator": "", "footer_copyright": "© 2016 FFG",
+                   "encounter_group_number": "1/16", "card_number": "104",
+                   "footer_icon_font": "<font name=\"packicon_coreset\">i</font>"}],
+    },
     # ---------- 批1 装配 ----------
     {
         "name": "batch1_level_slots",

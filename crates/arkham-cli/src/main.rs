@@ -27,6 +27,9 @@ enum Cmd {
         /// 候选图输出目录
         #[arg(long)]
         out: String,
+        /// 工作区目录（解析 .card 中 @ 相对图片路径）
+        #[arg(long)]
+        workspace: Option<String>,
     },
     /// 与 golden 逐卡 SSIM 对比，输出 report.json 与差异高亮图
     Compare {
@@ -51,8 +54,8 @@ enum Cmd {
 fn main() -> anyhow::Result<()> {
     let cli = Cli::parse();
     match cli.cmd {
-        Cmd::Render { corpus, assets, out } => {
-            let code = render_cmd::run(&corpus, &assets, &out)?;
+        Cmd::Render { corpus, assets, out, workspace } => {
+            let code = render_cmd::run(&corpus, &assets, &out, workspace.as_deref())?;
             std::process::exit(code);
         }
         Cmd::Compare { golden, candidate, threshold, report, diff_dir } => {

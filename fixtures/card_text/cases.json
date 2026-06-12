@@ -470,6 +470,25 @@
   ]
  },
  {
+  "name": "footer_scenario_ffg",
+  "lang": "zh",
+  "card_type": "冒险参考卡",
+  "card_class": "default",
+  "width": 739,
+  "height": 1049,
+  "is_back": true,
+  "calls": [
+   {
+    "method": "set_footer_information",
+    "illustrator": "",
+    "footer_copyright": "© 2016 FFG",
+    "encounter_group_number": "1/16",
+    "card_number": "104",
+    "footer_icon_font": "<font name=\"packicon_coreset\">i</font>"
+   }
+  ]
+ },
+ {
   "name": "batch1_level_slots",
   "lang": "zh",
   "card_type": "支援卡",

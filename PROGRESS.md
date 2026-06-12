@@ -6,7 +6,7 @@
 ## 当前状态
 
 - 当前里程碑：M6 卡型分批对等（入口管线已打通，render 子命令可跑全语料）
-- 全量通过率：0 / 154（渲染管线尚未打通，对比器已就绪）
+- 全量通过率：9 / 154（批次1 冒险参考卡全过）
 
 ## 里程碑
 
@@ -25,7 +25,7 @@
 
 | 批次 | 卡型 | 张数 | 通过 |
 |---|---|---|---|
-| 1 | 冒险参考卡 | 9 | 0 |
+| 1 | 冒险参考卡 | 9 | 9 ✅ |
 | 2 | 故事卡 | 9 | 0 |
 | 3 | 技能/事件/支援 | 37 | 0 |
 | 4 | 敌人/诡计/地点 | 42 | 0 |
@@ -75,6 +75,25 @@
 - Rust Card 设计：不持有管理器引用，文本/装配方法接收 (&mut FontManager, &ImageManager)
   参数，方法内临时构造 RichTextRenderer（其状态均为确定性派生，数值等价）；
   Card.image 为 RGBA 透明底（PilImage mode Rgba）；last_render_list 收集 RenderItem。
+
+## Task 14 完成（批次1 冒险参考卡 9/9）
+
+- card_types/common.rs：_open_picture/_paste_background_image/_get_paste_area/
+  _tidy_body_flavor/_get_flavor_padding/_get_text_boundary_offset/
+  _integrate_traits_text；rotate(90,expand)=imageops::rotate270（逆时针）。
+- card_types/scenario.rs：create_scenario_card（标题/scenario_type 三分支）。
+- SSIM：9/9 ≥ 0.98（六张 0.9996，151=0.9962、152=0.9940、153=0.9996）。
+- **语料缺口处理**：151/152 的 body 引用 @exported_icons/*.png（卡牌数据库
+  工作区图片，语料包未含）。从 golden 对应贴图位置裁回图标存
+  fixtures/workspace-assets/，render --workspace 指定该目录解析 @ 路径。
+  未改 golden/语料/阈值。长箭头复用 3 个位置仅裁一份（alpha 边缘混入的底纹
+  不同），故 151/152 仍有图标边缘残差，0.99+ 过线。
+- **golden 环境差异确认（重要）**：000 渲染本机旧栈 vs Rust = 0 像素差；
+  本机旧栈 vs golden = 270 像素差（页脚 ArnoPro-Bold 'FFG' 字形粗细，
+  macOS 生成环境固有）。同模式可能出现在其他卡的页脚，SSIM 影响 ~0.0004，
+  不构成风险。验证脚本思路：/tmp/render_000_local.py（stub bin + 完整
+  create_card + set_footer_information）。
+- 工具：examples/dump_img_positions.rs 打印渲染后 img 贴图坐标（裁 golden 用）。
 
 ## Task 13 完成（入口管线）
 

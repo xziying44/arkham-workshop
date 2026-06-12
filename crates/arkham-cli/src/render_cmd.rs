@@ -21,7 +21,7 @@ fn save_pil(img: &PilImage, path: &Path) -> Result<()> {
     Ok(())
 }
 
-pub fn run(corpus: &str, assets: &str, out: &str) -> Result<i32> {
+pub fn run(corpus: &str, assets: &str, out: &str, workspace: Option<&str>) -> Result<i32> {
     let corpus_dir = Path::new(corpus);
     let out_dir = Path::new(out);
     std::fs::create_dir_all(out_dir)?;
@@ -35,6 +35,9 @@ pub fn run(corpus: &str, assets: &str, out: &str) -> Result<i32> {
     anyhow::ensure!(!entries.is_empty(), "语料目录为空: {corpus}");
 
     let mut pipeline = Pipeline::new(Path::new(assets));
+    if let Some(ws) = workspace {
+        pipeline.image_manager.set_working_directory(Path::new(ws));
+    }
     let mut ok = 0usize;
     let mut failures: Vec<Value> = vec![];
 
