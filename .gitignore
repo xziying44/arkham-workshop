@@ -1,0 +1,6 @@
+target/
+tools/parity/.venv/
+candidate/
+diffs/
+report.json
+__pycache__/

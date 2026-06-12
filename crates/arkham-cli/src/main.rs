@@ -1,0 +1,53 @@
+//! 阿卡姆制卡渲染引擎命令行：渲染语料 / SSIM 对比。
+//! 这是无人值守验收的唯一入口：render 渲染候选图，compare 出具 report.json。
+
+use clap::{Parser, Subcommand};
+
+#[derive(Parser)]
+#[command(about = "阿卡姆制卡渲染引擎命令行")]
+struct Cli {
+    #[command(subcommand)]
+    cmd: Cmd,
+}
+
+#[derive(Subcommand)]
+enum Cmd {
+    /// 渲染语料目录中的全部 .card 到输出目录
+    Render {
+        /// 语料目录（*.card，文件名前三位为卡牌 id）
+        #[arg(long)]
+        corpus: String,
+        /// 资产目录（fonts/images/cardback）
+        #[arg(long)]
+        assets: String,
+        /// 候选图输出目录
+        #[arg(long)]
+        out: String,
+    },
+    /// 与 golden 逐卡 SSIM 对比，输出 report.json 与差异高亮图
+    Compare {
+        /// 黄金基准目录（冻结，只读）
+        #[arg(long)]
+        golden: String,
+        /// 候选图目录
+        #[arg(long)]
+        candidate: String,
+        /// 逐卡判定阈值
+        #[arg(long, default_value_t = 0.98)]
+        threshold: f64,
+        /// 机器可读报告输出路径
+        #[arg(long)]
+        report: String,
+        /// 差异高亮图输出目录
+        #[arg(long)]
+        diff_dir: String,
+    },
+}
+
+fn main() -> anyhow::Result<()> {
+    let cli = Cli::parse();
+    match cli.cmd {
+        Cmd::Render { .. } => anyhow::bail!("render 尚未实现"),
+        Cmd::Compare { .. } => anyhow::bail!("compare 尚未实现"),
+    }
+}

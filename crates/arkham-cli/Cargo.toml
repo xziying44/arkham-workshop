@@ -1,0 +1,12 @@
+[package]
+name = "arkham-cli"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+arkham-render = { path = "../arkham-render" }
+anyhow.workspace = true
+serde_json.workspace = true
+image.workspace = true
+clap = { version = "4", features = ["derive"] }
+rayon = "1"
