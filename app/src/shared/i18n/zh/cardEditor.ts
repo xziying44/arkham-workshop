@@ -1,4 +1,19 @@
 export default {
+  // 图像预览工具栏与复制结果
+  preview: {
+    zoomIn: '放大',
+    zoomOut: '缩小',
+    fit: '适应窗口',
+    reset: '复位',
+    copy: '复制图片',
+    copySuccess: '已复制到剪贴板',
+    copyUnsupported: '当前环境不支持复制图片到剪贴板',
+    copyPermission: '剪贴板权限被拒绝',
+    copyFetch: '获取图片失败',
+    copyFormat: '不是有效的图片格式',
+    copyFailed: '复制失败',
+  },
+
   // FormField 组件
   field: {
     pleaseEnter: '请输入{name}',
