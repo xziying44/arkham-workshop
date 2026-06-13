@@ -21,6 +21,32 @@
   条目合并进 cache-seed 后全量验收，升级卡无一达标（137 反跌 0.95→0.63），
   且破坏约 22 张已过线卡（最低 0.85）——证实解码路线不可行，已回滚至 2 条基线。
 
+## 功能补全使命（docs/goal/feature-completion-mission.md）
+
+### 阶段 A 完成（2026-06-13）：编辑器深度功能
+
+- 任务提交序列（每任务独立 commit，可逐个回滚）：
+  1. 2928c85 插画布局编辑器（拖拽/裁剪手柄/Alt+滚轮缩放/旋转/翻转 → picture_layout）
+  2. 866810b 富文本编辑器工具栏（包裹标签/快捷插入/25 图标网格/关键词/
+     flavor/iblock/size 弹窗，zh/en 双语值，对等旧 BodyRichTextEditor）
+  3. 2a36b36 复杂表单控件：ClassSelector（多职阶子职阶槽位）/SlotSelector/
+     RuneDial（生命/理智/费用/等级四主题转盘+自定义输入）/EncounterGroupSelect
+     （懒加载）/CardTagsEditor/BindCardField（TreeSelect 简化版卡牌浏览）；
+     后端新增 arkham-core::encounter + list_encounter_groups 命令（2 单测）
+  4. e0dd3a5 双面卡编辑：store currentSide + updateSideField（含正面语言
+     继承背面空语言），正背 Radio 切换，V1→V2 转换按钮（默认背面类型），
+     FieldControl/LayoutModalButton 按面读写，预览面与编辑面双向联动
+  5. c775617 文本边界编辑器（正文四向 -50~50 + 风味 padding 0~100，
+     Drawer 无遮罩，写回 text_boundary，渲染端 get_text_boundary_offset 已支持）
+  6. 53a1f89 box_position 真实返回（复用渲染端 get_upgrade_card_box_position）
+     + 预览定位层 BoxPositionOverlay（升级卡复选框标记点，点击复制坐标）
+  7. 25cce76 遭遇组目录配置接线（open_workspace/set_config → sync_pipeline_config
+     → pipeline.encounter_groups_dir，相对路径拼工作区根）
+  8. c5415d0 出口门冒烟测试（语料 15 卡型各 1 张渲染无错 + 升级卡 box_position 非空）
+- **出口门全绿**：cargo test --workspace 41 通过（含冒烟）；pnpm build +
+  lint:size 通过；tools/check_parity.sh **154/154**（SSIM ≥ 0.98）。
+- 下一阶段：B 导出链（ExportHelper 移植 + verify_bleed.py 镜像出血门）。
+
 ## 阶段三（UI 重构）进度
 
 - **骨架完成（2026-06-12）**：spec/plan 见 docs/superpowers/{specs,plans}/2026-06-12-phase2-*。
