@@ -21,3 +21,4 @@ base64 = { workspace = true }
 image = { workspace = true }
 arkham-core = { path = "../crates/arkham-core" }
 arkham-render = { path = "../crates/arkham-render" }
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }

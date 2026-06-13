@@ -28,6 +28,7 @@ pub fn run() {
             commands::export::export_card,
             commands::deck::export_deck_image,
             commands::deck::export_deck_pdf,
+            commands::pnp::export_pnp,
             commands::misc::select_directory,
             commands::misc::get_recent_projects,
             commands::misc::remove_recent_project,

@@ -191,6 +191,7 @@ dependencies = [
  "arkham-core",
  "arkham-render",
  "base64 0.22.1",
+ "chrono",
  "image",
  "serde",
  "serde_json",
