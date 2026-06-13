@@ -89,6 +89,31 @@ impl Pipeline {
 
     /// generate_card_image 对等（silence=False 路径）
     pub fn generate_card_image(&mut self, json_data: &Value) -> Result<Card> {
+        self.generate_card_image_impl(json_data, false)
+    }
+
+    /// create_card_bottom_map 对等：silence 渲染无文字底图（导出出血用）。
+    /// 旧实现 hack：底图不画生命/理智（-999 哨兵），支援卡仅在原有值时置位。
+    pub fn generate_card_bottom_map(&mut self, json_data: &Value) -> Result<Card> {
+        let mut json = json_data.clone();
+        let card_type = json.get("type").and_then(|v| v.as_str()).unwrap_or("");
+        let get_i64 = |j: &Value, k: &str| j.get(k).and_then(|v| v.as_i64()).unwrap_or(-1);
+        if card_type == "支援卡" {
+            if get_i64(&json, "health") != -1 || get_i64(&json, "horror") != -1 {
+                json["health"] = Value::from(-999);
+                json["horror"] = Value::from(-999);
+            }
+        } else {
+            json["health"] = Value::from(-999);
+            json["horror"] = Value::from(-999);
+        }
+        self.font_manager.silence = true;
+        let result = self.generate_card_image_impl(&json, true);
+        self.font_manager.silence = false;
+        result
+    }
+
+    fn generate_card_image_impl(&mut self, json_data: &Value, silence: bool) -> Result<Card> {
         let card_type = json_data
             .get("type")
             .and_then(|v| v.as_str())
@@ -203,13 +228,21 @@ impl Pipeline {
                 .unwrap_or("")
                 .to_string()
         };
-        let illustrator = get_str("illustrator");
-        let mut footer_copyright = get_str("footer_copyright");
-        if footer_copyright.is_empty() {
-            footer_copyright = self.footer_copyright_default.clone();
-        }
-        let encounter_group_number = get_str("encounter_group_number");
-        let card_number = get_str("card_number");
+        // silence（底图）渲染时页脚信息全空（对等旧 if not silence 分支）
+        let (illustrator, footer_copyright, encounter_group_number, card_number) = if silence {
+            (String::new(), String::new(), String::new(), String::new())
+        } else {
+            let mut footer_copyright = get_str("footer_copyright");
+            if footer_copyright.is_empty() {
+                footer_copyright = self.footer_copyright_default.clone();
+            }
+            (
+                get_str("illustrator"),
+                footer_copyright,
+                get_str("encounter_group_number"),
+                get_str("card_number"),
+            )
+        };
 
         // 调查员小卡为纯图片卡牌，不绘制页脚
         if card_type != "调查员小卡" {
@@ -283,9 +316,18 @@ impl Pipeline {
         let front_card = self
             .generate_card_image(json_data)
             .map_err(|e| anyhow!("生成正面卡牌失败: {e}"))?;
-        let Some(back_obj) = json_data.get("back").filter(|v| py_truthy(v)) else {
+        let Some(back_json) = Self::build_back_json(json_data) else {
             return Ok((front_card, None));
         };
+        let back_card = self
+            .generate_card_image(&back_json)
+            .map_err(|e| anyhow!("生成背面卡牌失败: {e}"))?;
+        Ok((front_card, Some(back_card)))
+    }
+
+    /// 双面卡背面 JSON 构造（version/front_name/is_back 继承 + 共享插画规则）
+    pub fn build_back_json(json_data: &Value) -> Option<Value> {
+        let back_obj = json_data.get("back").filter(|v| py_truthy(v))?;
         let mut back_json = back_obj.clone();
         if back_json.get("version").is_none() {
             back_json["version"] = json_data
@@ -321,9 +363,67 @@ impl Pipeline {
                 back_json["image_filter"] = Value::String("grayscale".into());
             }
         }
-        let back_card = self
-            .generate_card_image(&back_json)
-            .map_err(|e| anyhow!("生成背面卡牌失败: {e}"))?;
-        Ok((front_card, Some(back_card)))
+        Some(back_json)
+    }
+
+    /// 单面导出（对等旧 ExportHelper.export_card）：
+    /// 完整渲染取文字层 + silence 底图出血 + 文字层重绘 + 图像调整
+    pub fn export_card_image(
+        &mut self,
+        json_data: &Value,
+        params: &crate::export::ExportParams,
+    ) -> Result<image::RgbaImage> {
+        // 旧实现先预处理再渲染（渲染内部会再跑一次，预处理幂等）
+        let processed = crate::json::preprocessing_json(json_data.clone())?;
+        let layer = self.generate_card_image(&processed)?;
+        let bottom = self.generate_card_bottom_map(&processed)?;
+        let bled = crate::export::standard::bleeding(
+            params,
+            &mut self.image_manager,
+            &processed,
+            bottom.image.pixels,
+        )?;
+        let out = crate::export::text_layer::draw_text_layer(
+            params,
+            &mut self.font_manager,
+            &layer,
+            bled,
+        )?;
+        Ok(crate::export::adjust::apply_image_adjustments(
+            out,
+            params.saturation,
+            params.brightness,
+            params.gamma,
+        ))
+    }
+
+    /// 双面导出（对等旧 export_double_sided_card）：返回 (正面, 背面)
+    pub fn export_double_sided_card_image(
+        &mut self,
+        json_data: &Value,
+        params: &crate::export::ExportParams,
+    ) -> Result<(image::RgbaImage, Option<image::RgbaImage>)> {
+        let version = json_data
+            .get("version")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        if version != "2.0" {
+            bail!("该卡牌不是双面卡牌（version != 2.0）");
+        }
+        let processed = crate::json::preprocessing_json(json_data.clone())?;
+        let front = self.export_card_image(&processed, params)?;
+        let back = match Self::build_back_json(&processed) {
+            Some(mut back_json) => {
+                if back_json.get("language").is_none() {
+                    back_json["language"] = processed
+                        .get("language")
+                        .cloned()
+                        .unwrap_or_else(|| Value::String("zh".into()));
+                }
+                Some(self.export_card_image(&back_json, params)?)
+            }
+            None => None,
+        };
+        Ok((front, back))
     }
 }
