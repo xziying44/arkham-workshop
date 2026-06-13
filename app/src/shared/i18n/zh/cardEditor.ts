@@ -223,6 +223,7 @@ export default {
     encounter: '遭遇/剧本',
     art: '插画与素材',
     info: '卡牌信息',
+    tts: '📢 TTS脚本',
     other: '其他'
   },
 

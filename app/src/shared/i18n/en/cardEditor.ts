@@ -200,6 +200,7 @@ export default {
     encounter: 'Encounter',
     art: 'Art & Assets',
     info: 'Card Info',
+    tts: 'TTS Script',
     other: 'Other'
   },
 
