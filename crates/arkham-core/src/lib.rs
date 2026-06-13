@@ -7,6 +7,7 @@ pub mod arkhamdb;
 pub mod config;
 pub mod encounter;
 pub mod file_tree;
+pub mod image_host;
 pub mod numbering;
 pub mod package;
 pub mod recent;

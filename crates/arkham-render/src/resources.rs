@@ -647,6 +647,42 @@ impl FontManager {
     pub fn get_available_languages(&self) -> Vec<&str> {
         self.language_configs.iter().map(|(k, _)| k.as_str()).collect()
     }
+
+    /// 已加载字体的显示名称列表（get_available_font_display_names 对等）：
+    /// 优先用文件名映射中的中文逻辑名；未映射/自定义字体退回文件名（不含扩展名）。
+    pub fn get_available_font_display_names(&self) -> Vec<String> {
+        // assets_root = font_folder 的父目录（font_folder = assets_root/fonts）
+        let assets_root = self
+            .font_folder
+            .parent()
+            .map(Path::to_path_buf)
+            .unwrap_or_else(|| self.font_folder.clone());
+        let (_, fonts_fwd) = load_filename_mapping(&assets_root);
+
+        // 英文基名（小写）→ 中文显示名
+        let mut en_to_display: HashMap<String, String> = HashMap::new();
+        for (cn_filename, en_filename) in &fonts_fwd {
+            en_to_display.insert(
+                file_stem_py(en_filename).to_lowercase(),
+                file_stem_py(cn_filename).to_string(),
+            );
+        }
+
+        let mut names: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+        for path in self.font_map.values() {
+            let base = path
+                .file_stem()
+                .and_then(|s| s.to_str())
+                .unwrap_or_default()
+                .to_string();
+            let display = en_to_display
+                .get(&base.to_lowercase())
+                .cloned()
+                .unwrap_or(base);
+            names.insert(display);
+        }
+        names.into_iter().collect()
+    }
 }
 
 #[cfg(test)]
