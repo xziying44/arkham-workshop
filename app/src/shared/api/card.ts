@@ -12,3 +12,10 @@ export const saveCard = (
   format: 'PNG' | 'JPG' = 'PNG',
   quality = 90,
 ) => invoke<string[]>('save_card', { jsonData, filename, parentPath, format, quality })
+
+/** 出血导出单卡到工作区 export/ 目录，返回保存的相对路径列表 */
+export const exportCard = (
+  cardPath: string,
+  exportFilename: string,
+  exportParams: Record<string, unknown>,
+) => invoke<string[]>('export_card', { cardPath, exportFilename, exportParams })

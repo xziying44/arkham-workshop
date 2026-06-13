@@ -8,6 +8,7 @@ import { saveFileContent } from '../../shared/api/workspace'
 import { useWorkspaceStore, type CardData, type CardSide } from '../../shared/store/workspace'
 import PanelHeader from '../../shared/ui/PanelHeader'
 import ConvertToV2Button from './ConvertToV2Button'
+import ExportButton from './ExportButton'
 import FieldControl, { isFieldVisible } from './FieldControl'
 import TextBoundaryEditor, { type TextBoundary } from './TextBoundaryEditor'
 import CardTagsEditor from './controls/CardTagsEditor'
@@ -62,6 +63,7 @@ export default function FormEditPanel() {
         }
         extra={
           <Flex gap={8}>
+            <ExportButton />
             <ConvertToV2Button />
             <Button
               type="primary"

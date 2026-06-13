@@ -25,6 +25,7 @@ pub fn run() {
             commands::workspace::get_file_info,
             commands::card::generate_card,
             commands::card::save_card,
+            commands::export::export_card,
             commands::misc::select_directory,
             commands::misc::get_recent_projects,
             commands::misc::remove_recent_project,
