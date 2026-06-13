@@ -606,3 +606,12 @@ git commit -m "阶段二完成：编辑器表单分组 Tab + 卡牌信息补全"
 类型一致性：`RenderedGroup`（key/fields）在 Task 3 定义、Task 4 消费；`groupFields(visibleFields)` 签名一致；`cardInfoFields: FormField[]` 在 Task 2 定义、Task 4 消费；`GroupedFieldTabs` props（fields/sideData/onFieldChange）在 Task 4 定义、Task 5 传入（`onFieldChange = updateSideField`，签名 `(key, value) => void` 一致）；复用既有 `FieldControl`/`isFieldVisible`/`FieldHelp`/`TextBoundaryEditor`/`CardTagsEditor` 接口未改。
 
 风险：`TextBoundaryEditor` 仅在「文本」组非空时随该 Tab 出现——对无文本字段的极少数卡型会不显示边界编辑器（原为 config 存在即显示）。属可接受的边界行为，冒烟项 4 会覆盖常见卡。
+
+---
+
+## 阶段出口验证记录（2026-06-13）
+
+- **Step 1 自动门禁**：`pnpm build`（tsc -b + vite）零错误；`pnpm lint:size` ≤300 行通过；`pnpm test` 5 文件 18 用例全过。`pnpm lint` 余 7 错误**全在本阶段未改动文件**（`config/cardTypeConfigs.ts`、`card-form/FieldControl.tsx`、`file-tree/NameModal.tsx`、`illustration-editor/useLayoutInteraction.ts`、`language-config/useLanguageConfig.ts`、`package-editor/usePackages.ts`），均为既有问题；本阶段 8 个改动文件零新增 lint 错误。
+- **Step 2 渲染红线**：`git diff --name-only master...HEAD` 仅 `app/src/**`（config/card-form/i18n），**零 Rust/渲染/字体文件触碰**，渲染对等逻辑不受影响。本机缺 `../render-parity-fixtures/` 不可跑 `tools/check_parity.sh`，红线交 Linux CI。
+- **Step 3 手动冒烟**：6 项需人工在 `cargo tauri dev` / `pnpm dev` 内点验（分组 6 Tab/空组隐藏/无遗漏无重复/信息组 8 字段写回/调查员页脚样式仅调查员卡/双面读写/值语义零回归）——**运行时由人工核验（待办）**，未伪报通过。
+- **Step 4 阶段标记提交**：自动门禁全绿后落本提交。
