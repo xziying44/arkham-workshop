@@ -36,9 +36,15 @@ export default {
   },
   texts: {
     hint: '文本映射用于多语言卡牌模板中的各种标签，如卡牌类型、胜利、显现等。键集合由系统内置，前端仅允许编辑各语言的显示文本。',
+    headers: {
+      key: '键',
+      value: '显示文本',
+    },
   },
   fontFolder: {
     hint: '你可以在应用目录下创建 fonts 文件夹来添加自定义字体。Windows 用户在程序运行目录下创建，macOS 用户在 ~/Documents/ArkhamCardMaker 目录下创建。将字体文件放入该文件夹后，点击刷新按钮即可更新字体列表。',
+    current: '当前字体目录',
+    workspace: '工作区',
   },
   actions: {
     addLanguage: '新增语言',

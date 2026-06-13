@@ -10,11 +10,13 @@ import {
   SettingOutlined,
   SunOutlined,
   TableOutlined,
+  TranslationOutlined,
 } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import WorkspaceMain from './WorkspaceMain'
 import { DeckBuilderPage } from '../deck-builder'
 import { PackageEditorPage } from '../package-editor'
+import { LanguageConfigPage } from '../language-config'
 import { SettingsPage as Settings } from '../settings'
 import About from './About'
 
@@ -27,7 +29,7 @@ interface Props {
   onNavigateToHome: () => void
 }
 
-type AreaKey = 'main' | 'deck' | 'package' | 'settings' | 'about'
+type AreaKey = 'main' | 'deck' | 'package' | 'language' | 'settings' | 'about'
 
 export default function WorkspacePage(props: Props) {
   const { t } = useTranslation()
@@ -71,6 +73,11 @@ export default function WorkspacePage(props: Props) {
                 icon: <AppstoreOutlined />,
                 label: t('workspace.sidebar.navItems.contentPackage'),
               },
+              {
+                key: 'language',
+                icon: <TranslationOutlined />,
+                label: t('workspace.sidebar.navItems.languageConfig'),
+              },
               { key: 'settings', icon: <SettingOutlined />, label: t('workspace.sidebar.navItems.settings') },
               { key: 'about', icon: <InfoCircleOutlined />, label: t('workspace.sidebar.navItems.about') },
             ]}
@@ -88,6 +95,7 @@ export default function WorkspacePage(props: Props) {
         {area === 'main' && <WorkspaceMain />}
         {area === 'deck' && <DeckBuilderPage />}
         {area === 'package' && <PackageEditorPage />}
+        {area === 'language' && <LanguageConfigPage />}
         {area === 'settings' && <Settings />}
         {area === 'about' && <About />}
       </Layout.Content>

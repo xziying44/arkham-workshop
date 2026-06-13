@@ -36,9 +36,15 @@ export default {
   },
   texts: {
     hint: 'Text mappings are used for various labels in card templates, such as card types, Victory, Revelation, etc. Keys are defined by the system; the UI only allows editing the display texts.',
+    headers: {
+      key: 'Key',
+      value: 'Display Text',
+    },
   },
   fontFolder: {
     hint: 'You can create a fonts folder in the application directory to add custom fonts. Windows users should create it in the program running directory, macOS users in ~/Documents/ArkhamCardMaker. After placing font files in the folder, click the refresh button to update the font list.',
+    current: 'Current Fonts Directory',
+    workspace: 'Workspace',
   },
   actions: {
     addLanguage: 'Add Language',
