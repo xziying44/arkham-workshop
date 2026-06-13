@@ -4,6 +4,7 @@ import { Layout, Menu, Button, Flex, Typography } from 'antd'
 import {
   ArrowLeftOutlined,
   EditOutlined,
+  AppstoreOutlined,
   InfoCircleOutlined,
   MoonOutlined,
   SettingOutlined,
@@ -13,6 +14,7 @@ import {
 import { useTranslation } from 'react-i18next'
 import WorkspaceMain from './WorkspaceMain'
 import { DeckBuilderPage } from '../deck-builder'
+import { PackageEditorPage } from '../package-editor'
 import { SettingsPage as Settings } from '../settings'
 import About from './About'
 
@@ -25,7 +27,7 @@ interface Props {
   onNavigateToHome: () => void
 }
 
-type AreaKey = 'main' | 'deck' | 'settings' | 'about'
+type AreaKey = 'main' | 'deck' | 'package' | 'settings' | 'about'
 
 export default function WorkspacePage(props: Props) {
   const { t } = useTranslation()
@@ -64,6 +66,11 @@ export default function WorkspacePage(props: Props) {
             items={[
               { key: 'main', icon: <EditOutlined />, label: t('workspace.sidebar.navItems.workspace') },
               { key: 'deck', icon: <TableOutlined />, label: t('workspace.sidebar.navItems.deckBuilder') },
+              {
+                key: 'package',
+                icon: <AppstoreOutlined />,
+                label: t('workspace.sidebar.navItems.contentPackage'),
+              },
               { key: 'settings', icon: <SettingOutlined />, label: t('workspace.sidebar.navItems.settings') },
               { key: 'about', icon: <InfoCircleOutlined />, label: t('workspace.sidebar.navItems.about') },
             ]}
@@ -80,6 +87,7 @@ export default function WorkspacePage(props: Props) {
       <Layout.Content style={{ height: '100%', overflow: 'hidden' }}>
         {area === 'main' && <WorkspaceMain />}
         {area === 'deck' && <DeckBuilderPage />}
+        {area === 'package' && <PackageEditorPage />}
         {area === 'settings' && <Settings />}
         {area === 'about' && <About />}
       </Layout.Content>

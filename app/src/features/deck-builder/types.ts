@@ -56,7 +56,16 @@ export function parseDeckData(content: string, path: string): DeckFile {
 
 /** 序列化为 .deck 文件内容（剔除 path 字段） */
 export function serializeDeck(deck: DeckFile): string {
-  const { path: _path, ...data } = deck
+  const data: DeckData = {
+    name: deck.name,
+    width: deck.width,
+    height: deck.height,
+    frontCards: deck.frontCards,
+    backCards: deck.backCards,
+    isSharedBack: deck.isSharedBack,
+    sharedBackCard: deck.sharedBackCard,
+    ttsInfo: deck.ttsInfo,
+  }
   return JSON.stringify(data, null, 2)
 }
 
