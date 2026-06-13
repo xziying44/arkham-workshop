@@ -19,9 +19,16 @@ interface Props {
 
 export default function FieldControl({ field, value, onChange }: Props) {
   const { t } = useTranslation()
-  const cardLanguage = useWorkspaceStore((s) => s.cardData?.language as string | undefined)
-  const subclasses = useWorkspaceStore((s) => (s.cardData?.subclass as string[] | undefined) ?? [])
-  const updateCard = useWorkspaceStore((s) => s.updateCard)
+  const cardData = useWorkspaceStore((s) => s.cardData)
+  const side = useWorkspaceStore((s) => s.currentSide)
+  const updateSideField = useWorkspaceStore((s) => s.updateSideField)
+  // 双面卡背面时从 back 字段读取（写入由 updateSideField 统一按面区分）
+  const sideData =
+    cardData?.version === '2.0' && side === 'back'
+      ? ((cardData.back as Record<string, unknown> | undefined) ?? undefined)
+      : cardData ?? undefined
+  const cardLanguage = sideData?.language as string | undefined
+  const subclasses = (sideData?.subclass as string[] | undefined) ?? []
 
   switch (field.type) {
     case 'text':
@@ -116,7 +123,7 @@ export default function FieldControl({ field, value, onChange }: Props) {
           value={(value as string) ?? ''}
           subclasses={subclasses}
           onChange={onChange}
-          onSubclassesChange={(v) => updateCard({ subclass: v })}
+          onSubclassesChange={(v) => updateSideField('subclass', v)}
         />
       )
     case 'slot-selector':

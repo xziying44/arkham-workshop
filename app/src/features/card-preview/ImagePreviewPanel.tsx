@@ -1,14 +1,16 @@
 // 图像预览面板（渲染逻辑在 usePreview）
-import { useState } from 'react'
 import { Alert, Empty, Flex, Segmented, Spin } from 'antd'
 import { useTranslation } from 'react-i18next'
+import { useWorkspaceStore, type CardSide } from '../../shared/store/workspace'
 import PanelHeader from '../../shared/ui/PanelHeader'
 import { usePreview } from './usePreview'
 
 export default function ImagePreviewPanel() {
   const { t } = useTranslation()
   const { cardData, previewImage, previewBackImage, previewError, loading } = usePreview()
-  const [side, setSide] = useState<'front' | 'back'>('front')
+  // 预览面与编辑面共用 store 状态，双向联动（对等旧 update-preview-side 交互）
+  const side = useWorkspaceStore((s) => s.currentSide)
+  const setSide = useWorkspaceStore((s) => s.setSide)
 
   if (!cardData) {
     return (
@@ -29,10 +31,10 @@ export default function ImagePreviewPanel() {
             <Segmented
               size="small"
               value={side}
-              onChange={(v) => setSide(v as 'front' | 'back')}
+              onChange={(v) => setSide(v as CardSide)}
               options={[
-                { value: 'front', label: t('cardEditor.front', '正面') },
-                { value: 'back', label: t('cardEditor.back', '背面') },
+                { value: 'front', label: t('cardEditor.panel.frontSide', '正面') },
+                { value: 'back', label: t('cardEditor.panel.backSide', '反面') },
               ]}
             />
           )

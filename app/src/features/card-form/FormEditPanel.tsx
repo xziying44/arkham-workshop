@@ -1,22 +1,28 @@
-// 表单编辑面板：cardTypeConfigs 驱动动态表单（控件映射见 FieldControl）
+// 表单编辑面板：cardTypeConfigs 驱动动态表单（控件映射见 FieldControl），双面卡支持正背切换
 import { useCallback } from 'react'
-import { Button, Empty, Flex, Form, Select, Typography, App as AntApp } from 'antd'
+import { Button, Empty, Flex, Form, Radio, Select, Typography, App as AntApp } from 'antd'
 import { SaveOutlined } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import { cardTypeConfigs, cardTypeOptions } from '../../config/cardTypeConfigs'
 import { saveFileContent } from '../../shared/api/workspace'
-import { useWorkspaceStore } from '../../shared/store/workspace'
+import { useWorkspaceStore, type CardData, type CardSide } from '../../shared/store/workspace'
 import PanelHeader from '../../shared/ui/PanelHeader'
+import ConvertToV2Button from './ConvertToV2Button'
 import FieldControl, { isFieldVisible } from './FieldControl'
 import CardTagsEditor from './controls/CardTagsEditor'
+
+/** back 缺失时的稳定空对象（避免每次渲染生成新引用） */
+const EMPTY_SIDE: CardData = {}
 
 export default function FormEditPanel() {
   const { t } = useTranslation()
   const { message } = AntApp.useApp()
   const currentPath = useWorkspaceStore((s) => s.currentPath)
   const cardData = useWorkspaceStore((s) => s.cardData)
+  const side = useWorkspaceStore((s) => s.currentSide)
   const dirty = useWorkspaceStore((s) => s.dirty)
-  const updateCard = useWorkspaceStore((s) => s.updateCard)
+  const setSide = useWorkspaceStore((s) => s.setSide)
+  const updateSideField = useWorkspaceStore((s) => s.updateSideField)
   const markSaved = useWorkspaceStore((s) => s.markSaved)
 
   const save = useCallback(async () => {
@@ -38,7 +44,10 @@ export default function FormEditPanel() {
     )
   }
 
-  const cardType = String(cardData.type ?? '')
+  const isDoubleSided = cardData.version === '2.0'
+  const sideData =
+    isDoubleSided && side === 'back' ? ((cardData.back as CardData) ?? EMPTY_SIDE) : cardData
+  const cardType = String(sideData.type ?? '')
   const config = cardTypeConfigs[cardType]
 
   return (
@@ -51,30 +60,46 @@ export default function FormEditPanel() {
           </Typography.Text>
         }
         extra={
-          <Button
-            type="primary"
-            size="small"
-            icon={<SaveOutlined />}
-            disabled={!dirty}
-            onClick={save}
-          >
-            {t('common.save', '保存')}
-          </Button>
+          <Flex gap={8}>
+            <ConvertToV2Button />
+            <Button
+              type="primary"
+              size="small"
+              icon={<SaveOutlined />}
+              disabled={!dirty}
+              onClick={save}
+            >
+              {t('common.save', '保存')}
+            </Button>
+          </Flex>
         }
       />
       <div style={{ flex: 1, overflow: 'auto', padding: 16 }}>
+        {isDoubleSided && (
+          <Flex justify="center" style={{ marginBottom: 12 }}>
+            <Radio.Group
+              value={side}
+              buttonStyle="solid"
+              size="small"
+              onChange={(e) => setSide(e.target.value as CardSide)}
+            >
+              <Radio.Button value="front">{t('cardEditor.panel.frontSide', '正面')}</Radio.Button>
+              <Radio.Button value="back">{t('cardEditor.panel.backSide', '反面')}</Radio.Button>
+            </Radio.Group>
+          </Flex>
+        )}
         <Form layout="vertical" size="small">
           <Form.Item label={t('cardEditor.cardType', '卡牌类型')}>
             <Select
               value={cardType}
               options={cardTypeOptions}
-              onChange={(v) => updateCard({ type: v })}
+              onChange={(v) => updateSideField('type', v)}
               showSearch
             />
           </Form.Item>
           {config ? (
             config.fields
-              .filter((f) => isFieldVisible(f, cardData))
+              .filter((f) => isFieldVisible(f, sideData))
               .map((f) => (
                 <Form.Item
                   key={f.key}
@@ -84,8 +109,8 @@ export default function FormEditPanel() {
                 >
                   <FieldControl
                     field={f}
-                    value={cardData[f.key]}
-                    onChange={(v) => updateCard({ [f.key]: v })}
+                    value={sideData[f.key]}
+                    onChange={(v) => updateSideField(f.key, v)}
                   />
                 </Form.Item>
               ))
@@ -93,8 +118,15 @@ export default function FormEditPanel() {
             <Empty description={`未知卡型: ${cardType}`} />
           )}
         </Form>
-        {/* 共享区：卡牌标签（对等旧 FormEditPanel 共享组件区） */}
-        {config && <CardTagsEditor data={cardData} onChange={(tags) => updateCard(tags)} />}
+        {/* 共享区：卡牌标签，按当前面读写（对等旧 FormEditPanel 共享组件区） */}
+        {config && (
+          <CardTagsEditor
+            data={sideData}
+            onChange={(tags) =>
+              Object.entries(tags).forEach(([k, v]) => updateSideField(k, v))
+            }
+          />
+        )}
       </div>
     </Flex>
   )

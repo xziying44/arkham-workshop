@@ -11,9 +11,15 @@ export default function LayoutModalButton() {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const cardData = useWorkspaceStore((s) => s.cardData)
-  const updateCard = useWorkspaceStore((s) => s.updateCard)
+  const side = useWorkspaceStore((s) => s.currentSide)
+  const updateSideField = useWorkspaceStore((s) => s.updateSideField)
+  // 双面卡背面时读写 back 字段（写入由 updateSideField 统一按面区分）
+  const sideData =
+    cardData?.version === '2.0' && side === 'back'
+      ? ((cardData.back as Record<string, unknown> | undefined) ?? undefined)
+      : cardData ?? undefined
 
-  const imageSrc = cardData?.picture_base64 as string | undefined
+  const imageSrc = sideData?.picture_base64 as string | undefined
   if (!imageSrc) return null
 
   return (
@@ -31,9 +37,9 @@ export default function LayoutModalButton() {
       >
         <IllustrationLayoutEditor
           imageSrc={imageSrc}
-          layout={cardData?.picture_layout as Partial<PictureLayout> | undefined}
-          cardType={cardData?.type as string | undefined}
-          onChange={(layout) => updateCard({ picture_layout: layout })}
+          layout={sideData?.picture_layout as Partial<PictureLayout> | undefined}
+          cardType={sideData?.type as string | undefined}
+          onChange={(layout) => updateSideField('picture_layout', layout)}
         />
       </Modal>
     </>
