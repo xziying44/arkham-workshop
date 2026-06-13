@@ -12,7 +12,7 @@ import {
 } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import WorkspaceMain from './WorkspaceMain'
-import DeckBuilderStub from './DeckBuilderStub'
+import { DeckBuilderPage } from '../deck-builder'
 import { SettingsPage as Settings } from '../settings'
 import About from './About'
 
@@ -79,7 +79,7 @@ export default function WorkspacePage(props: Props) {
       </Layout.Sider>
       <Layout.Content style={{ height: '100%', overflow: 'hidden' }}>
         {area === 'main' && <WorkspaceMain />}
-        {area === 'deck' && <DeckBuilderStub />}
+        {area === 'deck' && <DeckBuilderPage />}
         {area === 'settings' && <Settings />}
         {area === 'about' && <About />}
       </Layout.Content>
