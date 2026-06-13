@@ -49,11 +49,14 @@ pub fn set_config(
     state: State<'_, AppState>,
     config: serde_json::Value,
 ) -> Result<(), String> {
-    let inner = state.inner.lock().unwrap();
-    match &inner.workspace {
+    let mut inner = state.inner.lock().unwrap();
+    let result = match &inner.workspace {
         Some(ws) => {
             arkham_core::config::save_workspace(ws.root(), &config).map_err(|e| e.to_string())
         }
         None => arkham_core::config::save_global(&config).map_err(|e| e.to_string()),
-    }
+    };
+    // 配置变更立即同步到渲染管线（遭遇组目录改动无需重开工作区）
+    crate::state::sync_pipeline_config(&mut inner);
+    result
 }

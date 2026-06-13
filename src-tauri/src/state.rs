@@ -31,6 +31,21 @@ impl AppState {
     }
 }
 
+/// 工作区配置 → 渲染管线同步（遭遇组目录）。
+/// 未打开工作区、未配置或值为空时清空（管线回退为不渲染自定义遭遇组图标）。
+pub fn sync_pipeline_config(inner: &mut Inner) {
+    let dir = inner.workspace.as_ref().and_then(|ws| {
+        let config = arkham_core::config::load_workspace(ws.root()).ok()?;
+        let d = config.get("encounter_groups_dir")?.as_str()?;
+        if d.is_empty() {
+            return None;
+        }
+        // Path::join 语义：绝对路径直接使用，相对路径拼到工作区根下
+        Some(ws.root().join(d))
+    });
+    inner.pipeline.encounter_groups_dir = dir;
+}
+
 /// 解析资产目录：打包后用资源目录，开发模式回退仓库 assets/
 pub fn resolve_assets_dir(handle: &tauri::AppHandle) -> PathBuf {
     use tauri::Manager;

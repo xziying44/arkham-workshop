@@ -33,7 +33,10 @@ pub fn open_workspace(
             .unwrap_or_else(|| directory.clone()),
     };
     arkham_core::recent::add(&info.directory).map_err(|e| e.to_string())?;
-    state.inner.lock().unwrap().workspace = Some(workspace);
+    let mut inner = state.inner.lock().unwrap();
+    inner.workspace = Some(workspace);
+    // 工作区配置接线到渲染管线（遭遇组目录）
+    crate::state::sync_pipeline_config(&mut inner);
     Ok(info)
 }
 
