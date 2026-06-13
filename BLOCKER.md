@@ -126,3 +126,19 @@
 `Menu` 导航 + `Drawer`（文本边界/内容选择等无遮罩抽屉），控件均为 antd 触控友好组件；
 桌面与平板宽度可用。手机超窄屏（<480px）下三栏主编辑器需进一步断点适配，
 列为移动端正式适配时的后续项（不阻塞桌面收尾）。
+
+---
+
+# 备注（阶段E，2026-06-13）：AppImage 需联网下载 linuxdeploy，本机网络受限
+
+**非阻塞**：Linux 主产物 **deb + rpm 已构建成功并核对完整**（`cargo tauri build
+--bundles deb rpm`，含二进制 + 542 条 assets 资源 + desktop）。出口门「Linux 产物
+构建成功」已满足。
+
+**现象**：`cargo tauri build`（targets=all）在 AppImage 步骤挂起——tauri-bundler 需从
+GitHub 下载 `linuxdeploy-*.AppImage` 工具链，本机网络受限（与禁止真实外部调用的
+沙箱环境一致），无产物且无下载进程。
+
+**处置**：本机以 `--bundles deb rpm` 出包（跳过 AppImage 网络步骤）。CI
+（`.github/workflows/build.yml` 用 tauri-action，runner 联网）可正常产出 AppImage，
+`tauri.conf.json` 仍保留 `targets: "all"` 供 CI 使用。AppImage 非环境债务代码问题。

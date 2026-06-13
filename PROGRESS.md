@@ -132,6 +132,49 @@
 - 下一阶段：E 打包（cargo tauri build Linux 产物 + Win/macOS CI 配置 +
   移动端配置，环境缺 SDK 记 BLOCKER.md 不阻塞）。
 
+### 阶段 E 完成（2026-06-13）：打包
+
+- 任务提交序列（每任务独立 commit）：
+  1. (桌面打包) 安装 tauri-cli 2.11.2（用户确认），`cargo tauri build
+     --bundles deb rpm` **exit 0**，产出 deb（274MB）+ rpm。
+  2. (CI + 移动端) `.github/workflows/build.yml`：Linux/Win/macOS(arm64+x64)
+     矩阵 + tauri-action 出包 + artifact 上传；移动端缺 SDK 记 BLOCKER（不阻塞）。
+- **产物完整性核对（无显示器路径）**：
+  - release 二进制 `ldd` **0 缺失**，libfreetype/libharfbuzz/libpng/libbrotli
+    均解析到 `vendor/pillow-libs`（vendor RPATH 对 app 二进制亦生效）；
+  - deb 内含 `usr/bin/arkham-workshop-app` + `usr/lib/.../assets/`（542 条，
+    含 fonts/templates/cardback/images 与 language_config.json）+ desktop 文件；
+  - deb 元信息 Depends: libwebkit2gtk-4.1-0, libgtk-3-0。
+- **环境约束（非代码问题，记 BLOCKER.md）**：
+  - AppImage 需联网下载 linuxdeploy 工具链，本机网络受限 → 本机用
+    `--bundles deb rpm` 跳过；CI runner 联网可出 AppImage（targets 仍为 "all"）。
+  - Android/iOS 缺 SDK/NDK/JDK 与 macOS/Xcode → 无法 init/build，
+    解除条件与响应式复查结论见 BLOCKER.md。
+- **出口门全绿**：Linux 产物（deb/rpm）构建成功（exit 0）+ 完整性核对通过。
+
+## 全阶段收尾总结（A–E，2026-06-13）
+
+Tauri 2 + Rust + React 重构旧 Python 制卡工具，五阶段全部达标：
+
+| 阶段 | 内容 | 出口门结果 |
+|---|---|---|
+| 一/二 | Rust 渲染引擎对等 | 154/154 逐卡 SSIM ≥ 0.98 + verify_all 逐像素全等 |
+| 三 | UI 重构（features 切片 + 阿卡姆主题 + ≤300 行） | 骨架/主题/三栏 hooks 化完成 |
+| A | 编辑器深度功能（插画/富文本/复杂控件/双面/边界） | cargo test + build + 154/154 |
+| B | 导出链（出血/PDF 矢量/PNP/牌组导出） | check_bleed 15/15 SSIM=1.0 + 154/154 |
+| C | 牌库与内容包（DeckBuilder/.pack/编号方案） | 编号对等 + .pack/.deck 兼容 + 154/154 |
+| D | 外部集成（TTS 脚本/物品、ArkhamDB 导入、图床 mock、多语言页） | TTS 逐字相等 + ArkhamDB 对等 + 154/154 |
+| E | 打包（Linux deb/rpm + CI + 移动端 BLOCKER） | deb/rpm exit 0 + 完整性核对 |
+
+- **对等纪律**：所有移植以旧实现为行为基准，关键路径逐字节/逐像素对等
+  （渲染 154、TTS 10、ArkhamDB 10、TTS 物品 5、编号 5、出血 15）。
+- **外部服务全程未真实调用**：ArkhamDB 用本地静态库、图床用注入式 MockTransport、
+  LaMa/GitHub 仅接口预留。
+- **遗留环境债务（非代码）**：AppImage 联网下载工具链、Android/iOS SDK 缺失、
+  golden 生成环境字形微差——均记 BLOCKER.md，不影响桌面交付。
+- **用户验证锚点**：每任务独立中文 commit，每阶段「阶段X完成」标记 commit，
+  可逐阶段/逐任务回滚核对。
+
 ## 阶段三（UI 重构）进度
 
 - **骨架完成（2026-06-12）**：spec/plan 见 docs/superpowers/{specs,plans}/2026-06-12-phase2-*。
