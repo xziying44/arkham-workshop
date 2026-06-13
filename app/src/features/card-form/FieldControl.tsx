@@ -4,6 +4,8 @@ import { UploadOutlined } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import type { FormField } from '../../config/cardTypeConfigs'
 import { LayoutModalButton } from '../illustration-editor'
+import { RichTextEditor } from '../rich-text-editor'
+import { useWorkspaceStore } from '../../shared/store/workspace'
 
 interface Props {
   field: FormField
@@ -13,6 +15,7 @@ interface Props {
 
 export default function FieldControl({ field, value, onChange }: Props) {
   const { t } = useTranslation()
+  const cardLanguage = useWorkspaceStore((s) => s.cardData?.language as string | undefined)
 
   switch (field.type) {
     case 'text':
@@ -24,14 +27,20 @@ export default function FieldControl({ field, value, onChange }: Props) {
         />
       )
     case 'textarea':
-    // body-editor 的富文本工具栏列入后续任务，先以多行文本承载（标签语法可手写）
-    case 'body-editor':
       return (
         <Input.TextArea
           value={(value as string) ?? ''}
-          rows={field.rows ?? (field.type === 'body-editor' ? 8 : 4)}
-          style={field.type === 'body-editor' ? { fontFamily: 'var(--ak-font-mono)' } : undefined}
+          rows={field.rows ?? 4}
           onChange={(e) => onChange(e.target.value)}
+        />
+      )
+    case 'body-editor':
+      return (
+        <RichTextEditor
+          value={(value as string) ?? ''}
+          rows={field.rows ?? 10}
+          language={cardLanguage}
+          onChange={onChange}
         />
       )
     case 'number':
