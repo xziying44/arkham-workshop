@@ -47,6 +47,35 @@
   lint:size 通过；tools/check_parity.sh **154/154**（SSIM ≥ 0.98）。
 - 下一阶段：B 导出链（ExportHelper 移植 + verify_bleed.py 镜像出血门）。
 
+### 阶段 B 完成（2026-06-13）：导出链
+
+- 任务提交序列（每任务独立 commit，可逐个回滚）：
+  1. 05319a0 导出参数层（格式/规格/出血枚举、mm→px 计算、调查员小卡 41×63 入口）
+  2. 5bda813 镜像出血算法（np.pad reflect 对等的边缘反射扩展与居中裁剪）
+  3. aa5c188 标准出血编排（出血UI图名规则/投入图标条带/二次扩展，LaMa 仅接口）
+  4. b0e0da9 导出文字层重绘（DPI 缩放/出血偏移/特效与描边路径/内嵌图）
+  5. 28d8458 导出装配与图像调整（silence 底图、单卡/双面导出、饱和度亮度伽马）
+  6. 71ccfd2 导出验收链（CLI export + verify_bleed.py 旧栈基准 + check_bleed.sh）
+  7. af89d4c 单卡导出命令 + 前端导出设置弹窗（参数持久化，落盘 export/）
+  8. 18908b4 牌组图片导出命令（DeckBuilder 拼图，共享/独立背面）
+  9. 9554b47 PDF 矢量绘图器（lopdf + subsetter 字体子集嵌入，对等 PDFVectorDrawer
+     的 pdf_y 公式/旋转矩阵/描边网格/Helvetica 回退；**修复**：CFF/OTF 字体
+     旧栈 reportlab 注册失败回退 Helvetica 致中文缺字，Rust 用 CIDFontType0 正确嵌入）
+  10. 2084300 牌组 PDF 导出命令（silence 底图+矢量文字层，正面横图右旋/背面左旋，
+      共享背面每正面后重复，pdftoppm 栅格化目检两页正确）
+  11. a384495 PNP 导出核心（编号解析/文件名生成/单卡与打印纸 PDF 排版/切割辅助线）
+  12. 32b3956 PNP 导出命令（经典模式遭遇组独立编号展开/范围模式、单卡 PDF/
+      打印纸 PDF/独立图片三模式、"pnp-export-log" 实时日志事件）
+- **出口门全绿**：tools/check_bleed.sh **15/15 SSIM=1.0**（每卡型 1 张，
+  旧栈 venv 同参基准）；PDF/图片产物生成成功且尺寸断言通过（pdf 单测 4 +
+  pnp 单测 6 + deck_pdf_smoke 集成测试，MediaBox/页数/旋转交换断言）；
+  cargo test --workspace 全绿；pnpm build + lint:size 通过；
+  tools/check_parity.sh **154/154** 复跑通过。
+- 决策记录：牌组/PNP 导出的前端 UI 入口依赖 DeckBuilder/PackageEditor 页面
+  （阶段 C 替换 stub 时挂接），API 封装已就绪（shared/api/deck.ts）；
+  单卡导出 UI 已随任务 7 完成。
+- 下一阶段：C 牌库与内容包（DeckBuilder/.pack/编号方案，替换 DeckBuilderStub）。
+
 ## 阶段三（UI 重构）进度
 
 - **骨架完成（2026-06-12）**：spec/plan 见 docs/superpowers/{specs,plans}/2026-06-12-phase2-*。
