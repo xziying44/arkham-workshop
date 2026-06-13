@@ -1,0 +1,115 @@
+{
+  "source": {
+    "pack_code": "core",
+    "pack_name": "基础游戏",
+    "type_code": "investigator",
+    "type_name": "调查员",
+    "faction_code": "guardian",
+    "faction_name": "守卫者",
+    "position": 1,
+    "exceptional": false,
+    "myriad": false,
+    "code": "01001",
+    "name": "罗兰·班克斯",
+    "real_name": "Roland Banks",
+    "subname": "联邦调查员",
+    "text": "[reaction]在你击败一名敌人后：发现所在地点的一个线索。(每轮限制1次)\n[elder_sign]效果：你所在地点每个线索，+1。",
+    "real_text": "[reaction] After you defeat an enemy: Discover 1 clue at your location. (Limit once per round.)\n[elder_sign] effect: +1 for each clue on your location.",
+    "quantity": 1,
+    "skill_willpower": 3,
+    "skill_intellect": 3,
+    "skill_combat": 4,
+    "skill_agility": 2,
+    "health": 9,
+    "health_per_investigator": false,
+    "sanity": 5,
+    "deck_limit": 1,
+    "real_slot": "",
+    "traits": "特工. 侦探",
+    "real_traits": "Agency. Detective.",
+    "deck_requirements": {
+      "size": 30,
+      "card": {
+        "01006": {
+          "01006": "01006",
+          "98005": "98005",
+          "90030": "90030"
+        },
+        "01007": {
+          "01007": "01007",
+          "98006": "98006",
+          "90031": "90031"
+        }
+      },
+      "random": [
+        {
+          "target": "subtype",
+          "value": "basicweakness"
+        }
+      ]
+    },
+    "deck_options": [
+      {
+        "faction": [
+          "guardian",
+          "neutral"
+        ],
+        "level": {
+          "min": 0,
+          "max": 5
+        }
+      },
+      {
+        "faction": [
+          "seeker"
+        ],
+        "level": {
+          "min": 0,
+          "max": 2
+        }
+      }
+    ],
+    "flavor": "所有的书在我眼中跟儿歌无异。它们过去可能有用，但现在，需要一种全新的解释了。",
+    "illustrator": "Magali Villeneuve",
+    "is_unique": true,
+    "permanent": false,
+    "double_sided": true,
+    "back_text": "<b>卡牌张数</b>：30。\n<b>牌组构建选项</b>：守卫者([guardian])等级0-5，探求者([seeker])等级0-2，中立卡牌等级0-5。\n<b>牌组构建需求</b>(不计入卡牌张数)：罗兰的.38特制手枪、掩盖罪证、1张随机基础弱点。",
+    "back_flavor": "罗兰总能在规则和命令中找到一种安全感。作为联邦探员之一，他在遇上任何状况的时候总能找到应对的办法。但对于近来他碰到的事件来说，他的联邦探员手册完全没帮上忙，尤其是在面对那些奇怪生物、时空之门、魔法咒文之时。如果不是亲眼所见，他永远不会相信这些奇闻……他确信，自己的上司只会把这些事情当做是都市怪谈。这次，他要完全靠自己来行动了。",
+    "octgn_id": "25f013a5-4ca2-4a34-9d03-e11e8ed93aaf:87041f6f-a325-4b5f-92b6-2df4d01790b1",
+    "url": "https://zh.arkhamdb.com/card/01001",
+    "imagesrc": "/bundles/cards/01001.png",
+    "backimagesrc": "/bundles/cards/01001b.png",
+    "duplicated_by": [
+      "01501"
+    ],
+    "alternated_by": [
+      "01501",
+      "90024"
+    ]
+  },
+  "side": "front",
+  "expected": {
+    "name": "🏅罗兰·班克斯",
+    "subtitle": "联邦调查员",
+    "class": "守护者",
+    "attribute": [
+      3,
+      3,
+      4,
+      2
+    ],
+    "health": 9,
+    "horror": 5,
+    "traits": [
+      "特工",
+      "侦探"
+    ],
+    "body": "⭕在你击败一名敌人后：发现所在地点的一个线索。(每轮限制1次)\n⭐效果：你所在地点每个线索，+1。",
+    "flavor": "所有的书在我眼中跟儿歌无异。它们过去可能有用，但现在，需要一种全新的解释了。",
+    "type": "调查员",
+    "illustrator": "Magali Villeneuve",
+    "card_number": "1",
+    "encounter_group_number": ""
+  }
+}

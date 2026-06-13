@@ -3,6 +3,7 @@
 //! 与渲染引擎（arkham-render）解耦：本库不涉及渲染对等口径，按 Rust 习惯实现，
 //! 行为对等旧栈 server.py 的工作区语义（路径越界校验、.card 卡型识别等）。
 
+pub mod arkhamdb;
 pub mod config;
 pub mod encounter;
 pub mod file_tree;

@@ -1,0 +1,57 @@
+{
+  "source": {
+    "pack_code": "core",
+    "pack_name": "基础游戏",
+    "type_code": "skill",
+    "type_name": "技能",
+    "faction_code": "neutral",
+    "faction_name": "中立",
+    "position": 89,
+    "exceptional": false,
+    "myriad": false,
+    "code": "01089",
+    "name": "胆识",
+    "real_name": "Guts",
+    "text": "每次技能检定最多投入1张。\n如果这次检定成功，抽取1张卡牌。",
+    "real_text": "Max 1 committed per skill test.\nIf this test is successful, draw 1 card.",
+    "quantity": 2,
+    "skill_willpower": 2,
+    "xp": 0,
+    "health_per_investigator": false,
+    "deck_limit": 2,
+    "real_slot": "",
+    "traits": "天性",
+    "real_traits": "Innate.",
+    "flavor": "退后！我会搞定的。",
+    "illustrator": "Clark Huggins",
+    "is_unique": false,
+    "permanent": false,
+    "double_sided": false,
+    "octgn_id": "9e52cd71-986d-4cdf-9e53-13a6086fd341",
+    "url": "https://zh.arkhamdb.com/card/01089",
+    "imagesrc": "/bundles/cards/01089.png",
+    "duplicated_by": [
+      "01589"
+    ]
+  },
+  "side": "front",
+  "expected": {
+    "name": "胆识",
+    "class": "中立",
+    "level": 0,
+    "cost": -1,
+    "submit_icon": [
+      "意志",
+      "意志"
+    ],
+    "traits": [
+      "天性"
+    ],
+    "body": "每次技能检定最多投入1张。\n如果这次检定成功，抽取1张卡牌。",
+    "flavor": "退后！我会搞定的。",
+    "type": "技能卡",
+    "illustrator": "Clark Huggins",
+    "card_number": "89",
+    "encounter_group_number": ""
+  }
+}

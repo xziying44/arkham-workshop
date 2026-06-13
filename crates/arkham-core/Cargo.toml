@@ -8,6 +8,7 @@ description = "工作区管理：文件树扫描、文件 CRUD、配置与最近
 anyhow = { workspace = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = { workspace = true }
+fancy-regex = { workspace = true }
 dirs = "5"
 
 [dev-dependencies]

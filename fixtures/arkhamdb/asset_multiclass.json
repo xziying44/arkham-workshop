@@ -1,0 +1,65 @@
+{
+  "source": {
+    "pack_code": "tsn",
+    "pack_name": "隐密之名",
+    "type_code": "asset",
+    "type_name": "支援",
+    "faction_code": "seeker",
+    "faction_name": "探求者",
+    "faction2_code": "mystic",
+    "faction2_name": "潜修者",
+    "position": 116,
+    "exceptional": false,
+    "myriad": false,
+    "code": "05116",
+    "name": "秘密卷轴",
+    "real_name": "Scroll of Secrets",
+    "cost": 1,
+    "text": "使用(3秘密)。\n[action]消耗秘密卷轴并花费1秘密：查看遭遇牌堆或任意一位调查员牌堆底部的卡牌。然后，丢弃该卡牌、将其加入其所有者手牌，或将其放到该牌堆顶部或牌堆底部。",
+    "real_text": "Uses (3 secrets).\n[action] Exhaust Scroll of Secrets and spend 1 secret: Look at the bottom card of any investigator's deck or the encounter deck. Then, either discard that card, add it to its owner's hand, place it on the bottom of its deck, or place it on the top of its deck.",
+    "quantity": 2,
+    "skill_intellect": 1,
+    "xp": 0,
+    "health_per_investigator": false,
+    "deck_limit": 2,
+    "slot": "手部",
+    "real_slot": "Hand",
+    "traits": "道具. 书籍",
+    "real_traits": "Item. Tome.",
+    "illustrator": "Matthew Cowdery",
+    "is_unique": false,
+    "permanent": false,
+    "double_sided": false,
+    "octgn_id": "a9990ab5-25b1-40aa-9436-e24bd889bfd7",
+    "url": "https://zh.arkhamdb.com/card/05116",
+    "imagesrc": "/bundles/cards/05116.png"
+  },
+  "side": "front",
+  "expected": {
+    "name": "秘密卷轴",
+    "class": "多职阶",
+    "subclass": [
+      "探求者",
+      "潜修者"
+    ],
+    "level": 0,
+    "cost": 1,
+    "submit_icon": [
+      "智力"
+    ],
+    "traits": [
+      "道具",
+      "书籍"
+    ],
+    "health": -1,
+    "horror": -1,
+    "slots": null,
+    "slots2": null,
+    "body": "使用(3秘密)。\n➡️消耗秘密卷轴并花费1秘密：查看遭遇牌堆或任意一位调查员牌堆底部的卡牌。然后，丢弃该卡牌、将其加入其所有者手牌，或将其放到该牌堆顶部或牌堆底部。",
+    "flavor": "",
+    "type": "支援卡",
+    "illustrator": "Matthew Cowdery",
+    "card_number": "116",
+    "encounter_group_number": ""
+  }
+}

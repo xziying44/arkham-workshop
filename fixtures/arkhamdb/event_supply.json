@@ -1,0 +1,54 @@
+{
+  "source": {
+    "pack_code": "core",
+    "pack_name": "基础游戏",
+    "type_code": "event",
+    "type_name": "事件",
+    "faction_code": "neutral",
+    "faction_name": "中立",
+    "position": 88,
+    "exceptional": false,
+    "myriad": false,
+    "code": "01088",
+    "name": "应急物品",
+    "real_name": "Emergency Cache",
+    "cost": 0,
+    "text": "获得3个资源。",
+    "real_text": "Gain 3 resources.",
+    "quantity": 4,
+    "xp": 0,
+    "health_per_investigator": false,
+    "deck_limit": 2,
+    "real_slot": "",
+    "traits": "供给",
+    "real_traits": "Supply.",
+    "flavor": "俗话说多多益善。",
+    "illustrator": "Vincent Dutrait",
+    "is_unique": false,
+    "permanent": false,
+    "double_sided": false,
+    "octgn_id": "f1b84ac0-8196-4ce7-bd6e-9209c20f4df5",
+    "url": "https://zh.arkhamdb.com/card/01088",
+    "imagesrc": "/bundles/cards/01088.png",
+    "duplicated_by": [
+      "01588"
+    ]
+  },
+  "side": "front",
+  "expected": {
+    "name": "应急物品",
+    "class": "中立",
+    "level": 0,
+    "cost": 0,
+    "submit_icon": [],
+    "traits": [
+      "供给"
+    ],
+    "body": "获得3个资源。",
+    "flavor": "俗话说多多益善。",
+    "type": "事件卡",
+    "illustrator": "Vincent Dutrait",
+    "card_number": "88",
+    "encounter_group_number": ""
+  }
+}

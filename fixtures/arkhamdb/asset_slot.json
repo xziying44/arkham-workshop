@@ -1,0 +1,67 @@
+{
+  "source": {
+    "pack_code": "core",
+    "pack_name": "基础游戏",
+    "type_code": "asset",
+    "type_name": "支援",
+    "faction_code": "seeker",
+    "faction_name": "探求者",
+    "position": 33,
+    "exceptional": false,
+    "myriad": false,
+    "code": "01033",
+    "name": "米兰·克里斯托弗博士",
+    "real_name": "Dr. Milan Christopher",
+    "subname": "昆虫学教授",
+    "cost": 4,
+    "text": "你获得+1[intellect]。\n[reaction]在你成功调查后：获得1个资源。",
+    "real_text": "You get +1 [intellect].\n[reaction] After you successfully investigate: Gain 1 resource.",
+    "quantity": 1,
+    "skill_intellect": 1,
+    "xp": 0,
+    "health": 1,
+    "health_per_investigator": false,
+    "sanity": 2,
+    "deck_limit": 2,
+    "slot": "盟友",
+    "real_slot": "Ally",
+    "traits": "盟友. 米斯卡塔尼克",
+    "real_traits": "Ally. Miskatonic.",
+    "flavor": "\"如果这破地方怪物没那么多该有多好！不过这样一来，就能得到新品种生物的标本了吧。\"",
+    "illustrator": "Anthony Devine",
+    "is_unique": true,
+    "permanent": false,
+    "double_sided": false,
+    "octgn_id": "a28e3e10-224f-4273-9847-bbac0daf2c9e",
+    "url": "https://zh.arkhamdb.com/card/01033",
+    "imagesrc": "/bundles/cards/01033.png",
+    "duplicated_by": [
+      "01533"
+    ]
+  },
+  "side": "front",
+  "expected": {
+    "name": "🏅米兰·克里斯托弗博士",
+    "subtitle": "昆虫学教授",
+    "class": "探求者",
+    "level": 0,
+    "cost": 4,
+    "submit_icon": [
+      "智力"
+    ],
+    "traits": [
+      "盟友",
+      "米斯卡塔尼克"
+    ],
+    "health": 1,
+    "horror": 2,
+    "slots": null,
+    "slots2": null,
+    "body": "你获得+1📚。\n⭕在你成功调查后：获得1个资源。",
+    "flavor": "\"如果这破地方怪物没那么多该有多好！不过这样一来，就能得到新品种生物的标本了吧。\"",
+    "type": "支援卡",
+    "illustrator": "Anthony Devine",
+    "card_number": "33",
+    "encounter_group_number": ""
+  }
+}

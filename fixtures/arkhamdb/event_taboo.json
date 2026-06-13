@@ -1,0 +1,71 @@
+{
+  "source": {
+    "pack_code": "core",
+    "pack_name": "基础游戏",
+    "type_code": "event",
+    "type_name": "事件",
+    "faction_code": "neutral",
+    "faction_name": "中立",
+    "position": 10,
+    "exceptional": false,
+    "myriad": false,
+    "code": "01010",
+    "name": "在逃中",
+    "real_name": "On the Lam",
+    "cost": 1,
+    "text": "\"倒霉蛋\"奥图尔牌组专用。\n快速。在你回合开始后打出。\n直到本轮结束，非[[精英]]敌人不能攻击你。",
+    "real_text": "\"Skids\" O'Toole deck only.\nFast. Play after your turn begins.\nUntil the end of the round, non-[[Elite]] enemies cannot attack you.",
+    "errata_date": {
+      "date": "2017-02-15 00:00:00.000000",
+      "timezone_type": 3,
+      "timezone": "UTC"
+    },
+    "quantity": 1,
+    "skill_intellect": 1,
+    "skill_agility": 1,
+    "skill_wild": 2,
+    "health_per_investigator": false,
+    "deck_limit": 1,
+    "real_slot": "",
+    "traits": "策略",
+    "real_traits": "Tactic.",
+    "restrictions": {
+      "investigator": {
+        "01003": "01003"
+      }
+    },
+    "flavor": "我可不会再进监狱了。",
+    "illustrator": "John Pacer",
+    "is_unique": false,
+    "permanent": false,
+    "double_sided": false,
+    "octgn_id": "c53196d8-e131-438a-ab64-d5d818819767",
+    "url": "https://zh.arkhamdb.com/card/01010",
+    "imagesrc": "/bundles/cards/01010.png",
+    "duplicated_by": [
+      "01510"
+    ]
+  },
+  "side": "front",
+  "expected": {
+    "name": "在逃中",
+    "class": "中立",
+    "level": -1,
+    "cost": 1,
+    "submit_icon": [
+      "智力",
+      "敏捷",
+      "狂野",
+      "狂野"
+    ],
+    "traits": [
+      "策略"
+    ],
+    "body": "\"倒霉蛋\"奥图尔牌组专用。\n快速。在你回合开始后打出。\n直到本轮结束，非{精英}敌人不能攻击你。",
+    "flavor": "我可不会再进监狱了。",
+    "type": "事件卡",
+    "illustrator": "John Pacer",
+    "card_number": "10",
+    "encounter_group_number": ""
+  }
+}

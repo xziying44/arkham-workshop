@@ -1,0 +1,76 @@
+{
+  "source": {
+    "pack_code": "core",
+    "pack_name": "基础游戏",
+    "type_code": "asset",
+    "type_name": "支援",
+    "faction_code": "neutral",
+    "faction_name": "中立",
+    "position": 6,
+    "exceptional": false,
+    "myriad": false,
+    "code": "01006",
+    "name": "罗兰的.38特制手枪",
+    "real_name": "Roland's .38 Special",
+    "cost": 3,
+    "text": "罗兰·班克斯牌组专用。\n使用(4子弹)。\n[action]花费1子弹：<b>攻击</b>。这次攻击期间你+1[combat](如果所在地点有至少1个线索，改为+3[combat])。这次攻击造成+1伤害。",
+    "real_text": "Roland Banks deck only.\nUses (4 ammo).\n[action] Spend 1 ammo: <b>Fight.</b> You get +1 [combat] for this attack (if there are 1 or more clues on your location, you get +3 [combat], instead). This attack deals +1 damage.",
+    "errata_date": {
+      "date": "2017-02-15 00:00:00.000000",
+      "timezone_type": 3,
+      "timezone": "UTC"
+    },
+    "quantity": 1,
+    "skill_combat": 1,
+    "skill_agility": 1,
+    "skill_wild": 1,
+    "health_per_investigator": false,
+    "deck_limit": 1,
+    "slot": "手部",
+    "real_slot": "Hand",
+    "traits": "道具. 武器. 枪械",
+    "real_traits": "Item. Weapon. Firearm.",
+    "restrictions": {
+      "investigator": {
+        "01001": "01001"
+      }
+    },
+    "illustrator": "Tiziano Baracchi",
+    "is_unique": true,
+    "permanent": false,
+    "double_sided": false,
+    "octgn_id": "4bb7b957-a180-4421-ad42-49704e11a3a5",
+    "url": "https://zh.arkhamdb.com/card/01006",
+    "imagesrc": "/bundles/cards/01006.png",
+    "duplicated_by": [
+      "01506"
+    ]
+  },
+  "side": "front",
+  "expected": {
+    "name": "🏅罗兰的.38特制手枪",
+    "class": "中立",
+    "level": -1,
+    "cost": 3,
+    "submit_icon": [
+      "战力",
+      "敏捷",
+      "狂野"
+    ],
+    "traits": [
+      "道具",
+      "武器",
+      "枪械"
+    ],
+    "health": -1,
+    "horror": -1,
+    "slots": null,
+    "slots2": null,
+    "body": "罗兰·班克斯牌组专用。\n使用(4子弹)。\n➡️花费1子弹：【攻击】。这次攻击期间你+1👊(如果所在地点有至少1个线索，改为+3👊)。这次攻击造成+1伤害。",
+    "flavor": "",
+    "type": "支援卡",
+    "illustrator": "Tiziano Baracchi",
+    "card_number": "6",
+    "encounter_group_number": ""
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "source": {
+    "code": "T0001",
+    "type_code": "asset",
+    "name": "测试卡",
+    "subname": "压力样例",
+    "faction_code": "mystic",
+    "xp": 3,
+    "cost": 2,
+    "slot": "Arcane",
+    "health": 2,
+    "sanity": 2,
+    "skill_willpower": 1,
+    "skill_wild": 1,
+    "traits": "法术. 仪式.",
+    "position": 77,
+    "illustrator": "Tester",
+    "text": "[action]花费1[willpower]：[[法术]]生效。[seal_a]\n<b>【强调】</b> 与 <i>斜体</i> 文本。\n- 列表项甲\n- 列表项乙",
+    "flavor": "<i>风味引文</i><cite>作者</cite>"
+  },
+  "side": "front",
+  "expected": {
+    "name": "测试卡",
+    "subtitle": "压力样例",
+    "class": "潜修者",
+    "level": 3,
+    "cost": 2,
+    "submit_icon": [
+      "意志",
+      "狂野"
+    ],
+    "traits": [
+      "法术",
+      "仪式"
+    ],
+    "health": 2,
+    "horror": 2,
+    "slots": "法术",
+    "slots2": null,
+    "body": "➡️花费1🧠：{法术}生效。<font name=\"arkham-icons\">1</font>\n【【强调】】 与 <i>斜体</i> 文本。\n<bul> 列表项甲\n<bul> 列表项乙",
+    "flavor": "<i>风味引文</i><br><i>-作者</i>",
+    "type": "支援卡",
+    "illustrator": "Tester",
+    "card_number": "77",
+    "encounter_group_number": ""
+  }
+}

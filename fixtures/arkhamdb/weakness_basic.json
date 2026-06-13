@@ -1,0 +1,55 @@
+{
+  "source": {
+    "pack_code": "core",
+    "pack_name": "基础游戏",
+    "type_code": "treachery",
+    "type_name": "诡计",
+    "subtype_code": "basicweakness",
+    "subtype_name": "基础弱点",
+    "faction_code": "neutral",
+    "faction_name": "中立",
+    "position": 96,
+    "exceptional": false,
+    "myriad": false,
+    "code": "01096",
+    "name": "失忆",
+    "real_name": "Amnesia",
+    "text": "<b>显现</b> - 选择一张手牌保留，将其余手牌丢弃。",
+    "real_text": "<b>Revelation</b> - Choose and discard all but 1 card from your hand.",
+    "quantity": 2,
+    "health_per_investigator": false,
+    "deck_limit": 2,
+    "real_slot": "",
+    "traits": "疯狂",
+    "real_traits": "Madness.",
+    "flavor": "等等……我是谁？我在哪儿？",
+    "illustrator": "Chris Peuler",
+    "is_unique": false,
+    "permanent": false,
+    "double_sided": false,
+    "octgn_id": "8398d095-9e12-45dd-8242-838ed636ba1d",
+    "url": "https://zh.arkhamdb.com/card/01096",
+    "imagesrc": "/bundles/cards/01096.png",
+    "duplicated_by": [
+      "01596"
+    ]
+  },
+  "side": "front",
+  "expected": {
+    "name": "失忆",
+    "class": "弱点",
+    "weakness_type": "基础弱点",
+    "level": -1,
+    "cost": -1,
+    "submit_icon": [],
+    "traits": [
+      "疯狂"
+    ],
+    "body": "【显现】 - 选择一张手牌保留，将其余手牌丢弃。",
+    "flavor": "等等……我是谁？我在哪儿？",
+    "type": "诡计卡",
+    "illustrator": "Chris Peuler",
+    "card_number": "96",
+    "encounter_group_number": ""
+  }
+}
