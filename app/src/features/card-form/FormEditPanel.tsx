@@ -9,6 +9,7 @@ import { useWorkspaceStore, type CardData, type CardSide } from '../../shared/st
 import PanelHeader from '../../shared/ui/PanelHeader'
 import ConvertToV2Button from './ConvertToV2Button'
 import FieldControl, { isFieldVisible } from './FieldControl'
+import TextBoundaryEditor, { type TextBoundary } from './TextBoundaryEditor'
 import CardTagsEditor from './controls/CardTagsEditor'
 
 /** back 缺失时的稳定空对象（避免每次渲染生成新引用） */
@@ -118,7 +119,13 @@ export default function FormEditPanel() {
             <Empty description={`未知卡型: ${cardType}`} />
           )}
         </Form>
-        {/* 共享区：卡牌标签，按当前面读写（对等旧 FormEditPanel 共享组件区） */}
+        {/* 共享区：文本边界 + 卡牌标签，按当前面读写（对等旧 FormEditPanel 共享组件区） */}
+        {config && (
+          <TextBoundaryEditor
+            value={sideData.text_boundary as Partial<TextBoundary> | undefined}
+            onChange={(v) => updateSideField('text_boundary', v)}
+          />
+        )}
         {config && (
           <CardTagsEditor
             data={sideData}
