@@ -49,15 +49,16 @@ export default function GroupedFieldTabs({ fields, sideData, onFieldChange }: Pr
     key: g.key,
     label: t(`cardEditor.groups.${g.key}`, g.key),
     children: (
-      <Form layout="vertical" size="small">
-        {g.fields.map(renderField)}
+      // 文本边界编辑器自带表单/抽屉，须置于本组 Form 之外，避免 <form> 嵌套
+      <>
+        <Form layout="vertical" size="small">{g.fields.map(renderField)}</Form>
         {g.key === 'text' && (
           <TextBoundaryEditor
             value={sideData.text_boundary as Partial<TextBoundary> | undefined}
             onChange={(v) => onFieldChange('text_boundary', v)}
           />
         )}
-      </Form>
+      </>
     ),
   }))
 
@@ -66,13 +67,14 @@ export default function GroupedFieldTabs({ fields, sideData, onFieldChange }: Pr
     key: 'info',
     label: t('cardEditor.groups.info', '卡牌信息'),
     children: (
-      <Form layout="vertical" size="small">
-        {visibleInfo.map(renderField)}
+      // CardTagsEditor 自带 Card+Form，须置于本组 Form 之外，避免 <form> 嵌套
+      <>
+        <Form layout="vertical" size="small">{visibleInfo.map(renderField)}</Form>
         <CardTagsEditor
           data={sideData}
           onChange={(tags) => Object.entries(tags).forEach(([k, v]) => onFieldChange(k, v))}
         />
-      </Form>
+      </>
     ),
   })
 
