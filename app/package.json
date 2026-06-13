@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "lint:size": "node scripts/check-file-size.mjs"
+    "lint:size": "node scripts/check-file-size.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
     "@ant-design/icons": "^6.2.5",
@@ -34,6 +35,7 @@
     "globals": "^17.6.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2",
-    "vite": "^8.0.12"
+    "vite": "^8.0.12",
+    "vitest": "^4.1.8"
   }
 }
