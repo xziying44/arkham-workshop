@@ -91,6 +91,8 @@ export default function PackageCards({ pkg, cards, onChange }: Props) {
           onChange={(keys) => setTargetKeys(keys as string[])}
           render={(item) => item.title}
           showSearch
+          // 分页渲染：工作区可达数千张卡，避免一次性渲染全部 DOM 项卡死
+          pagination={{ pageSize: 50 }}
           filterOption={(kw, item) =>
             item.title.toLowerCase().includes(kw.toLowerCase()) ||
             (item.description ?? '').toLowerCase().includes(kw.toLowerCase())

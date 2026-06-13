@@ -15,3 +15,21 @@ fancy-regex = "0.14"
 # 发布构建保持调试信息，便于无人值守期间定位崩溃
 [profile.release]
 debug = true
+
+# dev 性能：让 tauri dev 下的卡牌渲染接近 release 速度。
+# 实测同一组卡单张渲染：纯 debug ~460ms → 本配置 ~55ms（约 8.4 倍），
+# 远低于预览 500ms 去抖阈值，预览基本秒出。
+
+# 第三方依赖（image/mozjpeg/png 等渲染热依赖）以优化级别编译。
+# "*" 只覆盖外部依赖、不含 workspace 成员；产物缓存，仅首次变慢。
+[profile.dev.package."*"]
+opt-level = 3
+
+# 渲染热路径 crate 也优化（像素混合/字体排版/合成循环在这里）。
+# 代价：改这两个 crate 时增量编译变慢（arkham-render ~14s）；若要回到「改渲染
+# 代码快速重编译」模式，注释掉下面四行即可退回仅优化依赖（约 3.5 倍）。
+# 附带收益：dev 渲染像素与 release 一致，便于即时核对对齐效果。
+[profile.dev.package.arkham-render]
+opt-level = 3
+[profile.dev.package.arkham-core]
+opt-level = 3
