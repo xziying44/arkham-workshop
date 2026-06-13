@@ -25,7 +25,8 @@ export function usePreview() {
       setLoading(true)
       try {
         const r = await generateCard(cardData)
-        if (id === requestId.current) setPreview(r.image, r.back_image ?? null, null)
+        if (id === requestId.current)
+          setPreview(r.image, r.back_image ?? null, null, r.box_position)
       } catch (e) {
         if (id === requestId.current) setPreview(null, null, String(e))
       } finally {

@@ -10,8 +10,8 @@ pub struct GenerateCardResult {
     pub image: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub back_image: Option<String>,
-    /// 文本框定位（点击预览定位字段用）；首版为空，见阶段二 spec
-    pub box_position: Vec<Vec<i64>>,
+    /// 升级卡复选框坐标（last_render_list 派生，供预览定位与 TTS 升级表采集）
+    pub box_position: Vec<[i64; 2]>,
 }
 
 /// Card → PNG dataURL
@@ -48,7 +48,7 @@ pub fn generate_card(
         Ok(GenerateCardResult {
             image: encode_png(&front)?,
             back_image: back.as_ref().map(encode_png).transpose()?,
-            box_position: vec![],
+            box_position: front.get_upgrade_card_box_position(),
         })
     } else {
         let card = inner
@@ -58,7 +58,7 @@ pub fn generate_card(
         Ok(GenerateCardResult {
             image: encode_png(&card)?,
             back_image: None,
-            box_position: vec![],
+            box_position: card.get_upgrade_card_box_position(),
         })
     }
 }

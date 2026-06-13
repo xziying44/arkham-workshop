@@ -3,6 +3,7 @@ import { Alert, Empty, Flex, Segmented, Spin } from 'antd'
 import { useTranslation } from 'react-i18next'
 import { useWorkspaceStore, type CardSide } from '../../shared/store/workspace'
 import PanelHeader from '../../shared/ui/PanelHeader'
+import BoxPositionOverlay from './BoxPositionOverlay'
 import { usePreview } from './usePreview'
 
 export default function ImagePreviewPanel() {
@@ -45,21 +46,7 @@ export default function ImagePreviewPanel() {
       )}
       <Flex align="center" justify="center" style={{ flex: 1, overflow: 'hidden', padding: 12 }}>
         <Spin spinning={loading}>
-          {img ? (
-            <img
-              src={img}
-              alt="card preview"
-              style={{
-                maxWidth: '100%',
-                maxHeight: 'calc(100vh - 96px)',
-                objectFit: 'contain',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
-                borderRadius: 6,
-              }}
-            />
-          ) : (
-            !previewError && <Empty />
-          )}
+          {img ? <BoxPositionOverlay src={img} /> : !previewError && <Empty />}
         </Spin>
       </Flex>
     </Flex>

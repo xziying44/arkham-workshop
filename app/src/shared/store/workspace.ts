@@ -21,6 +21,8 @@ interface WorkspaceState {
   previewImage: string | null
   previewBackImage: string | null
   previewError: string | null
+  /** 升级卡复选框坐标（generate_card 返回的 box_position，卡图像素坐标） */
+  previewBoxPosition: number[][]
 
   setTree: (tree: FileNode | null) => void
   openCard: (path: string, data: CardData) => void
@@ -29,7 +31,12 @@ interface WorkspaceState {
   /** 按当前编辑面写单个字段（对等旧 CardSideEditor 的面区分写入与语言继承） */
   updateSideField: (key: string, value: unknown) => void
   markSaved: () => void
-  setPreview: (image: string | null, back: string | null, error: string | null) => void
+  setPreview: (
+    image: string | null,
+    back: string | null,
+    error: string | null,
+    boxPosition?: number[][],
+  ) => void
   closeCard: () => void
 }
 
@@ -42,6 +49,7 @@ export const useWorkspaceStore = create<WorkspaceState>((set) => ({
   previewImage: null,
   previewBackImage: null,
   previewError: null,
+  previewBoxPosition: [],
 
   setTree: (tree) => set({ tree }),
   openCard: (path, data) =>
@@ -53,6 +61,7 @@ export const useWorkspaceStore = create<WorkspaceState>((set) => ({
       previewImage: null,
       previewBackImage: null,
       previewError: null,
+      previewBoxPosition: [],
     }),
   updateCard: (patch) =>
     set((s) => ({
@@ -76,8 +85,13 @@ export const useWorkspaceStore = create<WorkspaceState>((set) => ({
       return { cardData: next, dirty: true }
     }),
   markSaved: () => set({ dirty: false }),
-  setPreview: (image, back, error) =>
-    set({ previewImage: image, previewBackImage: back, previewError: error }),
+  setPreview: (image, back, error, boxPosition) =>
+    set({
+      previewImage: image,
+      previewBackImage: back,
+      previewError: error,
+      previewBoxPosition: boxPosition ?? [],
+    }),
   closeCard: () =>
     set({
       currentPath: null,
@@ -86,5 +100,6 @@ export const useWorkspaceStore = create<WorkspaceState>((set) => ({
       previewImage: null,
       previewBackImage: null,
       previewError: null,
+      previewBoxPosition: [],
     }),
 }))
