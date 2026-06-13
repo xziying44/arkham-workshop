@@ -26,6 +26,7 @@ pub fn run() {
             commands::card::generate_card,
             commands::card::save_card,
             commands::export::export_card,
+            commands::deck::export_deck_image,
             commands::misc::select_directory,
             commands::misc::get_recent_projects,
             commands::misc::remove_recent_project,
