@@ -9,6 +9,7 @@ pub mod file_tree;
 pub mod numbering;
 pub mod package;
 pub mod recent;
+pub mod tts;
 pub mod workspace;
 
 pub use file_tree::FileNode;

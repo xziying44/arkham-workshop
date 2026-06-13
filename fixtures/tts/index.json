@@ -1,0 +1,12 @@
+[
+  "asset_basic",
+  "event_uses",
+  "investigator",
+  "location_double",
+  "act_threshold",
+  "agenda_threshold",
+  "scenario_reference",
+  "seal_asset",
+  "upgrade_sheet",
+  "legacy_passthrough"
+]

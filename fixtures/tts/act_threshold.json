@@ -1,0 +1,15 @@
+{
+  "card": {
+    "type": "场景卡",
+    "traits": [
+      "序幕"
+    ],
+    "threshold": "3<调查员>",
+    "tts_config": {
+      "version": "v2",
+      "script_id": "ABCD1234"
+    }
+  },
+  "expected_gmnotes": "{\n  \"id\": \"ABCD1234\",\n  \"type\": \"Act\",\n  \"traits\": \"序幕.\",\n  \"class\": \"Mythos\",\n  \"clueThresholdPerInvestigator\": 3\n}",
+  "expected_lua": ""
+}

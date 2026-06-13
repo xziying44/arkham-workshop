@@ -1,0 +1,12 @@
+{
+  "card": {
+    "type": "密谋卡",
+    "threshold": "8",
+    "tts_config": {
+      "version": "v2",
+      "script_id": "ABCD1234"
+    }
+  },
+  "expected_gmnotes": "{\n  \"id\": \"ABCD1234\",\n  \"type\": \"Agenda\",\n  \"class\": \"Mythos\",\n  \"doomThreshold\": 8\n}",
+  "expected_lua": ""
+}

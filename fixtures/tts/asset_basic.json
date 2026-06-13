@@ -1,0 +1,19 @@
+{
+  "card": {
+    "type": "支援卡",
+    "class": "守护者",
+    "traits": [
+      "盟友",
+      "武器"
+    ],
+    "cost": 3,
+    "level": 2,
+    "slot": "双手",
+    "tts_config": {
+      "version": "v2",
+      "script_id": "ABCD1234"
+    }
+  },
+  "expected_gmnotes": "{\n  \"id\": \"ABCD1234\",\n  \"type\": \"Asset\",\n  \"traits\": \"盟友. 武器.\",\n  \"class\": \"Guardian\",\n  \"level\": 2,\n  \"cost\": 3,\n  \"slot\": \"双手\"\n}",
+  "expected_lua": ""
+}

@@ -1,0 +1,14 @@
+{
+  "card": {
+    "type": "冒险参考卡",
+    "scenario_type": 0,
+    "skull": "-2 伤害",
+    "cultist": "抽一张遭遇卡",
+    "tts_config": {
+      "version": "v2",
+      "script_id": "ABCD1234"
+    }
+  },
+  "expected_gmnotes": "{\n  \"id\": \"ABCD1234\",\n  \"type\": \"ScenarioReference\",\n  \"class\": \"Mythos\"\n}",
+  "expected_lua": ""
+}

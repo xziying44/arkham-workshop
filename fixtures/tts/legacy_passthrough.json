@@ -1,0 +1,14 @@
+{
+  "card": {
+    "type": "支援卡",
+    "tts_config": {
+      "version": "v1"
+    },
+    "tts_script": {
+      "GMNotes": "{\"id\":\"OLD\"}",
+      "LuaScript": "-- old"
+    }
+  },
+  "expected_gmnotes": "{\"id\":\"OLD\"}",
+  "expected_lua": "-- old"
+}

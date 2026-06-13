@@ -1,0 +1,23 @@
+{
+  "card": {
+    "type": "事件卡",
+    "class": "潜修者",
+    "traits": [
+      "法术"
+    ],
+    "cost": 1,
+    "tts_config": {
+      "version": "v2",
+      "script_id": "ABCD1234",
+      "entryTokens": [
+        {
+          "type": "Resource",
+          "token": "resource",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "expected_gmnotes": "{\n  \"id\": \"ABCD1234\",\n  \"type\": \"Event\",\n  \"traits\": \"法术.\",\n  \"class\": \"Mystic\",\n  \"cost\": 1,\n  \"uses\": [\n    {\n      \"type\": \"Resource\",\n      \"token\": \"resource\",\n      \"count\": 2\n    }\n  ]\n}",
+  "expected_lua": ""
+}

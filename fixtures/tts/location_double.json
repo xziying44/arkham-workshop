@@ -1,0 +1,29 @@
+{
+  "card": {
+    "type": "地点卡",
+    "traits": [
+      "地窖"
+    ],
+    "location_icon": "绿菱",
+    "location_link": [
+      "红十",
+      "蓝三角"
+    ],
+    "victory": 1,
+    "clues": "2<调查员>",
+    "location_type": "已揭示",
+    "back": {
+      "type": "地点卡",
+      "location_icon": "紫月",
+      "location_link": [
+        "绿菱"
+      ]
+    },
+    "tts_config": {
+      "version": "v2",
+      "script_id": "ABCD1234"
+    }
+  },
+  "expected_gmnotes": "{\n  \"id\": \"ABCD1234\",\n  \"type\": \"Location\",\n  \"traits\": \"地窖.\",\n  \"locationFront\": {\n    \"icons\": \"diamond\",\n    \"connections\": \"plus|triangle\",\n    \"victory\": 1,\n    \"uses\": [\n      {\n        \"type\": \"Clue\",\n        \"token\": \"clue\",\n        \"countPerInvestigator\": 2\n      }\n    ]\n  },\n  \"locationBack\": {\n    \"icons\": \"crescent\",\n    \"connections\": \"diamond\"\n  }\n}",
+  "expected_lua": ""
+}
