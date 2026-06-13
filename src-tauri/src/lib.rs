@@ -31,6 +31,7 @@ pub fn run() {
             commands::pnp::export_pnp,
             commands::package::generate_card_numbering_plan,
             commands::package::apply_card_numbering,
+            commands::tts::generate_tts_scripts,
             commands::misc::select_directory,
             commands::misc::get_recent_projects,
             commands::misc::remove_recent_project,
