@@ -4,6 +4,7 @@
 pub mod bleed;
 pub mod params;
 pub mod standard;
+pub mod text_layer;
 
 pub use params::{
     calculate_pixel_dimensions, physical_to_pixel, BleedMode, BleedModel, ExportBleed,

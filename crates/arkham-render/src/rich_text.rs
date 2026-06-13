@@ -225,7 +225,7 @@ pub fn normalize_color(color: &ColorSpec) -> Vec<u8> {
 }
 
 /// _normalize_color 的字符串入口（TextObject.color 渲染时走此路）
-fn normalize_color_str(s: &str) -> Vec<u8> {
+pub(crate) fn normalize_color_str(s: &str) -> Vec<u8> {
     getrgb(s).unwrap_or_else(|| vec![0, 0, 0])
 }
 
@@ -262,7 +262,7 @@ fn getink(color: &ColorSpec) -> [u8; 4] {
 }
 
 /// 3/4 分量颜色补足为 RGBA 墨色
-fn ink_from_vec(v: &[u8]) -> [u8; 4] {
+pub(crate) fn ink_from_vec(v: &[u8]) -> [u8; 4] {
     if v.len() >= 4 {
         [v[0], v[1], v[2], v[3]]
     } else {
@@ -479,12 +479,12 @@ fn merge_adjacent_flavor_tags(text: &str) -> String {
 // ============================================
 
 /// _sanitize_opacity 对等：限定 0-100
-fn sanitize_opacity(opacity: i64) -> i64 {
+pub(crate) fn sanitize_opacity(opacity: i64) -> i64 {
     opacity.clamp(0, 100)
 }
 
 /// _prepare_effects 对等：仅保留字典项并拷贝
-fn prepare_effects(effects: &Option<Vec<Value>>) -> Vec<Value> {
+pub(crate) fn prepare_effects(effects: &Option<Vec<Value>>) -> Vec<Value> {
     match effects {
         Some(list) => list.iter().filter(|v| v.is_object()).cloned().collect(),
         None => vec![],
@@ -492,7 +492,7 @@ fn prepare_effects(effects: &Option<Vec<Value>>) -> Vec<Value> {
 }
 
 /// _compose_effects 对等：基础特效归一化颜色 + 旧式描边转 stroke 特效插入头部
-fn compose_effects(
+pub(crate) fn compose_effects(
     base_effects: &[Value],
     border_width: i64,
     border_color: Option<&ColorSpec>,
@@ -578,7 +578,7 @@ fn draw_bitmap_on_pil(img: &mut PilImage, mask: &GrayImage, ink: [u8; 4], x: i64
 }
 
 /// ImageDraw.text 坐标拆分：int() 向零截断 + math.modf 小数部分
-fn split_coord(v: f64) -> (i64, f64) {
+pub(crate) fn split_coord(v: f64) -> (i64, f64) {
     (v as i64, v - v.trunc())
 }
 
@@ -1342,13 +1342,13 @@ impl<'a> RichTextRenderer<'a> {
         padding: i64,
         options: &DrawOptions,
         ignore_silence: bool,
-    ) -> Result<Vec<RenderItem>> {
+    ) -> Result<(Vec<RenderItem>, Vec<PilImage>)> {
         let text = self.preprocess_text(text);
 
         let best = self.find_best_fit_font_size(&text, polygon_vertices, padding, options, 8)?;
         let Some((mut vbox, images)) = best else {
             // 文本内容过多，最小字号也无法容纳：旧实现仅打印并返回
-            return Ok(vec![]);
+            return Ok((vec![], vec![]));
         };
 
         let mut render_list = vbox.get_render_list();
@@ -1457,7 +1457,8 @@ impl<'a> RichTextRenderer<'a> {
             }
         }
 
-        Ok(render_list)
+        // 内嵌图片随渲染列表返回（导出文字层重绘需按 image_ref 取图）
+        Ok((render_list, images))
     }
 
     /// _draw_border_text 对等：快速路径的旧式 8 方向描边

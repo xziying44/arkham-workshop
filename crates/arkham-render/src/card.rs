@@ -52,6 +52,8 @@ pub struct Card {
     pub subclass_num: i64,
     /// 最近一次渲染项（前端交互/文字层元数据用）
     pub last_render_list: Vec<CardRenderItem>,
+    /// 渲染列表中 ImageObject.image_ref 指向的内嵌图片表（导出文字层用）
+    pub last_render_images: Vec<crate::resources::PilImage>,
 }
 
 /// last_render_list 条目：块文本（draw_text）或单行文本（draw_*_text）
@@ -78,6 +80,7 @@ impl Card {
             slots_index: 0,
             subclass_num: 0,
             last_render_list: Vec::new(),
+            last_render_images: Vec::new(),
         }
     }
 
@@ -101,6 +104,7 @@ impl Card {
             slots_index: 0,
             subclass_num: 0,
             last_render_list: Vec::new(),
+            last_render_images: Vec::new(),
         }
     }
 
@@ -474,7 +478,15 @@ impl Card {
         };
         let mut renderer =
             RichTextRenderer::new(font_manager, image_manager, &mut self.image, &lang);
-        let items = renderer.draw_complex_text(&text, &vertices, padding, &options, false)?;
+        let (mut items, images) = renderer.draw_complex_text(&text, &vertices, padding, &options, false)?;
+        // image_ref 重映射到 Card 级图片表（导出文字层按全局索引取图）
+        let base = self.last_render_images.len();
+        for item in items.iter_mut() {
+            if let DrawObject::Image(obj) = &mut item.obj {
+                obj.image_ref += base;
+            }
+        }
+        self.last_render_images.extend(images);
         self.last_render_list.extend(items.into_iter().map(CardRenderItem::Block));
         Ok(())
     }
