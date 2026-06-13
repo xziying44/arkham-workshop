@@ -76,6 +76,29 @@
   单卡导出 UI 已随任务 7 完成。
 - 下一阶段：C 牌库与内容包（DeckBuilder/.pack/编号方案，替换 DeckBuilderStub）。
 
+### 阶段 C 完成（2026-06-13）：牌库与内容包
+
+- 任务提交序列（每任务独立 commit，可逐个回滚）：
+  1. b743745 DeckBuilder 牌库编辑器前端（替换 DeckBuilderStub）：列表增删改、
+     网格正背切换、共享背面开关、槽位拖拽换位、内容选择抽屉（卡牌/卡背/图片）、
+     槽位预览（generateCard 渲染 + 压缩缓存）、图片/PDF 导出按钮接 deck API
+  2. a8444c1 卡牌编号核心 arkham-core::numbering（分组/玩家卡职阶等级排序 +
+     签名卡/Bonded 父子递归挂接/非玩家卡类型序/遭遇组编号/序号分配）——
+     5 场景对等旧 Python（tools/parity/gen_numbering_fixtures.py 取期望值）
+  3. e7aa420 内容包编号命令 + 启用 serde_json preserve_order（写回卡文件保键序）
+  4. a2511aa 内容包管理前端（元数据表单/卡牌收录 Transfer/遭遇组集增删调序/
+     自动编号方案预览与应用），WorkspacePage 新增「内容包管理」导航
+  5. aa21534 编号编排下沉 arkham-core::package + 出口门集成测试
+- **出口门全绿**：cargo test --workspace 全绿（含编号对等 5 场景 + 保序 +
+  package_flow 流程兼容 2 测）；脚本化流程验证——临时工作区写旧格式 .pack/.deck +
+  卡文件 → 生成编号方案 → 应用写回，断言文件结构与旧格式兼容、卡键序保持、
+  编号字段正确；pnpm build + lint:size 通过；tools/check_parity.sh **154/154** 复跑。
+- 决策记录：①无旧仓库样例 .deck/.pack 文件，改用代表性旧格式样例 +
+  gen_numbering_fixtures.py 从旧 card_numbering.py 取真实期望值做对等。
+  ②内容包前端聚焦元数据/卡牌/遭遇组/编号四项；TTS/ArkhamDB/PNP/GitHub 上传
+  属阶段 D，PackageEditor 暂不挂这些导出（PNP 命令层已在阶段 B 完成）。
+- 下一阶段：D 外部集成（TTS 逐字相等门、ArkhamDB 导入、GitHub 图床 mock、多语言页）。
+
 ## 阶段三（UI 重构）进度
 
 - **骨架完成（2026-06-12）**：spec/plan 见 docs/superpowers/{specs,plans}/2026-06-12-phase2-*。
