@@ -10,6 +10,7 @@ import FieldControl, { isFieldVisible } from './FieldControl'
 import TextBoundaryEditor, { type TextBoundary } from './TextBoundaryEditor'
 import CardTagsEditor from './controls/CardTagsEditor'
 import { groupFields } from './formGroups'
+import { TtsScriptTab } from '../tts-script-editor'
 
 interface Props {
   /** 当前卡型的全部字段（未过滤可见性） */
@@ -76,6 +77,13 @@ export default function GroupedFieldTabs({ fields, sideData, onFieldChange }: Pr
         />
       </>
     ),
+  })
+
+  // 「TTS脚本」组恒置末尾（信息组之后）：所有卡型可见
+  items.push({
+    key: 'tts',
+    label: t('cardEditor.groups.tts', '📢 TTS脚本'),
+    children: <TtsScriptTab />,
   })
 
   // active 不在当前可用集合时回落到第一个 Tab

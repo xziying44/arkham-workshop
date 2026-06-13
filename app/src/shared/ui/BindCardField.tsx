@@ -1,8 +1,8 @@
 // 绑定卡牌字段：从工作区文件树选取单张 .card（对等旧 BindCardField + CardFileBrowser 简化为 TreeSelect）
 import { Button, Space, TreeSelect, Typography } from 'antd'
 import { useTranslation } from 'react-i18next'
-import type { FileNode } from '../../../shared/api/types'
-import { useWorkspaceStore } from '../../../shared/store/workspace'
+import type { FileNode } from '../api/types'
+import { useWorkspaceStore } from '../store/workspace'
 
 interface Props {
   path: string

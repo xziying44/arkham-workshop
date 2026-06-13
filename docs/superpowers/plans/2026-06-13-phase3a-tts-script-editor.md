@@ -1840,3 +1840,35 @@ git commit -m "阶段三-A 完成：TTS 脚本编辑器出口验证记录"
 - **Spec 覆盖**：tts_config 契约→Task2 类型 + 各段组件；段映射→Task3；选项→Task4；预览→Task5/6；各段→Task6-14；装配→Task15；接入+i18n→Task16；测试/红线→Task2-4 单测 + Task17。BindCardField 上移→Task1。✅ 无遗漏。
 - **类型一致**：`TtsConfig`/`LocationCfg`/`PhaseButton`/`EntryToken`/`SignatureEntry`/`InvestigatorCfg`/`SealCfg` 定义于 Task2，后续 Task 一致引用；`visibleSections`/`SectionKey`（Task3）；`patchTtsConfig`/`getTtsConfig`/`randomScriptId`（Task2）；`typeOptionsForToken`/各选项常量（Task4）。`updateCard`/`previewBoxPosition`/`currentSide` 均来自现有 store。
 - **无占位符**：各步均含完整代码或精确命令与预期。
+
+---
+
+## 阶段出口验证记录（2026-06-13）
+
+### Step 1：全门禁（自动）✅
+
+- `pnpm build`（tsc -b + vite）：通过，`✓ built`，无 TS 报错。
+- `pnpm lint:size`：通过，「文件行数检查通过（≤300 行）」。
+- `pnpm test`：**8 个测试文件 / 35 个用例全通过**（既有 18 + 本阶段新增 17：ttsConfig 5 + ttsSections 7 + ttsOptions 5）。
+- `pnpm lint`：总计 **7 个错误**，与基线一致；触改文件（`tts-script-editor/*`、`GroupedFieldTabs.tsx`、两个 `cardEditor.ts`）**无任何报错**。
+  - 实现期 `useTtsScripts.ts` 曾因 React 19 新规 `react-hooks/set-state-in-effect` 触发 1 处新错误（effect 体内同步 `setState`）；已修复：`loading` 置位移入 debounce 定时器（异步），`!card` 重置加单行 disable 注释（属外部状态对齐，非级联渲染）。修复后回到 7 基线。
+
+### Step 2：零渲染引擎影响（自动）✅
+
+`git diff --name-only master...HEAD` 共 26 个文件，**全部为前端**（`app/src/...` 与本计划文档），**不含**任何 `.rs` / `src-tauri/` / `crates/` / 字体文件。grep 红线模式无命中，结论：零渲染引擎影响。
+
+### i18n 键解析（自动）✅
+
+`ttsScriptEditor` 命名空间（zh/en）已存在并在 i18n index 注册；逐一核对各段组件引用的键（scriptId / entryTokens / gameStart / basicConfig / investigator.* / location.* / preview.* / custom.bind / mini.bind / seal.* / options.* / messages.*）均在 zh 命名空间中存在，无静默回落到默认串。
+
+### Step 3：运行时 dev 自验（待用户）⏳
+
+需在项目根目录运行 `app/node_modules/.bin/tauri dev`，逐一打开 调查员 / 支援卡 / 地点卡 / 定制卡 / 调查员小卡 各一张，确认：
+- 「📢 TTS脚本」Tab 出现，各段按卡型正确显隐（调查员：属性/阶段按钮/签名卡，无封印；支援卡：封印；地点卡：地点图标 + 封印；定制卡：仅绑定 + 升级坐标 + 预览；小卡：仅绑定 + 预览）。
+- 编辑任一段后 `tts_config` 根级写入（保存后复查 JSON）。
+- GMNotes 预览随编辑实时刷新（300ms debounce）；复制按钮可用。
+- 控制台无报错（尤其无 `<form>` 嵌套告警）。
+
+### Step 4：parity 抽查（待用户，随 Step 3 一并核对）⏳
+
+对照原 App 生成的同类调查员卡 `tts_config` 结构，核对 investigator / signatures / phaseButtonConfig 等键名一致。
