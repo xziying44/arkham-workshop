@@ -222,6 +222,7 @@ export default {
     location: '地点属性',
     encounter: '遭遇/剧本',
     art: '插画与素材',
+    info: '卡牌信息',
     other: '其他'
   },
 
