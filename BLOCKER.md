@@ -95,3 +95,34 @@
 
 在用户决策前，阶段二剩余工作（Task 21 验收脚本、Task 22 无语料卡型补全）继续推进；
 阶段三按"阶段 2 门不绿禁止进阶段 3"纪律保持冻结。
+
+---
+
+# BLOCKER（阶段E，2026-06-13）：移动端（Android/iOS）构建受限于环境缺 SDK
+
+**影响范围**：阶段 E 移动端打包子项（Android/iOS）。桌面（Linux/Win/macOS）不受影响。
+
+**现象**：本机无移动端构建工具链：
+- Android：`ANDROID_HOME`/`NDK_HOME` 未设置，无 `sdkmanager`/`adb`，且无 `java`（JDK）；
+  `tauri android init` 无法生成 `gen/android` 工程。
+- iOS：宿主为 Linux，无 macOS/Xcode（`xcrun` 不存在），`tauri ios init` 不适用。
+
+**已具备（不被阻塞的部分）**：
+- 桌面多平台 CI 工作流已就绪（`.github/workflows/build.yml`，Linux/Win/macOS 矩阵，
+  tauri-action 出包），Win/macOS 由对应 runner 出包，不要求本机执行。
+- 前端基于 antd Layout，侧边栏 `collapsible`，已做响应式/触控可用性复查（见下）。
+
+**疑似根因**：构建机为纯桌面 Linux 开发环境，未预装 Android SDK/NDK/JDK；iOS 需 macOS。
+属环境债务，非代码问题。
+
+**解除条件（待用户侧具备环境后执行）**：
+1. Android：安装 JDK 17 + Android SDK(API 33+)/NDK，设 `ANDROID_HOME`/`NDK_HOME`，
+   `cargo tauri android init` → `cargo tauri android build`。
+2. iOS：在 macOS + Xcode 上 `cargo tauri ios init` → `cargo tauri ios build`。
+3. 可在 CI 增设 android/ios job（macOS runner + setup-java/android-actions），
+   复用现有 `build.yml` 结构。
+
+**响应式/触控复查结论**：工作区采用 antd `Layout.Sider`（collapsible，窄屏可收起）+
+`Menu` 导航 + `Drawer`（文本边界/内容选择等无遮罩抽屉），控件均为 antd 触控友好组件；
+桌面与平板宽度可用。手机超窄屏（<480px）下三栏主编辑器需进一步断点适配，
+列为移动端正式适配时的后续项（不阻塞桌面收尾）。
