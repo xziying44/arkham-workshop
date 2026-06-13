@@ -29,6 +29,8 @@ pub fn run() {
             commands::deck::export_deck_image,
             commands::deck::export_deck_pdf,
             commands::pnp::export_pnp,
+            commands::package::generate_card_numbering_plan,
+            commands::package::apply_card_numbering,
             commands::misc::select_directory,
             commands::misc::get_recent_projects,
             commands::misc::remove_recent_project,

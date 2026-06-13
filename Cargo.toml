@@ -4,7 +4,9 @@ resolver = "2"
 
 [workspace.dependencies]
 anyhow = "1"
-serde_json = "1"
+# preserve_order：写回卡牌/内容包 JSON 时保持原键序（对等旧 Python dict 保序，
+# 避免编号应用等写盘操作打乱用户卡文件键顺序）
+serde_json = { version = "1", features = ["preserve_order"] }
 image = "0.25"
 base64 = "0.22"
 regex = "1"
