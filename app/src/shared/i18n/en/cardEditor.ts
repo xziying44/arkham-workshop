@@ -1,4 +1,19 @@
 export default {
+  // Image preview toolbar and copy results
+  preview: {
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    fit: 'Fit',
+    reset: 'Reset',
+    copy: 'Copy image',
+    copySuccess: 'Copied to clipboard',
+    copyUnsupported: 'Copying images is not supported here',
+    copyPermission: 'Clipboard permission denied',
+    copyFetch: 'Failed to fetch image',
+    copyFormat: 'Not a valid image format',
+    copyFailed: 'Copy failed',
+  },
+
   // FormField component
   field: {
     pleaseEnter: 'Please enter {name}',

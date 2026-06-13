@@ -9,6 +9,10 @@
   --ak-accent: #b8923e;
   --ak-border: #3a342a;
   --ak-border-subtle: #2b2720;
+  --ak-stat-health: #a85a4e;
+  --ak-stat-sanity: #5a7a9c;
+  --ak-stat-level: #b8923e;
+  --ak-stat-cost: #6e8a52;
   --ak-font-display: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif;
   --ak-font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
 }
@@ -22,6 +26,10 @@
   --ak-accent: #8a6a24;
   --ak-border: #d4c8ab;
   --ak-border-subtle: #e2d8bf;
+  --ak-stat-health: #8f4439;
+  --ak-stat-sanity: #456284;
+  --ak-stat-level: #8a6a24;
+  --ak-stat-cost: #56723c;
 }
 
 html,

@@ -1282,3 +1282,12 @@ git commit -m "阶段一完成：编辑器高频体感优化（预览交互/控�
 - Tauri 剪贴板风险实测与回退接缝 → Task 7（封装）+ Task 12 Step 4（实测记录）。
 
 类型一致性：`ViewerState`、`useImageViewer` 返回字段（state/containerRef/onImageLoad/onWheel/onMouseDown/zoomIn/zoomOut/reset/fit）在 Task 6 定义、Task 11 消费，命名一致；`copyImageToClipboard`/`CopyResult` 在 Task 7 定义、Task 9 消费，一致；`DIAL_COLOR_VARS`/`displayValue`/`dialButtons`/`clampInput` 在 Task 3 定义、Task 4 消费，一致；`BoxPositionOverlay` 由 Task 10 改为接 `natural` props、Task 10 的 PreviewViewer 注入，一致。
+
+---
+
+## 阶段出口验证记录（2026-06-13）
+
+- **Step 1 自动门禁**：`pnpm build`（tsc -b + vite）零错误；`pnpm lint:size` ≤300 行通过；`pnpm test` 3 文件 10 用例全过。`pnpm lint` 余 7 错误**全部位于本阶段未改动文件**（`config/cardTypeConfigs.ts` any×2、`card-form/FieldControl.tsx` react-refresh、`file-tree/NameModal.tsx`、`illustration-editor/useLayoutInteraction.ts`、`language-config/useLanguageConfig.ts`、`package-editor/usePackages.ts` 的 hooks 报错），均为既有问题；本阶段 22 个改动文件零新增 lint 错误。
+- **Step 2 渲染红线**：`tools/check_parity.sh` 在本机（macOS）无法运行——缺 `../render-parity-fixtures/`（corpus/golden），且 macOS 渲染本就与 Linux golden 非逐像素一致。本阶段为纯前端改动，`git diff --name-only master...HEAD` 确认**零 Rust/渲染/字体文件触碰**，渲染对等逻辑上不受影响。**未伪报 154/154**；Linux CI 上的红线仍应保持绿。
+- **Step 3 手动冒烟**：5 项已做代码层静态核对全通过（符文控件、预览交互、自动适应不弹回、坐标点对齐、ⓘ 浮层）。⚠️ 滚轮 `preventDefault` 在 React 被动监听下可能告警（缩放仍生效），列为运行时观察点。**运行时点验由人工在 `cargo tauri dev` / `pnpm dev` 内完成（待办）**。
+- **Step 4 Tauri 剪贴板**：经与用户确认采用「先提交、运行时后验」——`navigator.clipboard.write([ClipboardItem])` 在 Tauri webview 内的可用性**尚待人工实测**。若失败，按计划追加「已知问题」并新建独立小任务接入 `@tauri-apps/plugin-clipboard-manager`（含 src-tauri 能力配置，属后端改动，不在阶段一）。

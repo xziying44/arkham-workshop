@@ -22,6 +22,11 @@ export const dark = {
   // 线条
   border: '#3a342a',
   borderSubtle: '#2b2720',
+  // 数值控件身份色（低饱和，生命红/理智蓝/等级金/费用绿）
+  statHealth: '#a85a4e',
+  statSanity: '#5a7a9c',
+  statLevel: '#b8923e',
+  statCost: '#6e8a52',
 } as const
 
 /** 亮色：羊皮纸 */
@@ -40,6 +45,11 @@ export const light = {
   error: '#94392e',
   border: '#d4c8ab',
   borderSubtle: '#e2d8bf',
+  // 数值控件身份色（亮色压暗版）
+  statHealth: '#8f4439',
+  statSanity: '#456284',
+  statLevel: '#8a6a24',
+  statCost: '#56723c',
 } as const
 
 /** 字体栈 */

@@ -7,6 +7,7 @@ import { cardTypeConfigs, cardTypeOptions } from '../../config/cardTypeConfigs'
 import { saveFileContent } from '../../shared/api/workspace'
 import { useWorkspaceStore, type CardData, type CardSide } from '../../shared/store/workspace'
 import PanelHeader from '../../shared/ui/PanelHeader'
+import FieldHelp from '../../shared/ui/FieldHelp'
 import ConvertToV2Button from './ConvertToV2Button'
 import ExportButton from './ExportButton'
 import FieldControl, { isFieldVisible } from './FieldControl'
@@ -106,8 +107,7 @@ export default function FormEditPanel() {
               .map((f) => (
                 <Form.Item
                   key={f.key}
-                  label={f.name}
-                  help={f.helpText}
+                  label={<FieldHelp label={f.name} help={f.helpText} />}
                   style={{ marginBottom: 12 }}
                 >
                   <FieldControl

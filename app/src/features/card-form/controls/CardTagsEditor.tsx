@@ -1,6 +1,7 @@
 // 卡牌标签编辑：permanent/exceptional/myriad/exile 四开关 + 预览（对等旧 CardTagsEditor.vue）
 import { Card, Form, Space, Switch, Tag, Typography } from 'antd'
 import { useTranslation } from 'react-i18next'
+import FieldHelp from '../../../shared/ui/FieldHelp'
 
 // type 而非 interface：保留隐式索引签名以便直接并入 CardData patch
 export type CardTags = {
@@ -34,16 +35,26 @@ export default function CardTagsEditor({ data, onChange }: Props) {
   const active = TAG_KEYS.filter((k) => tags[k])
 
   return (
-    <Card size="small" title={t('cardEditor.tags.title', '卡牌标签')} style={{ marginTop: 12 }}>
-      <Typography.Paragraph type="secondary" style={{ fontSize: 12 }}>
-        {t('cardEditor.tags.description', '为卡牌设置特殊属性标签')}
-      </Typography.Paragraph>
+    <Card
+      size="small"
+      title={
+        <FieldHelp
+          label={t('cardEditor.tags.title', '卡牌标签')}
+          help={t('cardEditor.tags.description', '为卡牌设置特殊属性标签')}
+        />
+      }
+      style={{ marginTop: 12 }}
+    >
       <Form layout="horizontal" size="small" labelCol={{ flex: '90px' }}>
         {TAG_KEYS.map((key) => (
           <Form.Item
             key={key}
-            label={t(`cardEditor.tags.${key}.label`, key)}
-            help={t(`cardEditor.tags.${key}.description`, '')}
+            label={
+              <FieldHelp
+                label={t(`cardEditor.tags.${key}.label`, key)}
+                help={t(`cardEditor.tags.${key}.description`, '')}
+              />
+            }
             style={{ marginBottom: 14 }}
           >
             <Switch
