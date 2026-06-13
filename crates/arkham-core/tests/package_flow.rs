@@ -1,4 +1,4 @@
-//! 内容包/牌库流程出口门：在临时工作区写入旧格式 .pack/.deck 与卡文件，
+//! 内容包流程出口门：在临时工作区写入旧格式 .pack 与卡文件，
 //! 经命令层编排（生成编号方案 → 应用写回）后断言文件结构与旧格式兼容、卡键序保持。
 
 use arkham_core::package;
@@ -87,34 +87,4 @@ fn 内容包编号生成与应用结构兼容() {
     let name_pos = enemy_text.find("\"name\"").unwrap();
     let cardnum_pos = enemy_text.find("\"card_number\"").unwrap();
     assert!(name_pos < cardnum_pos, "原键序被打乱: {enemy_text}");
-}
-
-#[test]
-fn 牌库deck文件读写兼容旧格式() {
-    let tmp = tempfile::tempdir().unwrap();
-    let root = tmp.path();
-
-    // 旧 .deck 格式（含 frontCards/backCards/共享背面）
-    let deck = json!({
-        "name": "测试牌库",
-        "width": 3,
-        "height": 2,
-        "frontCards": [
-            {"index": 0, "type": "card", "path": "cards/a.card"},
-            {"index": 1, "type": "cardback", "path": "player"},
-        ],
-        "backCards": [],
-        "isSharedBack": true,
-        "sharedBackCard": {"index": 0, "type": "cardback", "path": "encounter"},
-    });
-    write(root, "DeckBuilder/测试.deck", &serde_json::to_string_pretty(&deck).unwrap());
-
-    // 读回断言结构完整（命令层 deck 导出按此结构消费）
-    let text = fs::read_to_string(root.join("DeckBuilder/测试.deck")).unwrap();
-    let parsed: Value = serde_json::from_str(&text).unwrap();
-    assert_eq!(parsed["width"], json!(3));
-    assert_eq!(parsed["frontCards"].as_array().unwrap().len(), 2);
-    assert_eq!(parsed["isSharedBack"], json!(true));
-    assert_eq!(parsed["sharedBackCard"]["path"], json!("encounter"));
-    assert_eq!(parsed["frontCards"][0]["type"], json!("card"));
 }

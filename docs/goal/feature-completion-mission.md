@@ -43,7 +43,8 @@ check_parity 154/154；冒烟脚本：语料每卡型取 1 张经 generate_card 
 
 ExportHelper 移植到 Rust（导出规格/DPI/出血 mm→px 计算、调查员小卡固定
 41×63 规则、镜像出血完整实现、LaMa 出血仅接口+配置不实调）、单卡导出、
-牌组图片导出、PDF 导出（找 Rust PDF 库或逐规格装配）、PNP 导出（含任务日志）。
+牌组图片导出（牌库制作功能，后已移除）、PDF 导出（找 Rust PDF 库或逐规格装配）、
+PNP 导出（含任务日志）。
 前端补对应导出 UI。
 
 **出口门**：新建 `tools/parity/verify_bleed.py`——旧栈 venv 以相同参数跑
@@ -56,6 +57,9 @@ ExportHelper 移植到 Rust（导出规格/DPI/出血 mm→px 计算、调查员
 DeckBuilder（.deck 网格牌库、共享卡背、卡牌浏览选择）、内容包管理
 （.pack 元数据/横幅/收录卡与遭遇组集）、编号方案生成与应用。
 替换 DeckBuilderStub 占位页。
+
+> 注（2026-06-13）：DeckBuilder 牌库制作（.deck 网格牌库、拼图/PDF 导出）已移除，
+> 由内容包取代；本阶段仅内容包管理与编号方案保留。
 
 **出口门**：构建+测试全绿；脚本化流程验证——程序生成样例 .deck/.pack 后经
 命令面读写/编号应用，断言文件结构与旧格式兼容（用旧仓库样例文件做读取

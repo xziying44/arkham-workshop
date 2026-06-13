@@ -108,7 +108,7 @@ export default function PackageEditorPage() {
                   title={<span style={{ fontSize: 13 }}>📦 {pkg.meta.name}</span>}
                   description={
                     <span style={{ fontSize: 11 }}>
-                      {pkg.cards?.length ?? 0} {t('deckBuilder.deckList.grid', '卡')} ·{' '}
+                      {pkg.cards?.length ?? 0} {t('contentPackage.cards.unit', '张')} ·{' '}
                       {pkg.meta.author || t('contentPackage.common.unknownAuthor', '未知作者')}
                     </span>
                   }

@@ -154,6 +154,7 @@ export default {
       versionCheckFailed: 'Version check failed'
     },
     modifiedTag: 'Modified',
+    unit: 'cards',
     actions: {
       addCard: 'Add Card'
     },

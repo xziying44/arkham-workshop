@@ -3,7 +3,6 @@ export default {
     title: 'Workspace',
     navItems: {
       workspace: 'Workspace',
-      deckBuilder: 'Deck Builder',
       contentPackage: 'Content Package',
       languageConfig: 'Card Languages',
       settings: 'Settings',

@@ -122,5 +122,7 @@ react-i18next、pnpm；Tauri CLI 用项目本地 devDependency（不全局安装
 
 - 旧前端功能面大（DeckBuilder/内容包/TTS/图床），本计划只做骨架链路——
   与 spec 不做清单一致，不算遗漏；
+  （后注 2026-06-13：DeckBuilder 牌库制作功能已移除，由内容包取代；本计划创建的
+  DeckBuilderStub 占位页已删除。）
 - box_position 首版返回空数组已在 spec 声明（点击定位为可选项）；
 - 所有新 bin crate（src-tauri）必须带 vendor RPATH build.rs——已写入 Task 3。

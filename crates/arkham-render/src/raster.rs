@@ -70,8 +70,11 @@ extern "C" {
     fn setlocale(category: c_int, locale: *const std::ffi::c_char) -> *mut std::ffi::c_char;
 }
 
-/// glibc LC_CTYPE
+/// LC_CTYPE 类别号：glibc(Linux) 为 0，BSD(macOS) 为 2（macOS 上 0 表示 LC_ALL）
+#[cfg(not(target_os = "macos"))]
 const LC_CTYPE: c_int = 0;
+#[cfg(target_os = "macos")]
+const LC_CTYPE: c_int = 2;
 
 impl FtLibrary {
     pub fn new() -> Result<Self> {

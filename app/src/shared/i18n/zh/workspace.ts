@@ -3,7 +3,6 @@ export default {
     title: '工作空间',
     navItems: {
       workspace: '工作区',
-      deckBuilder: '牌库制作',
       contentPackage: '内容包管理',
       languageConfig: '多语言卡牌支持',
       settings: '设置',

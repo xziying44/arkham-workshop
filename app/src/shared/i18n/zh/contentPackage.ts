@@ -159,6 +159,7 @@ export default {
       versionCheckFailed: '版本检查失败'
     },
     modifiedTag: '已修改',
+    unit: '张',
     actions: {
       addCard: '添加卡牌'
     },

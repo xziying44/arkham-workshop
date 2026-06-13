@@ -3,8 +3,7 @@ import { useState } from 'react'
 import { Button, Empty, Flex, List, Modal, Transfer } from 'antd'
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
-import type { ContentFile } from '../deck-builder/types'
-import type { PackageCard, PackageFile } from './types'
+import type { ContentFile, PackageCard, PackageFile } from './types'
 
 interface Props {
   pkg: PackageFile
@@ -42,7 +41,7 @@ export default function PackageCards({ pkg, cards, onChange }: Props) {
     <Flex vertical gap={12} style={{ height: '100%' }}>
       <Flex justify="space-between" align="center">
         <span style={{ fontSize: 13, color: 'var(--ak-text-secondary)' }}>
-          {included.length} {t('deckBuilder.deckList.grid', '张')}
+          {included.length} {t('contentPackage.cards.unit', '张')}
         </span>
         <Button size="small" icon={<PlusOutlined />} onClick={openPicker}>
           {t('contentPackage.cards.actions.addCard', '添加卡牌')}

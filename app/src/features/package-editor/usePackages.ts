@@ -11,11 +11,12 @@ import {
   saveFileContent,
 } from '../../shared/api/workspace'
 import type { FileNode } from '../../shared/api/types'
-import { collectCards, type ContentFile } from '../deck-builder/types'
 import {
+  collectCards,
   defaultMeta,
   parsePackage,
   serializePackage,
+  type ContentFile,
   type ContentPackage,
   type PackageFile,
   type PackageMeta,

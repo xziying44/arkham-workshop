@@ -57,12 +57,12 @@
   5. 28d8458 导出装配与图像调整（silence 底图、单卡/双面导出、饱和度亮度伽马）
   6. 71ccfd2 导出验收链（CLI export + verify_bleed.py 旧栈基准 + check_bleed.sh）
   7. af89d4c 单卡导出命令 + 前端导出设置弹窗（参数持久化，落盘 export/）
-  8. 18908b4 牌组图片导出命令（DeckBuilder 拼图，共享/独立背面）
+  8. 18908b4 牌组图片导出命令（DeckBuilder 拼图，共享/独立背面）【牌库制作功能后已移除】
   9. 9554b47 PDF 矢量绘图器（lopdf + subsetter 字体子集嵌入，对等 PDFVectorDrawer
      的 pdf_y 公式/旋转矩阵/描边网格/Helvetica 回退；**修复**：CFF/OTF 字体
      旧栈 reportlab 注册失败回退 Helvetica 致中文缺字，Rust 用 CIDFontType0 正确嵌入）
   10. 2084300 牌组 PDF 导出命令（silence 底图+矢量文字层，正面横图右旋/背面左旋，
-      共享背面每正面后重复，pdftoppm 栅格化目检两页正确）
+      共享背面每正面后重复，pdftoppm 栅格化目检两页正确）【牌库制作功能后已移除】
   11. a384495 PNP 导出核心（编号解析/文件名生成/单卡与打印纸 PDF 排版/切割辅助线）
   12. 32b3956 PNP 导出命令（经典模式遭遇组独立编号展开/范围模式、单卡 PDF/
       打印纸 PDF/独立图片三模式、"pnp-export-log" 实时日志事件）
@@ -82,6 +82,7 @@
   1. b743745 DeckBuilder 牌库编辑器前端（替换 DeckBuilderStub）：列表增删改、
      网格正背切换、共享背面开关、槽位拖拽换位、内容选择抽屉（卡牌/卡背/图片）、
      槽位预览（generateCard 渲染 + 压缩缓存）、图片/PDF 导出按钮接 deck API
+     【牌库制作功能后已移除，由内容包取代】
   2. a8444c1 卡牌编号核心 arkham-core::numbering（分组/玩家卡职阶等级排序 +
      签名卡/Bonded 父子递归挂接/非玩家卡类型序/遭遇组编号/序号分配）——
      5 场景对等旧 Python（tools/parity/gen_numbering_fixtures.py 取期望值）
@@ -161,10 +162,12 @@ Tauri 2 + Rust + React 重构旧 Python 制卡工具，五阶段全部达标：
 | 一/二 | Rust 渲染引擎对等 | 154/154 逐卡 SSIM ≥ 0.98 + verify_all 逐像素全等 |
 | 三 | UI 重构（features 切片 + 阿卡姆主题 + ≤300 行） | 骨架/主题/三栏 hooks 化完成 |
 | A | 编辑器深度功能（插画/富文本/复杂控件/双面/边界） | cargo test + build + 154/154 |
-| B | 导出链（出血/PDF 矢量/PNP/牌组导出） | check_bleed 15/15 SSIM=1.0 + 154/154 |
-| C | 牌库与内容包（DeckBuilder/.pack/编号方案） | 编号对等 + .pack/.deck 兼容 + 154/154 |
+| B | 导出链（出血/PDF 矢量/PNP/牌组导出*） | check_bleed 15/15 SSIM=1.0 + 154/154 |
+| C | 内容包（.pack/编号方案；DeckBuilder 牌库制作*） | 编号对等 + .pack/.deck 兼容 + 154/154 |
 | D | 外部集成（TTS 脚本/物品、ArkhamDB 导入、图床 mock、多语言页） | TTS 逐字相等 + ArkhamDB 对等 + 154/154 |
 | E | 打包（Linux deb/rpm + CI + 移动端 BLOCKER） | deb/rpm exit 0 + 完整性核对 |
+
+> \* 牌库制作功能（DeckBuilder 拼图/牌组图片与 PDF 导出）已于 2026-06-13 移除，由内容包取代，详见下节。
 
 - **对等纪律**：所有移植以旧实现为行为基准，关键路径逐字节/逐像素对等
   （渲染 154、TTS 10、ArkhamDB 10、TTS 物品 5、编号 5、出血 15）。
@@ -174,6 +177,20 @@ Tauri 2 + Rust + React 重构旧 Python 制卡工具，五阶段全部达标：
   golden 生成环境字形微差——均记 BLOCKER.md，不影响桌面交付。
 - **用户验证锚点**：每任务独立中文 commit，每阶段「阶段X完成」标记 commit，
   可逐阶段/逐任务回滚核对。
+
+## 后续维护（2026-06-13）：移除牌库制作功能（DeckBuilder）
+
+牌库制作（左侧「牌库制作」入口：手动建网格、添加卡牌、生成 TTS 拼图大图/PDF）
+已由内容包功能取代，整体移除：
+
+- 前端：删除 features/deck-builder/ 模块、workspace-shell/DeckBuilderStub.tsx 占位、
+  shared/api/deck.ts、i18n deckBuilder 命名空间、WorkspacePage 牌库导航入口与无用
+  卡背资源；内容包仍需的 collectCards/ContentFile 迁入 package-editor。
+- 后端：删除 commands/deck.rs（export_deck_image/export_deck_pdf）及其命令注册。
+- 测试：移除 package_flow 中 .deck 兼容测试。
+- 保留（非牌库制作功能）：PNP 导出（前端封装迁至 shared/api/pnp.ts）、调查员卡
+  「牌库构筑选项」编辑器（deckOptionEditor）、渲染库 export/pdf.rs（PdfVectorDrawer，
+  其 image_xobject 仍被 PNP 复用）。
 
 ## 阶段三（UI 重构）进度
 
@@ -193,7 +210,8 @@ Tauri 2 + Rust + React 重构旧 Python 制卡工具，五阶段全部达标：
   - 首页重设计（品牌区+操作区分栏）、三栏面板统一 PanelHeader、
     file-tree/card-form/card-preview 全部 hooks 化拆分。
 - 待办：GUI 交互冒烟需有显示器环境（用户侧 `pnpm --dir app tauri dev`）；
-  复杂表单控件（class-selector/富文本工具栏）、DeckBuilder、内容包随后续任务。
+  复杂表单控件（class-selector/富文本工具栏）、内容包随后续任务。
+  （注：DeckBuilder 牌库制作已于后续移除，由内容包取代。）
 
 ## 里程碑
 

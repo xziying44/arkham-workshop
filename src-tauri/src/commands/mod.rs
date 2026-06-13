@@ -1,6 +1,5 @@
 pub mod arkhamdb;
 pub mod card;
-pub mod deck;
 pub mod export;
 pub mod image_host;
 pub mod language;

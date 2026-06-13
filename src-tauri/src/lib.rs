@@ -26,8 +26,6 @@ pub fn run() {
             commands::card::generate_card,
             commands::card::save_card,
             commands::export::export_card,
-            commands::deck::export_deck_image,
-            commands::deck::export_deck_pdf,
             commands::pnp::export_pnp,
             commands::package::generate_card_numbering_plan,
             commands::package::apply_card_numbering,

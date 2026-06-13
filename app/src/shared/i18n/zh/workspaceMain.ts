@@ -9,7 +9,6 @@ export default {
     backToHome: '返回首页',
     navItems: {
       workspace: '工作区',
-      deckBuilder: '牌库制作',
       ttsItems: 'TTS物品',
       settings: '其他设置',
       about: '关于'

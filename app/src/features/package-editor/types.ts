@@ -1,4 +1,6 @@
 // 内容包数据类型（.pack JSON 结构，与旧格式完全兼容）
+import type { FileNode } from '../../shared/api/types'
+
 export type PackageType = 'investigators' | 'player_cards' | 'campaign'
 export type PackageStatus = 'draft' | 'alpha' | 'beta' | 'complete' | 'final'
 
@@ -90,6 +92,21 @@ export function serializePackage(pkg: PackageFile): string {
     encounter_sets: pkg.encounter_sets,
   }
   return JSON.stringify(data, null, 2)
+}
+
+/** 文件树中的内容项：名称 + 工作区相对路径 */
+export interface ContentFile {
+  name: string
+  path: string
+}
+
+/** 从文件树递归收集全部 .card 文件 */
+export function collectCards(node: FileNode, out: ContentFile[] = []): ContentFile[] {
+  if (node.card_type || node.name.endsWith('.card')) {
+    out.push({ name: node.name.replace(/\.card$/, ''), path: node.path })
+  }
+  node.children?.forEach((c) => collectCards(c, out))
+  return out
 }
 
 /** 编号方案项 */

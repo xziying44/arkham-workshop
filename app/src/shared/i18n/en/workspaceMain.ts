@@ -9,7 +9,6 @@ export default {
     backToHome: 'Back to Home',
     navItems: {
       workspace: 'Workspace',
-      deckBuilder: 'Deck Builder',
       ttsItems: 'TTS Items',
       settings: 'Settings',
       about: 'About'

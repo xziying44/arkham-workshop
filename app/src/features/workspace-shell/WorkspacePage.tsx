@@ -1,4 +1,4 @@
-// 工作区容器：侧边栏导航（主编辑器/牌库占位/设置/关于），对等旧 WorkspacePage.vue
+// 工作区容器：侧边栏导航（主编辑器/内容包/语言/设置/关于），对等旧 WorkspacePage.vue
 import { useState } from 'react'
 import { Layout, Menu, Button, Flex, Typography } from 'antd'
 import {
@@ -9,12 +9,10 @@ import {
   MoonOutlined,
   SettingOutlined,
   SunOutlined,
-  TableOutlined,
   TranslationOutlined,
 } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import WorkspaceMain from './WorkspaceMain'
-import { DeckBuilderPage } from '../deck-builder'
 import { PackageEditorPage } from '../package-editor'
 import { LanguageConfigPage } from '../language-config'
 import { SettingsPage as Settings } from '../settings'
@@ -29,7 +27,7 @@ interface Props {
   onNavigateToHome: () => void
 }
 
-type AreaKey = 'main' | 'deck' | 'package' | 'language' | 'settings' | 'about'
+type AreaKey = 'main' | 'package' | 'language' | 'settings' | 'about'
 
 export default function WorkspacePage(props: Props) {
   const { t } = useTranslation()
@@ -67,7 +65,6 @@ export default function WorkspacePage(props: Props) {
             onClick={({ key }) => setArea(key as AreaKey)}
             items={[
               { key: 'main', icon: <EditOutlined />, label: t('workspace.sidebar.navItems.workspace') },
-              { key: 'deck', icon: <TableOutlined />, label: t('workspace.sidebar.navItems.deckBuilder') },
               {
                 key: 'package',
                 icon: <AppstoreOutlined />,
@@ -93,7 +90,6 @@ export default function WorkspacePage(props: Props) {
       </Layout.Sider>
       <Layout.Content style={{ height: '100%', overflow: 'hidden' }}>
         {area === 'main' && <WorkspaceMain />}
-        {area === 'deck' && <DeckBuilderPage />}
         {area === 'package' && <PackageEditorPage />}
         {area === 'language' && <LanguageConfigPage />}
         {area === 'settings' && <Settings />}
