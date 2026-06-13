@@ -2,12 +2,12 @@
 
 export type DialTheme = 'health' | 'sanity' | 'level' | 'cost'
 
-/** 主题辨识色（生命红/理智蓝/等级金/费用绿，领域常量非主题 token） */
-export const DIAL_COLORS: Record<DialTheme, string> = {
-  health: '#c0392b',
-  sanity: '#3b6ea5',
-  level: '#c9a227',
-  cost: '#5d8a3a',
+/** 主题辨识色：引用主题 CSS 变量（禁止硬编码色值，见 tokens.ts 的 stat 色组） */
+export const DIAL_COLOR_VARS: Record<DialTheme, string> = {
+  health: 'var(--ak-stat-health)',
+  sanity: 'var(--ak-stat-sanity)',
+  level: 'var(--ak-stat-level)',
+  cost: 'var(--ak-stat-cost)',
 }
 
 export interface DialButton {
@@ -23,27 +23,27 @@ export function dialButtons(theme: DialTheme): DialButton[] {
   switch (theme) {
     case 'health':
     case 'sanity':
-      return [...digits(1, 9), { val: -1, txt: '➖' }, { val: -2, txt: '♾️' }, { val: 'edit', txt: '✎' }]
+      return [...digits(1, 9), { val: -1, txt: '无' }, { val: -2, txt: '∞' }, { val: 'edit', txt: '自定义' }]
     case 'cost':
       return [
         ...digits(1, 9),
         { val: 0, txt: '0' },
-        { val: -1, txt: '➖' },
+        { val: -1, txt: '无' },
         { val: -2, txt: 'X' },
-        { val: 'edit', txt: '✎' },
+        { val: 'edit', txt: '自定义' },
       ]
     case 'level':
-      return [...digits(1, 5), { val: 0, txt: '0' }, { val: -1, txt: '➖' }, { val: -2, txt: '🧩' }]
+      return [...digits(1, 5), { val: 0, txt: '0' }, { val: -1, txt: '无' }, { val: -2, txt: '定制' }]
   }
 }
 
-/** 核心区显示值（-1=无、-2 按主题区分） */
+/** 核心区显示值（chip 紧凑显示，-1=破折号、-2 按主题区分） */
 export function displayValue(theme: DialTheme, value: number): string {
-  if (value === -1) return '➖'
+  if (value === -1) return '–'
   if (value === -2) {
     if (theme === 'cost') return 'X'
-    if (theme === 'level') return '🧩'
-    return '♾️'
+    if (theme === 'level') return '定'
+    return '∞'
   }
   return String(value)
 }
@@ -52,12 +52,4 @@ export function displayValue(theme: DialTheme, value: number): string {
 export function clampInput(theme: DialTheme, raw: number): number {
   const min = theme === 'cost' ? 0 : 1
   return Math.min(99, Math.max(min, raw))
-}
-
-/** 环形按钮坐标（半径 75，起始角 -60°，均匀分布） */
-export function buttonPosition(index: number, total: number): { left: string; top: string } {
-  const rad = ((index * (360 / total) - 60) * Math.PI) / 180
-  const x = Math.cos(rad) * 75
-  const y = Math.sin(rad) * 75
-  return { left: `calc(50% + ${x}px - 18px)`, top: `calc(50% + ${y}px - 18px)` }
 }
