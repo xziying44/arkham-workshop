@@ -29,6 +29,7 @@ pub fn run() {
             commands::misc::get_recent_projects,
             commands::misc::remove_recent_project,
             commands::misc::clear_recent_projects,
+            commands::misc::list_encounter_groups,
             commands::misc::get_config,
             commands::misc::set_config,
         ])

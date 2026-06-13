@@ -6,6 +6,10 @@ import type { FormField } from '../../config/cardTypeConfigs'
 import { LayoutModalButton } from '../illustration-editor'
 import { RichTextEditor } from '../rich-text-editor'
 import { useWorkspaceStore } from '../../shared/store/workspace'
+import ClassSelector from './controls/ClassSelector'
+import EncounterGroupSelect from './controls/EncounterGroupSelect'
+import RuneDial from './controls/RuneDial'
+import SlotSelector from './controls/SlotSelector'
 
 interface Props {
   field: FormField
@@ -16,6 +20,8 @@ interface Props {
 export default function FieldControl({ field, value, onChange }: Props) {
   const { t } = useTranslation()
   const cardLanguage = useWorkspaceStore((s) => s.cardData?.language as string | undefined)
+  const subclasses = useWorkspaceStore((s) => (s.cardData?.subclass as string[] | undefined) ?? [])
+  const updateCard = useWorkspaceStore((s) => s.updateCard)
 
   switch (field.type) {
     case 'text':
@@ -104,9 +110,32 @@ export default function FieldControl({ field, value, onChange }: Props) {
           <LayoutModalButton />
         </span>
       )
+    case 'class-selector':
+      return (
+        <ClassSelector
+          value={(value as string) ?? ''}
+          subclasses={subclasses}
+          onChange={onChange}
+          onSubclassesChange={(v) => updateCard({ subclass: v })}
+        />
+      )
+    case 'slot-selector':
+      return <SlotSelector value={(value as string) ?? ''} onChange={onChange} />
+    case 'stat-badge':
+      return (
+        <RuneDial
+          theme={field.statType === 'horror' ? 'sanity' : 'health'}
+          value={(value as number) ?? -1}
+          onChange={onChange}
+        />
+      )
+    case 'cost-coin':
+      return <RuneDial theme="cost" value={(value as number) ?? -1} onChange={onChange} />
+    case 'level-ring':
+      return <RuneDial theme="level" value={(value as number) ?? -1} onChange={onChange} />
+    case 'encounter-group-select':
+      return <EncounterGroupSelect value={(value as string) || null} onChange={onChange} />
     default:
-      // 复杂控件（class-selector/slot-selector/stat-badge 等）暂以文本兜底，
-      // 完整还原列入后续任务
       return (
         <Input
           value={value == null ? '' : String(value)}

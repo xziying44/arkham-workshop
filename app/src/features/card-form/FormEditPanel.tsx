@@ -8,6 +8,7 @@ import { saveFileContent } from '../../shared/api/workspace'
 import { useWorkspaceStore } from '../../shared/store/workspace'
 import PanelHeader from '../../shared/ui/PanelHeader'
 import FieldControl, { isFieldVisible } from './FieldControl'
+import CardTagsEditor from './controls/CardTagsEditor'
 
 export default function FormEditPanel() {
   const { t } = useTranslation()
@@ -92,6 +93,8 @@ export default function FormEditPanel() {
             <Empty description={`未知卡型: ${cardType}`} />
           )}
         </Form>
+        {/* 共享区：卡牌标签（对等旧 FormEditPanel 共享组件区） */}
+        {config && <CardTagsEditor data={cardData} onChange={(tags) => updateCard(tags)} />}
       </div>
     </Flex>
   )
