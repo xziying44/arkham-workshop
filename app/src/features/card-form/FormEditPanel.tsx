@@ -1,4 +1,4 @@
-// 表单编辑面板：cardTypeConfigs 驱动动态表单（控件映射见 FieldControl），双面卡支持正背切换
+// 表单编辑面板：卡型选择 + 分组 Tab（GroupedFieldTabs），双面卡支持正背切换
 import { useCallback } from 'react'
 import { Button, Empty, Flex, Form, Radio, Select, Typography, App as AntApp } from 'antd'
 import { SaveOutlined } from '@ant-design/icons'
@@ -7,12 +7,9 @@ import { cardTypeConfigs, cardTypeOptions } from '../../config/cardTypeConfigs'
 import { saveFileContent } from '../../shared/api/workspace'
 import { useWorkspaceStore, type CardData, type CardSide } from '../../shared/store/workspace'
 import PanelHeader from '../../shared/ui/PanelHeader'
-import FieldHelp from '../../shared/ui/FieldHelp'
 import ConvertToV2Button from './ConvertToV2Button'
 import ExportButton from './ExportButton'
-import FieldControl, { isFieldVisible } from './FieldControl'
-import TextBoundaryEditor, { type TextBoundary } from './TextBoundaryEditor'
-import CardTagsEditor from './controls/CardTagsEditor'
+import GroupedFieldTabs from './GroupedFieldTabs'
 
 /** back 缺失时的稳定空对象（避免每次渲染生成新引用） */
 const EMPTY_SIDE: CardData = {}
@@ -101,40 +98,15 @@ export default function FormEditPanel() {
               showSearch
             />
           </Form.Item>
-          {config ? (
-            config.fields
-              .filter((f) => isFieldVisible(f, sideData))
-              .map((f) => (
-                <Form.Item
-                  key={f.key}
-                  label={<FieldHelp label={f.name} help={f.helpText} />}
-                  style={{ marginBottom: 12 }}
-                >
-                  <FieldControl
-                    field={f}
-                    value={sideData[f.key]}
-                    onChange={(v) => updateSideField(f.key, v)}
-                  />
-                </Form.Item>
-              ))
-          ) : (
-            <Empty description={`未知卡型: ${cardType}`} />
-          )}
         </Form>
-        {/* 共享区：文本边界 + 卡牌标签，按当前面读写（对等旧 FormEditPanel 共享组件区） */}
-        {config && (
-          <TextBoundaryEditor
-            value={sideData.text_boundary as Partial<TextBoundary> | undefined}
-            onChange={(v) => updateSideField('text_boundary', v)}
+        {config ? (
+          <GroupedFieldTabs
+            fields={config.fields}
+            sideData={sideData}
+            onFieldChange={updateSideField}
           />
-        )}
-        {config && (
-          <CardTagsEditor
-            data={sideData}
-            onChange={(tags) =>
-              Object.entries(tags).forEach(([k, v]) => updateSideField(k, v))
-            }
-          />
+        ) : (
+          <Empty description={`未知卡型: ${cardType}`} />
         )}
       </div>
     </Flex>
