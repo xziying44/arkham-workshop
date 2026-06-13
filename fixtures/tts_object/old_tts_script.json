@@ -1,0 +1,83 @@
+{
+  "kind": "card",
+  "card": {
+    "type": "支援卡",
+    "class": "中立",
+    "name": "旧脚本卡",
+    "tts_script": {
+      "GMNotes": "{\"id\": \"abc123\", \"type\": \"Asset\", \"class\": \"Neutral\"}",
+      "LuaScript": "-- 旧 Lua 脚本\nreturn 1"
+    }
+  },
+  "params": {
+    "card_id": 2700,
+    "custom_deck_id": "2700",
+    "face_url": "https://example.invalid/face.jpg",
+    "back_url": "https://example.invalid/back.jpg",
+    "num_width": 7,
+    "num_height": 3,
+    "unique_back": false
+  },
+  "object": {
+    "GUID": "d912fe",
+    "Name": "Card",
+    "Transform": {
+      "posX": 37.01015741828799,
+      "posY": 1.4938398647456812,
+      "posZ": 36.785077891196835,
+      "rotX": -0.00011739841103392142,
+      "rotY": 269.9305389629184,
+      "rotZ": 0.003875987528800735,
+      "scaleX": 1.15,
+      "scaleY": 1.0,
+      "scaleZ": 1.15
+    },
+    "Nickname": "旧脚本卡",
+    "Description": "",
+    "GMNotes": "{\"id\": \"abc123\", \"type\": \"Asset\", \"class\": \"Neutral\"}",
+    "AltLookAngle": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "ColorDiffuse": {
+      "r": 0.713235259,
+      "g": 0.713235259,
+      "b": 0.713235259
+    },
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "LayoutGroupSortIndex": 0,
+    "Value": 0,
+    "Locked": false,
+    "Grid": true,
+    "Snap": true,
+    "IgnoreFoW": false,
+    "MeasureMovement": false,
+    "DragSelectable": true,
+    "Autoraise": true,
+    "Sticky": true,
+    "Tooltip": true,
+    "GridProjection": false,
+    "HideWhenFaceDown": true,
+    "Hands": true,
+    "CardID": 2700,
+    "SidewaysCard": false,
+    "CustomDeck": {
+      "2700": {
+        "FaceURL": "https://example.invalid/face.jpg",
+        "BackURL": "https://example.invalid/back.jpg",
+        "NumWidth": 7,
+        "NumHeight": 3,
+        "BackIsHidden": true,
+        "UniqueBack": false,
+        "Type": 0
+      }
+    },
+    "LuaScript": "-- 旧 Lua 脚本\nreturn 1",
+    "LuaScriptState": "",
+    "XmlUI": ""
+  }
+}

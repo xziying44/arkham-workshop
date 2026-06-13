@@ -6,6 +6,7 @@
 
 mod gmnotes;
 mod lua;
+pub mod object;
 
 use crate::workspace::Workspace;
 use serde_json::{json, Map, Value};

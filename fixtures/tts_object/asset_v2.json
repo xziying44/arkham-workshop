@@ -1,0 +1,91 @@
+{
+  "kind": "card",
+  "card": {
+    "type": "支援卡",
+    "class": "守护者",
+    "name": "测试支援",
+    "subtitle": "副标题",
+    "traits": [
+      "盟友",
+      "武器"
+    ],
+    "cost": 3,
+    "level": 2,
+    "slot": "双手",
+    "tts_config": {
+      "version": "v2",
+      "script_id": "ABCD1234"
+    }
+  },
+  "params": {
+    "card_id": 2700,
+    "custom_deck_id": "2700",
+    "face_url": "https://example.invalid/face.jpg",
+    "back_url": "https://example.invalid/back.jpg",
+    "num_width": 7,
+    "num_height": 3,
+    "unique_back": false
+  },
+  "object": {
+    "GUID": "19e10b",
+    "Name": "Card",
+    "Transform": {
+      "posX": 37.4976991049008,
+      "posY": 1.4904736156183558,
+      "posZ": 36.952099269117355,
+      "rotX": -0.0007052404460571762,
+      "rotY": 270.0082257012105,
+      "rotZ": 0.0017535901702928148,
+      "scaleX": 1.15,
+      "scaleY": 1.0,
+      "scaleZ": 1.15
+    },
+    "Nickname": "测试支援",
+    "Description": "副标题",
+    "GMNotes": "{\n  \"id\": \"ABCD1234\",\n  \"type\": \"Asset\",\n  \"traits\": \"盟友. 武器.\",\n  \"class\": \"Guardian\",\n  \"level\": 2,\n  \"cost\": 3,\n  \"slot\": \"双手\"\n}",
+    "AltLookAngle": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "ColorDiffuse": {
+      "r": 0.713235259,
+      "g": 0.713235259,
+      "b": 0.713235259
+    },
+    "Tags": [
+      "Asset",
+      "PlayerCard"
+    ],
+    "LayoutGroupSortIndex": 0,
+    "Value": 0,
+    "Locked": false,
+    "Grid": true,
+    "Snap": true,
+    "IgnoreFoW": false,
+    "MeasureMovement": false,
+    "DragSelectable": true,
+    "Autoraise": true,
+    "Sticky": true,
+    "Tooltip": true,
+    "GridProjection": false,
+    "HideWhenFaceDown": true,
+    "Hands": true,
+    "CardID": 2700,
+    "SidewaysCard": false,
+    "CustomDeck": {
+      "2700": {
+        "FaceURL": "https://example.invalid/face.jpg",
+        "BackURL": "https://example.invalid/back.jpg",
+        "NumWidth": 7,
+        "NumHeight": 3,
+        "BackIsHidden": true,
+        "UniqueBack": false,
+        "Type": 0
+      }
+    },
+    "LuaScript": "",
+    "LuaScriptState": "",
+    "XmlUI": ""
+  }
+}
