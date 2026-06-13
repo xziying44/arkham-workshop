@@ -1,0 +1,70 @@
+{
+  "cards": [
+    {
+      "filename": "e1.card",
+      "type": "敌人卡",
+      "name": "猎犬",
+      "encounter_group": "狩猎",
+      "quantity": 2
+    },
+    {
+      "filename": "free.card",
+      "type": "事件卡",
+      "name": "逃跑",
+      "class": "生存者",
+      "level": 0
+    }
+  ],
+  "encounter_sets": [
+    {
+      "name": "狩猎",
+      "order": 0
+    }
+  ],
+  "options": {
+    "no_encounter_position": "after",
+    "start_number": 10
+  },
+  "expected_plan": [
+    {
+      "filename": "e1.card",
+      "name": "猎犬",
+      "type": "敌人卡",
+      "class": "",
+      "encounter_group": "狩猎",
+      "encounter_group_number": "1-2/2",
+      "card_number": "10",
+      "quantity": 2
+    },
+    {
+      "filename": "free.card",
+      "name": "逃跑",
+      "type": "事件卡",
+      "class": "生存者",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "11",
+      "quantity": 1
+    }
+  ],
+  "expected_applied": [
+    {
+      "filename": "e1.card",
+      "type": "敌人卡",
+      "name": "猎犬",
+      "encounter_group": "狩猎",
+      "quantity": 2,
+      "encounter_group_number": "1-2/2",
+      "card_number": "10"
+    },
+    {
+      "filename": "free.card",
+      "type": "事件卡",
+      "name": "逃跑",
+      "class": "生存者",
+      "level": 0,
+      "encounter_group_number": "",
+      "card_number": "11"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "cards": [
+    {
+      "filename": "g1.card",
+      "type": "支援卡",
+      "name": "守卫",
+      "class": "守护者",
+      "level": 2
+    },
+    {
+      "filename": "inv.card",
+      "type": "调查员",
+      "name": "罗兰",
+      "class": "守护者"
+    },
+    {
+      "filename": "seeker.card",
+      "type": "事件卡",
+      "name": "洞察",
+      "class": "探求者",
+      "level": 0
+    },
+    {
+      "filename": "g0.card",
+      "type": "技能卡",
+      "name": "勇气",
+      "class": "守护者",
+      "level": 1
+    }
+  ],
+  "encounter_sets": [],
+  "options": {
+    "no_encounter_position": "before",
+    "start_number": 1
+  },
+  "expected_plan": [
+    {
+      "filename": "inv.card",
+      "name": "罗兰",
+      "type": "调查员",
+      "class": "守护者",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "1",
+      "quantity": 1
+    },
+    {
+      "filename": "g0.card",
+      "name": "勇气",
+      "type": "技能卡",
+      "class": "守护者",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "2",
+      "quantity": 1
+    },
+    {
+      "filename": "g1.card",
+      "name": "守卫",
+      "type": "支援卡",
+      "class": "守护者",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "3",
+      "quantity": 1
+    },
+    {
+      "filename": "seeker.card",
+      "name": "洞察",
+      "type": "事件卡",
+      "class": "探求者",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "4",
+      "quantity": 1
+    }
+  ],
+  "expected_applied": [
+    {
+      "filename": "g1.card",
+      "type": "支援卡",
+      "name": "守卫",
+      "class": "守护者",
+      "level": 2,
+      "encounter_group_number": "",
+      "card_number": "3"
+    },
+    {
+      "filename": "inv.card",
+      "type": "调查员",
+      "name": "罗兰",
+      "class": "守护者",
+      "encounter_group_number": "",
+      "card_number": "1"
+    },
+    {
+      "filename": "seeker.card",
+      "type": "事件卡",
+      "name": "洞察",
+      "class": "探求者",
+      "level": 0,
+      "encounter_group_number": "",
+      "card_number": "4"
+    },
+    {
+      "filename": "g0.card",
+      "type": "技能卡",
+      "name": "勇气",
+      "class": "守护者",
+      "level": 1,
+      "encounter_group_number": "",
+      "card_number": "2"
+    }
+  ]
+}

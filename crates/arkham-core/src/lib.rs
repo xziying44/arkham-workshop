@@ -6,6 +6,7 @@
 pub mod config;
 pub mod encounter;
 pub mod file_tree;
+pub mod numbering;
 pub mod recent;
 pub mod workspace;
 

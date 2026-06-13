@@ -1,0 +1,85 @@
+{
+  "cards": [
+    {
+      "filename": "mini.card",
+      "type": "调查员小卡",
+      "name": "小卡"
+    },
+    {
+      "filename": "a.card",
+      "type": "支援卡",
+      "name": "物资",
+      "class": "流浪者",
+      "level": 3
+    },
+    {
+      "filename": "b.card",
+      "type": "支援卡",
+      "name": "工具",
+      "class": "流浪者",
+      "level": "2"
+    }
+  ],
+  "encounter_sets": [],
+  "options": {
+    "no_encounter_position": "before",
+    "start_number": 1,
+    "footer_copyright": "© 测试",
+    "footer_icon_path": "icons/test.png"
+  },
+  "expected_plan": [
+    {
+      "filename": "b.card",
+      "name": "工具",
+      "type": "支援卡",
+      "class": "流浪者",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "1",
+      "quantity": 1,
+      "footer_copyright": "© 测试",
+      "footer_icon_path": "icons/test.png"
+    },
+    {
+      "filename": "a.card",
+      "name": "物资",
+      "type": "支援卡",
+      "class": "流浪者",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "2",
+      "quantity": 1,
+      "footer_copyright": "© 测试",
+      "footer_icon_path": "icons/test.png"
+    }
+  ],
+  "expected_applied": [
+    {
+      "filename": "mini.card",
+      "type": "调查员小卡",
+      "name": "小卡"
+    },
+    {
+      "filename": "a.card",
+      "type": "支援卡",
+      "name": "物资",
+      "class": "流浪者",
+      "level": 3,
+      "encounter_group_number": "",
+      "card_number": "2",
+      "footer_copyright": "© 测试",
+      "footer_icon_path": "icons/test.png"
+    },
+    {
+      "filename": "b.card",
+      "type": "支援卡",
+      "name": "工具",
+      "class": "流浪者",
+      "level": "2",
+      "encounter_group_number": "",
+      "card_number": "1",
+      "footer_copyright": "© 测试",
+      "footer_icon_path": "icons/test.png"
+    }
+  ]
+}

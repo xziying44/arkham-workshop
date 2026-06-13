@@ -1,0 +1,159 @@
+{
+  "cards": [
+    {
+      "filename": "weak.card",
+      "type": "事件卡",
+      "name": "梦魇",
+      "bonded_to": "inv.card"
+    },
+    {
+      "filename": "inv.card",
+      "type": "调查员",
+      "name": "黛西",
+      "class": "探求者",
+      "tts_config": {
+        "signatures": [
+          {
+            "path": "sig1.card"
+          },
+          {
+            "path": "sig2.card"
+          }
+        ]
+      }
+    },
+    {
+      "filename": "sig2.card",
+      "type": "技能卡",
+      "name": "博学",
+      "class": "探求者",
+      "level": 0
+    },
+    {
+      "filename": "sig1.card",
+      "type": "支援卡",
+      "name": "禁书",
+      "class": "探求者",
+      "level": 0
+    },
+    {
+      "filename": "other.card",
+      "type": "支援卡",
+      "name": "手电",
+      "class": "中立",
+      "level": 1
+    }
+  ],
+  "encounter_sets": [],
+  "options": {
+    "no_encounter_position": "before",
+    "start_number": 1
+  },
+  "expected_plan": [
+    {
+      "filename": "inv.card",
+      "name": "黛西",
+      "type": "调查员",
+      "class": "探求者",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "1",
+      "quantity": 1
+    },
+    {
+      "filename": "sig1.card",
+      "name": "禁书",
+      "type": "支援卡",
+      "class": "探求者",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "2",
+      "quantity": 1
+    },
+    {
+      "filename": "sig2.card",
+      "name": "博学",
+      "type": "技能卡",
+      "class": "探求者",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "3",
+      "quantity": 1
+    },
+    {
+      "filename": "weak.card",
+      "name": "梦魇",
+      "type": "事件卡",
+      "class": "",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "4",
+      "quantity": 1
+    },
+    {
+      "filename": "other.card",
+      "name": "手电",
+      "type": "支援卡",
+      "class": "中立",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "5",
+      "quantity": 1
+    }
+  ],
+  "expected_applied": [
+    {
+      "filename": "weak.card",
+      "type": "事件卡",
+      "name": "梦魇",
+      "bonded_to": "inv.card",
+      "encounter_group_number": "",
+      "card_number": "4"
+    },
+    {
+      "filename": "inv.card",
+      "type": "调查员",
+      "name": "黛西",
+      "class": "探求者",
+      "tts_config": {
+        "signatures": [
+          {
+            "path": "sig1.card"
+          },
+          {
+            "path": "sig2.card"
+          }
+        ]
+      },
+      "encounter_group_number": "",
+      "card_number": "1"
+    },
+    {
+      "filename": "sig2.card",
+      "type": "技能卡",
+      "name": "博学",
+      "class": "探求者",
+      "level": 0,
+      "encounter_group_number": "",
+      "card_number": "3"
+    },
+    {
+      "filename": "sig1.card",
+      "type": "支援卡",
+      "name": "禁书",
+      "class": "探求者",
+      "level": 0,
+      "encounter_group_number": "",
+      "card_number": "2"
+    },
+    {
+      "filename": "other.card",
+      "type": "支援卡",
+      "name": "手电",
+      "class": "中立",
+      "level": 1,
+      "encounter_group_number": "",
+      "card_number": "5"
+    }
+  ]
+}

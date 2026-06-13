@@ -1,0 +1,122 @@
+{
+  "cards": [
+    {
+      "filename": "e1.card",
+      "type": "敌人卡",
+      "name": "食尸鬼",
+      "encounter_group": "腐化",
+      "quantity": 3
+    },
+    {
+      "filename": "e2.card",
+      "type": "诡计卡",
+      "name": "低语",
+      "encounter_group": "腐化",
+      "quantity": 1
+    },
+    {
+      "filename": "e3.card",
+      "type": "地点卡",
+      "name": "墓地",
+      "encounter_group": "亡灵",
+      "quantity": 2
+    },
+    {
+      "filename": "free.card",
+      "type": "故事卡",
+      "name": "序章"
+    }
+  ],
+  "encounter_sets": [
+    {
+      "name": "亡灵",
+      "order": 1
+    },
+    {
+      "name": "腐化",
+      "order": 0
+    }
+  ],
+  "options": {
+    "no_encounter_position": "before",
+    "start_number": 1
+  },
+  "expected_plan": [
+    {
+      "filename": "free.card",
+      "name": "序章",
+      "type": "故事卡",
+      "class": "",
+      "encounter_group": "",
+      "encounter_group_number": "",
+      "card_number": "1",
+      "quantity": 1
+    },
+    {
+      "filename": "e1.card",
+      "name": "食尸鬼",
+      "type": "敌人卡",
+      "class": "",
+      "encounter_group": "腐化",
+      "encounter_group_number": "1-3/4",
+      "card_number": "2",
+      "quantity": 3
+    },
+    {
+      "filename": "e2.card",
+      "name": "低语",
+      "type": "诡计卡",
+      "class": "",
+      "encounter_group": "腐化",
+      "encounter_group_number": "4/4",
+      "card_number": "3",
+      "quantity": 1
+    },
+    {
+      "filename": "e3.card",
+      "name": "墓地",
+      "type": "地点卡",
+      "class": "",
+      "encounter_group": "亡灵",
+      "encounter_group_number": "1-2/2",
+      "card_number": "4",
+      "quantity": 2
+    }
+  ],
+  "expected_applied": [
+    {
+      "filename": "e1.card",
+      "type": "敌人卡",
+      "name": "食尸鬼",
+      "encounter_group": "腐化",
+      "quantity": 3,
+      "encounter_group_number": "1-3/4",
+      "card_number": "2"
+    },
+    {
+      "filename": "e2.card",
+      "type": "诡计卡",
+      "name": "低语",
+      "encounter_group": "腐化",
+      "quantity": 1,
+      "encounter_group_number": "4/4",
+      "card_number": "3"
+    },
+    {
+      "filename": "e3.card",
+      "type": "地点卡",
+      "name": "墓地",
+      "encounter_group": "亡灵",
+      "quantity": 2,
+      "encounter_group_number": "1-2/2",
+      "card_number": "4"
+    },
+    {
+      "filename": "free.card",
+      "type": "故事卡",
+      "name": "序章",
+      "encounter_group_number": "",
+      "card_number": "1"
+    }
+  ]
+}
