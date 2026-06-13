@@ -7,3 +7,7 @@ export const exportDeckImage = (
   exportFormat: 'PNG' | 'JPG' = 'PNG',
   quality = 95,
 ) => invoke<string[]>('export_deck_image', { deckName, exportFormat, quality })
+
+/** 导出牌库 PDF（底图 + 矢量文字）到 DeckBuilder/ 目录，返回保存的相对路径 */
+export const exportDeckPdf = (deckName: string) =>
+  invoke<string>('export_deck_pdf', { deckName })
