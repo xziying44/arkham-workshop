@@ -14,3 +14,6 @@ freetype-rs = "0.36"
 regex.workspace = true
 fancy-regex.workspace = true
 mozjpeg = "0.10.13"
+lopdf = "0.41.0"
+subsetter = "0.2.6"
+ttf-parser = "0.25.1"

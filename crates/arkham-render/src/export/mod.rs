@@ -4,6 +4,7 @@
 pub mod adjust;
 pub mod bleed;
 pub mod params;
+pub mod pdf;
 pub mod standard;
 pub mod text_layer;
 
