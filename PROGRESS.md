@@ -99,6 +99,39 @@
   属阶段 D，PackageEditor 暂不挂这些导出（PNP 命令层已在阶段 B 完成）。
 - 下一阶段：D 外部集成（TTS 逐字相等门、ArkhamDB 导入、GitHub 图床 mock、多语言页）。
 
+### 阶段 D 完成（2026-06-13）：外部集成
+
+- 任务提交序列（每任务独立 commit，可逐个回滚）：
+  1. 3c875d3 TTS 统一脚本生成（GMNotes + LuaScript，移植 tts_script_generator.py
+     与 templates/*.lua）——10 场景**逐字节相等**旧栈（gen_tts_fixtures.py 取期望，
+     含 53KB seal/38KB upgrade/8KB phase_buttons 模板替换、键序复刻、浮点 {:.4}）
+  2. (ArkhamDB 导入转换器) crates/arkham-core/src/arkhamdb/：玩家卡路径
+     （调查员正/背、支援/事件/技能/诡计），_format_global/_format_text（fancy-regex
+     对齐 lookahead）/_extract_common_player_card_properties/底标/特殊卡处理——
+     10 场景对等旧 arkhamdb2card.py（gen_arkhamdb_fixtures.py 从本地 db_cards.json
+     静态库 + 合成格式化压力卡取期望，含字段内容与键序）
+  3. 50299c3 TTS 物品（卡牌对象）导出（对等 tts_card_converter 单卡组装）：
+     标签/Transform/CustomDeck/GMNotes（v2 走脚本生成器，旧数据读 tts_script +
+     地点 GMNotes 合并）——5 场景对等（GUID/Transform 抖动注入后比对其余字段，
+     含 SpacedFormatter 复刻 Python json.dumps 默认分隔符）
+  4. 1eb63ce ArkhamDB 导入 + TTS 物品导出命令及前端 API
+  5. 9e4e8d5 GitHub 图床接口（注入式 ImageHostTransport + MockTransport，
+     登录/上传/冲突重生/检测，7 单测）+ FontManager 字体显示名列举
+  6. e71911e 图床命令（mock，响应带 mock:true）+ 多语言配置 GET/PUT 命令
+  7. (多语言页) features/language-config：语言列表/基础信息/字体表/文本映射表，
+     接入工作区导航；图床与语言前端 API
+- **约束遵守**：全程**禁止真实调用外部服务**——ArkhamDB 用本地静态库不联网；
+  GitHub 图床一律接口 + MockTransport，无任何 reqwest/网络请求。
+- **出口门全绿**：TTS 逐字相等单测全绿（tts_parity）；ArkhamDB 导入样例单测绿
+  （arkhamdb_parity）；TTS 物品对等（tts_object_parity）；图床 7 单测；
+  cargo test 全工作区全绿；pnpm build + lint:size 通过；
+  tools/check_parity.sh **154/154** 复跑通过。
+- 决策记录：①TTS 物品导出聚焦单卡对象（可对等单元），多卡牌堆打包
+  （convert_deck_to_tts）与图床 URL 强耦合，留待真实图床接入时配套。
+  ②图床真实传输为预留注入点，当前 mock 满足"接口+mock"且 UI 流程可走通。
+- 下一阶段：E 打包（cargo tauri build Linux 产物 + Win/macOS CI 配置 +
+  移动端配置，环境缺 SDK 记 BLOCKER.md 不阻塞）。
+
 ## 阶段三（UI 重构）进度
 
 - **骨架完成（2026-06-12）**：spec/plan 见 docs/superpowers/{specs,plans}/2026-06-12-phase2-*。
