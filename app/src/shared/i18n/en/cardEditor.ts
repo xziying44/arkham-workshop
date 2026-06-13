@@ -199,6 +199,7 @@ export default {
     location: 'Location',
     encounter: 'Encounter',
     art: 'Art & Assets',
+    info: 'Card Info',
     other: 'Other'
   },
 
