@@ -232,18 +232,11 @@ impl PdfVectorDrawer {
     }
 }
 
-/// 构建单个页面对象，返回页面 ObjectId
-fn build_page(
-    doc: &mut Document,
-    page: &PdfPage,
-    pages_id: ObjectId,
-    fonts: &HashMap<String, RegisteredFont>,
-    font_dict: &lopdf::Dictionary,
-) -> Result<ObjectId> {
-    let (w, h) = (page.image.width(), page.image.height());
-    // 底图以无损 FlateDecode RGB 嵌入（对等旧栈临时 PNG 路径，alpha 直接丢弃）
+/// 图片以无损 FlateDecode RGB 嵌入为 XObject（对等旧栈临时 PNG 路径，alpha 直接丢弃）
+pub(crate) fn image_xobject(doc: &mut Document, image: &RgbaImage) -> Result<ObjectId> {
+    let (w, h) = (image.width(), image.height());
     let mut rgb = Vec::with_capacity((w as usize) * (h as usize) * 3);
-    for px in page.image.pixels() {
+    for px in image.pixels() {
         rgb.extend_from_slice(&px.0[..3]);
     }
     let mut img_stream = Stream::new(
@@ -258,7 +251,19 @@ fn build_page(
         rgb,
     );
     img_stream.compress().map_err(|e| anyhow!("图片流压缩失败: {e}"))?;
-    let img_id = doc.add_object(img_stream);
+    Ok(doc.add_object(img_stream))
+}
+
+/// 构建单个页面对象，返回页面 ObjectId
+fn build_page(
+    doc: &mut Document,
+    page: &PdfPage,
+    pages_id: ObjectId,
+    fonts: &HashMap<String, RegisteredFont>,
+    font_dict: &lopdf::Dictionary,
+) -> Result<ObjectId> {
+    let (w, h) = (page.image.width(), page.image.height());
+    let img_id = image_xobject(doc, &page.image)?;
 
     let (iw, ih) = (w as f64, h as f64);
     // 旋转页交换宽高（对等旧 add_page）
