@@ -3,6 +3,7 @@ import { Button, Input, InputNumber, Select, Upload } from 'antd'
 import { UploadOutlined } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import type { FormField } from '../../config/cardTypeConfigs'
+import { LayoutModalButton } from '../illustration-editor'
 
 interface Props {
   field: FormField
@@ -74,22 +75,25 @@ export default function FieldControl({ field, value, onChange }: Props) {
       )
     case 'image':
       return (
-        <Upload
-          maxCount={1}
-          showUploadList={false}
-          beforeUpload={(file) => {
-            const reader = new FileReader()
-            reader.onload = () => onChange(reader.result)
-            reader.readAsDataURL(file)
-            return false
-          }}
-        >
-          <Button icon={<UploadOutlined />}>
-            {value
-              ? t('cardEditor.imageSelected', '已选择图片')
-              : t('cardEditor.selectImage', '选择图片')}
-          </Button>
-        </Upload>
+        <span>
+          <Upload
+            maxCount={1}
+            showUploadList={false}
+            beforeUpload={(file) => {
+              const reader = new FileReader()
+              reader.onload = () => onChange(reader.result)
+              reader.readAsDataURL(file)
+              return false
+            }}
+          >
+            <Button icon={<UploadOutlined />}>
+              {value
+                ? t('cardEditor.imageSelected', '已选择图片')
+                : t('cardEditor.selectImage', '选择图片')}
+            </Button>
+          </Upload>
+          <LayoutModalButton />
+        </span>
       )
     default:
       // 复杂控件（class-selector/slot-selector/stat-badge 等）暂以文本兜底，
