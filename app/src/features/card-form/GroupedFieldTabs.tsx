@@ -11,6 +11,7 @@ import TextBoundaryEditor, { type TextBoundary } from './TextBoundaryEditor'
 import CardTagsEditor from './controls/CardTagsEditor'
 import { groupFields } from './formGroups'
 import { TtsScriptTab } from '../tts-script-editor'
+import { DeckOptionsTab } from '../deck-options-editor'
 
 interface Props {
   /** 当前卡型的全部字段（未过滤可见性） */
@@ -85,6 +86,15 @@ export default function GroupedFieldTabs({ fields, sideData, onFieldChange }: Pr
     label: t('cardEditor.groups.tts', '📢 TTS脚本'),
     children: <TtsScriptTab />,
   })
+
+  // 「牌组选项」组：仅调查员卡可见（deck_options 为调查员专属构筑限制）
+  if (String(sideData.type) === '调查员') {
+    items.push({
+      key: 'deckOptions',
+      label: t('cardEditor.groups.deckOptions', '🎯 牌组选项'),
+      children: <DeckOptionsTab />,
+    })
+  }
 
   // active 不在当前可用集合时回落到第一个 Tab
   const keys = items.map((i) => i.key)

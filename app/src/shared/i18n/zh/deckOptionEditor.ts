@@ -43,11 +43,18 @@ export default {
   level: '等级',
   minLevel: '最低等级',
   maxLevel: '最高等级',
+  baseLevel: '基础等级范围',
+  enableLevel: '启用等级范围',
+  enableBaseLevel: '启用基础等级范围',
 
   // 数量限制
   quantityLimit: '🔢 数量限制',
   limit: '数量限制',
   limitPlaceholder: '最大选择数量',
+  permanent: '永久性',
+  permanentAny: '不限',
+  permanentRequired: '必须永久',
+  permanentForbidden: '禁止永久',
 
   // 选择机制
   selectionMechanism: '🎲 选择机制',
@@ -86,6 +93,7 @@ export default {
   conditionType: '条件类型',
   factionCount: '职阶',
   typeCount: '类型',
+  traitCount: '特性',
   satisfiedCount: '满足数量',
 
   // 可选属性列表

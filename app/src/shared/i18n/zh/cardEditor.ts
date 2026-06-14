@@ -224,6 +224,7 @@ export default {
     art: '插画与素材',
     info: '卡牌信息',
     tts: '📢 TTS脚本',
+    deckOptions: '🎯 牌组选项',
     other: '其他'
   },
 

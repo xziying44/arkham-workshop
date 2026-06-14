@@ -201,6 +201,7 @@ export default {
     art: 'Art & Assets',
     info: 'Card Info',
     tts: 'TTS Script',
+    deckOptions: 'Deck Options',
     other: 'Other'
   },
 
