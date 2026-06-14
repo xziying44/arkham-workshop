@@ -38,6 +38,8 @@ interface WorkspaceState {
     boxPosition?: number[][],
   ) => void
   closeCard: () => void
+  /** 切换/打开工作区：清空上一项目的全部残留（树/选中卡/编辑面/脏标记/预览），回到全新状态 */
+  resetWorkspace: () => void
 }
 
 export const useWorkspaceStore = create<WorkspaceState>((set) => ({
@@ -96,6 +98,18 @@ export const useWorkspaceStore = create<WorkspaceState>((set) => ({
     set({
       currentPath: null,
       cardData: null,
+      dirty: false,
+      previewImage: null,
+      previewBackImage: null,
+      previewError: null,
+      previewBoxPosition: [],
+    }),
+  resetWorkspace: () =>
+    set({
+      tree: null,
+      currentPath: null,
+      cardData: null,
+      currentSide: 'front',
       dirty: false,
       previewImage: null,
       previewBackImage: null,
