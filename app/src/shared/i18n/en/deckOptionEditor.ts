@@ -43,11 +43,18 @@ export default {
   level: 'Level',
   minLevel: 'Min level',
   maxLevel: 'Max level',
+  baseLevel: 'Base level range',
+  enableLevel: 'Enable level range',
+  enableBaseLevel: 'Enable base level range',
 
   // Quantity limit
   quantityLimit: '🔢 Quantity Limit',
   limit: 'Limit',
   limitPlaceholder: 'Maximum selection count',
+  permanent: 'Permanent',
+  permanentAny: 'Any',
+  permanentRequired: 'Must be permanent',
+  permanentForbidden: 'Cannot be permanent',
 
   // Selection mechanism
   selectionMechanism: '🎲 Selection Mechanism',
@@ -86,6 +93,7 @@ export default {
   conditionType: 'Condition Type',
   factionCount: 'Faction',
   typeCount: 'Type',
+  traitCount: 'Trait',
   satisfiedCount: 'Satisfied Count',
 
   // Optional attributes list
