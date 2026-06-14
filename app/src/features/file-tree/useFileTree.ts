@@ -53,12 +53,12 @@ export function useFileTree() {
     refresh,
     selectCard,
     createFolder: (parent: string, name: string) => run(() => createDirectory(parent, name)),
-    createCard: (parent: string, name: string) =>
+    createCard: (parent: string, name: string, cardType = '技能卡') =>
       run(() =>
         createFile(
           parent,
           name.endsWith('.card') ? name : `${name}.card`,
-          JSON.stringify({ type: '技能卡', name }, null, 2),
+          JSON.stringify({ type: cardType, name }, null, 2),
         ),
       ),
     rename: (path: string, newName: string) => run(() => renameItem(path, newName)),

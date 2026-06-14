@@ -16,6 +16,7 @@ import {
 } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import type { FileNode } from '../../shared/api/types'
+import { cardTypeOptions } from '../../config/cardTypeConfigs'
 import PanelHeader from '../../shared/ui/PanelHeader'
 import NameModal, { type NameModalKind } from './NameModal'
 import { useFileTree } from './useFileTree'
@@ -92,9 +93,12 @@ export default function FileTreePanel() {
     setModalKind(key as NameModalKind)
   }
 
-  const submitModal = async (name: string) => {
-    const ops = { newFolder: createFolder, newCard: createCard, rename } as const
-    if (modalKind && (await ops[modalKind](modalTarget, name))) setModalKind(null)
+  const submitModal = async (name: string, cardType?: string) => {
+    let ok = false
+    if (modalKind === 'newFolder') ok = await createFolder(modalTarget, name)
+    else if (modalKind === 'newCard') ok = await createCard(modalTarget, name, cardType)
+    else if (modalKind === 'rename') ok = await rename(modalTarget, name)
+    if (ok) setModalKind(null)
   }
 
   const menuLabel = (k: string) => t(`workspaceMain.fileTree.contextMenu.${k}`)
@@ -175,6 +179,7 @@ export default function FileTreePanel() {
         kind={modalKind}
         title={modalKind ? menuLabel(modalKind) : ''}
         initialValue={modalInitial}
+        cardTypeOptions={cardTypeOptions}
         onSubmit={submitModal}
         onCancel={() => setModalKind(null)}
       />
