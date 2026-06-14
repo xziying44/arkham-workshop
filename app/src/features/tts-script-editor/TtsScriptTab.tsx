@@ -1,8 +1,9 @@
 // TTS 脚本 Tab：按当前面卡型渲染可见配置段，根级写入 tts_config
+import { useEffect } from 'react'
 import { Empty } from 'antd'
 import { useWorkspaceStore } from '../../shared/store/workspace'
 import type { CardData } from '../../shared/store/workspace'
-import { getTtsConfig, patchTtsConfig, type LocationCfg, type TtsConfig } from './ttsConfig'
+import { getTtsConfig, patchTtsConfig, randomScriptId, type LocationCfg, type TtsConfig } from './ttsConfig'
 import { visibleSections, type SectionKey } from './ttsSections'
 import ScriptIdField from './sections/ScriptIdField'
 import GameStartToggles from './sections/GameStartToggles'
@@ -28,9 +29,21 @@ function currentSideData(card: CardData, side: 'front' | 'back'): CardData {
 export default function TtsScriptTab() {
   const { t } = useTranslation()
   const cardData = useWorkspaceStore((s) => s.cardData)
+  const currentPath = useWorkspaceStore((s) => s.currentPath)
   const currentSide = useWorkspaceStore((s) => s.currentSide)
   const previewBoxPosition = useWorkspaceStore((s) => s.previewBoxPosition)
   const updateCard = useWorkspaceStore((s) => s.updateCard)
+
+  // 进入卡牌（切换 currentPath）时，若脚本ID为空且非绑定派生卡，自动生成一个，免去手动点「随机」
+  useEffect(() => {
+    if (!cardData) return
+    const cfg = getTtsConfig(cardData)
+    if (cfg.script_id) return
+    // 定制卡/小卡绑定后脚本ID派生自绑定目标，不自动生成
+    if (cfg.custom?.bind?.path || cfg.mini?.bind?.path) return
+    updateCard({ tts_config: patchTtsConfig(cfg, { script_id: randomScriptId() }) })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentPath])
 
   if (!cardData) return <Empty description={t('ttsScriptEditor.title', '📢 TTS脚本')} />
 
