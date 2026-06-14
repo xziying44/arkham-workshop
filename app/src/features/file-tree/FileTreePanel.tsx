@@ -7,7 +7,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Button, Dropdown, Flex, Tree, App as AntApp } from 'antd'
 import type { TreeDataNode } from 'antd'
 import {
+  FileAddOutlined,
   FileOutlined,
+  FolderAddOutlined,
   FolderOutlined,
   IdcardOutlined,
   ReloadOutlined,
@@ -97,11 +99,36 @@ export default function FileTreePanel() {
 
   const menuLabel = (k: string) => t(`workspaceMain.fileTree.contextMenu.${k}`)
 
+  /** 工具栏新建：建在根目录（右键文件夹/卡牌仍可就地新建） */
+  const openCreateAtRoot = (kind: NameModalKind) => {
+    setModalTarget('')
+    setModalInitial('')
+    setModalKind(kind)
+  }
+
   return (
     <Flex vertical style={{ height: '100%' }}>
       <PanelHeader
         title={t('workspaceMain.fileTree.title')}
-        extra={<Button size="small" type="text" icon={<ReloadOutlined />} onClick={refresh} />}
+        extra={
+          <Flex gap={2}>
+            <Button
+              size="small"
+              type="text"
+              title={menuLabel('newFolder')}
+              icon={<FolderAddOutlined />}
+              onClick={() => openCreateAtRoot('newFolder')}
+            />
+            <Button
+              size="small"
+              type="text"
+              title={menuLabel('newCard')}
+              icon={<FileAddOutlined />}
+              onClick={() => openCreateAtRoot('newCard')}
+            />
+            <Button size="small" type="text" icon={<ReloadOutlined />} onClick={refresh} />
+          </Flex>
+        }
       />
       {/* 单一共享右键菜单包裹整棵树：onRightClick 记录命中节点，菜单据此操作 */}
       <Dropdown
@@ -114,11 +141,23 @@ export default function FileTreePanel() {
             { key: 'delete', label: menuLabel('delete'), danger: true },
           ],
           onClick: ({ key }) => {
-            if (ctxNode) handleMenu(key, ctxNode.path, ctxNode.isLeaf)
+            // 新建：无命中节点（右键空白）时回落到根目录；重命名/删除需有目标节点
+            if (key === 'newFolder' || key === 'newCard') {
+              handleMenu(key, ctxNode?.path ?? '', ctxNode?.isLeaf ?? false)
+            } else if (ctxNode) {
+              handleMenu(key, ctxNode.path, ctxNode.isLeaf)
+            }
           },
         }}
       >
-        <div ref={listRef} style={{ flex: 1, overflow: 'hidden', padding: 8 }}>
+        <div
+          ref={listRef}
+          style={{ flex: 1, overflow: 'hidden', padding: 8 }}
+          // 右键空白区域（非树节点）→ 清空命中目标，使「新建」落到根目录
+          onContextMenu={(e) => {
+            if (!(e.target as HTMLElement).closest('.ant-tree-treenode')) setCtxNode(null)
+          }}
+        >
           {tree && listHeight > 0 && (
             <Tree
               showIcon
