@@ -63,7 +63,7 @@ export default function ImagePreviewPanel() {
           <PreviewViewer
             src={img}
             state={viewer.state}
-            containerRef={viewer.containerRef}
+            setContainer={viewer.setContainer}
             onImageLoad={viewer.onImageLoad}
             onWheel={viewer.onWheel}
             onMouseDown={viewer.onMouseDown}

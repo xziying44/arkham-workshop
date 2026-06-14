@@ -20,8 +20,8 @@ const INITIAL: ViewerState = { scale: 1, offsetX: 0, offsetY: 0 }
  */
 export function useImageViewer(imageKey: string) {
   const [state, setState] = useState<ViewerState>(INITIAL)
-  // 容器与原图尺寸（fit 计算用）；用户是否已手动控制视图
-  const containerRef = useRef<HTMLDivElement>(null)
+  // 容器节点与原图尺寸（fit 计算用）；用户是否已手动控制视图
+  const containerRef = useRef<HTMLDivElement | null>(null)
   const naturalRef = useRef<{ w: number; h: number } | null>(null)
   const userControlled = useRef(false)
   const dragging = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null)
@@ -67,6 +67,29 @@ export function useImageViewer(imageKey: string) {
     applyFit()
   }, [applyFit])
 
+  // 容器回调 ref：节点挂载/卸载时同步挂上/断开 IntersectionObserver。
+  // 必须用回调 ref 而非 useEffect——预览图是条件渲染的，容器节点出现的时机晚于 hook 挂载，
+  // useEffect 只在挂载时跑一次会错过节点，导致 observer 永远没 observe 上。
+  // 用途：预览「变为可见」时自动适应——移动端用 display 切换三视图，图片常在隐藏态加载，
+  // 那时容器尺寸为 0、computeFitScale 回退成 100%，揭示后必须重新适应。
+  // 用 IntersectionObserver 判定可见性比监听尺寸可靠：display:none↔block 必然改变相交状态。
+  // 仅在用户未手动缩放/平移时自动适应；桌面预览常驻可见，行为零回归。
+  const ioRef = useRef<IntersectionObserver | null>(null)
+  const setContainer = useCallback(
+    (el: HTMLDivElement | null) => {
+      ioRef.current?.disconnect()
+      ioRef.current = null
+      containerRef.current = el
+      if (!el) return
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting) && !userControlled.current) applyFit()
+      })
+      io.observe(el)
+      ioRef.current = io
+    },
+    [applyFit],
+  )
+
   const onWheel = useCallback(
     (e: React.WheelEvent) => {
       e.preventDefault()
@@ -99,5 +122,5 @@ export function useImageViewer(imageKey: string) {
     [state.offsetX, state.offsetY],
   )
 
-  return { state, containerRef, onImageLoad, onWheel, onMouseDown, zoomIn, zoomOut, reset, fit }
+  return { state, setContainer, onImageLoad, onWheel, onMouseDown, zoomIn, zoomOut, reset, fit }
 }

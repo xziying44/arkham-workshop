@@ -6,7 +6,8 @@ import type { ViewerState } from './useImageViewer'
 interface Props {
   src: string
   state: ViewerState
-  containerRef: React.RefObject<HTMLDivElement | null>
+  // 回调 ref：useImageViewer 据此在容器节点挂载时挂上可见性 observer（条件渲染下时机才准）
+  setContainer: React.Ref<HTMLDivElement>
   onImageLoad: (natural: { w: number; h: number }) => void
   onWheel: (e: React.WheelEvent) => void
   onMouseDown: (e: React.MouseEvent) => void
@@ -15,7 +16,7 @@ interface Props {
 export default function PreviewViewer({
   src,
   state,
-  containerRef,
+  setContainer,
   onImageLoad,
   onWheel,
   onMouseDown,
@@ -24,7 +25,7 @@ export default function PreviewViewer({
 
   return (
     <div
-      ref={containerRef}
+      ref={setContainer}
       onWheel={onWheel}
       onMouseDown={onMouseDown}
       style={{
