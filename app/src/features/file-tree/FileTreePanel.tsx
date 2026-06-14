@@ -46,9 +46,13 @@ function useContainerHeight() {
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const ro = new ResizeObserver(([e]) => setHeight(e.contentRect.height))
+    // 忽略 0 高度：移动端切走视图时容器 display:none，高度会瞬时塌成 0，
+    // 保留上次有效值可让虚拟滚动 Tree 保持挂载（展开态不丢），切回即恢复
+    const ro = new ResizeObserver(([e]) => {
+      if (e.contentRect.height > 0) setHeight(e.contentRect.height)
+    })
     ro.observe(el)
-    setHeight(el.clientHeight)
+    if (el.clientHeight > 0) setHeight(el.clientHeight)
     return () => ro.disconnect()
   }, [])
   return { ref, height }
