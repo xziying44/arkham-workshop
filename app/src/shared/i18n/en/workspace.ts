@@ -13,5 +13,11 @@ export default {
   main: {
     title: 'Workspace',
     welcome: 'Welcome to Arkham Card Maker Workspace'
+  },
+  // 移动端底部三视图切换标签
+  mobileTab: {
+    file: 'Files',
+    edit: 'Edit',
+    preview: 'Preview'
   }
 }

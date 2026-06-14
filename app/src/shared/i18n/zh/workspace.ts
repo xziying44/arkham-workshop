@@ -14,4 +14,10 @@ export default {
     title: '工作空间',
     welcome: '欢迎使用阿卡姆印牌姬工作空间'
   },
+  // 移动端底部三视图切换标签
+  mobileTab: {
+    file: '文件',
+    edit: '编辑',
+    preview: '预览'
+  },
 }
