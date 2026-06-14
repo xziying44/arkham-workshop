@@ -47,7 +47,7 @@ export default function HomePage({ dark, onToggleTheme, onNavigateToWorkspace }:
   }
 
   return (
-    <Flex style={{ height: '100%' }}>
+    <Flex wrap style={{ height: '100%' }}>
       <LanguageWelcomeModal />
 
       {/* 品牌区：衬线标题 + 金线分隔（档案标签质感） */}
@@ -56,6 +56,7 @@ export default function HomePage({ dark, onToggleTheme, onNavigateToWorkspace }:
         justify="center"
         style={{
           flex: '0 0 42%',
+          minWidth: 300,
           padding: '0 56px',
           background: 'var(--ak-bg-panel)',
           borderRight: '1px solid var(--ak-border-subtle)',
@@ -90,7 +91,7 @@ export default function HomePage({ dark, onToggleTheme, onNavigateToWorkspace }:
       </Flex>
 
       {/* 操作区：最近项目 */}
-      <Flex vertical style={{ flex: 1, padding: '48px 56px', overflow: 'auto' }}>
+      <Flex vertical style={{ flex: 1, minWidth: 300, padding: '48px 56px', overflow: 'auto' }}>
         <Flex justify="flex-end" style={{ marginBottom: 24 }}>
           <Space>
             <Dropdown
