@@ -7,3 +7,6 @@ __pycache__/
 app/node_modules/
 app/dist/
 .DS_Store
+
+# 视觉伙伴临时产物
+.superpowers/
