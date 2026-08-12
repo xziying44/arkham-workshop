@@ -744,7 +744,16 @@ impl Card {
         };
         for i in 0..subclass.len() {
             let item = &subclass[subclass.len() - i - 1];
-            if let Some(im) = image_manager.get_image(&format!("多职阶-{item}")).cloned() {
+            // assets 多职阶子图标用英文命名（multiclass-guardian 等），中文职阶名需映射
+            let class_en = match item.as_str() {
+                "守护者" => "guardian",
+                "探求者" => "seeker",
+                "流浪者" => "rogue",
+                "潜修者" => "mystic",
+                "生存者" => "survivor",
+                _ => continue, // 未知职阶名，跳过该图标
+            };
+            if let Some(im) = image_manager.get_image(&format!("multiclass-{class_en}")).cloned() {
                 self.paste_image(
                     &im,
                     &[start_ps.0 - i as i64 * 89, start_ps.1],
