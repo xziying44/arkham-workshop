@@ -32,6 +32,11 @@ pub fn create_weakness_back(
     }
     let card_type = s(data, "type").to_string();
     let mut card = Card::new(739, 1049, &card_type, "弱点", false);
+    card.art_version = if common::art_version_suffix(data) == "-1.0" {
+        "1.0".to_string()
+    } else {
+        "2.0".to_string()
+    };
     if !matches!(
         card_type.as_str(),
         "事件卡" | "支援卡" | "技能卡" | "诡计卡" | "敌人卡"
@@ -73,7 +78,12 @@ fn weakness_event(
     if dp.is_some() {
         common::paste_background_image(card, ctx.image_mode, data, dp);
     }
-    let frame_name = format!("{}-{}", s(data, "class"), s(data, "type"));
+    let frame_name = format!(
+        "{}-{}{}",
+        s(data, "class"),
+        s(data, "type"),
+        common::art_version_suffix(data)
+    );
     if let Some(frame) = ctx.image_manager.get_image(&frame_name).cloned() {
         card.paste_image(&frame, &[0, 0], "contain", &[], 0);
     }
@@ -325,17 +335,25 @@ fn weakness_enemy(
     let is_basic = s(data, "weakness_type") == "基础弱点";
     let encounter_art =
         data.get("is_encounter").map(py_truthy).unwrap_or(false) || is_basic;
+    let is_legacy = common::art_version_suffix(data) == "-1.0";
     if encounter_art {
         ui_name.push_str("-遭遇");
     }
+    ui_name.push_str(common::art_version_suffix(data));
     if let Some(frame) = ctx.image_manager.get_image(&ui_name).cloned() {
-        // 官网 2.0 起普通版/遭遇版共用同一张新版敌人弱点图
         card.paste_image(&frame, &[0, 0], "contain", &[], 0);
     }
+    if is_legacy && encounter_art {
+        // 1.0 遭遇版底部是空白圆槽，基础弱点图标仍由代码绘制
+        card.draw_centered_text(
+            ctx.font_manager, ctx.image_manager, (367, 572), "0",
+            "arkham-icons", 50, BLACK, &TextStyle::default(),
+        )?;
+    }
     let label = ctx.font_manager.get_font_text("敌人");
-    // 新版图的“敌人”标签页位置（旧版基础弱点图标已由卡图自带徽标取代）
+    // 旧版标签页 618；新版上移到 594
     card.draw_centered_text(
-        ctx.font_manager, ctx.image_manager, (370, 594), &label,
+        ctx.font_manager, ctx.image_manager, (370, if is_legacy { 618 } else { 594 }), &label,
         "卡牌类型字体", 24, BLACK, &TextStyle::default(),
     )?;
     card.draw_centered_text(
@@ -361,18 +379,18 @@ fn weakness_enemy(
     if has_victory {
         if let Some(victory) = victory_from_json(data.get("victory")) {
             card.draw_victory_points(
-                ctx.font_manager, ctx.image_manager, (380, 486), &victory,
+                ctx.font_manager, ctx.image_manager, (380, if is_legacy { 512 } else { 486 }), &victory,
                 "加粗字体", 28, BLACK,
             )?;
         }
     }
-    // 官网 2.0 敌人的“敌人”菱形徽标上移（顶点约 y=513），正文框底边随之上收
+    // 1.0 旧版正文框 540/510；2.0 徽标上移后 510/484
     let vertices: Vec<(f64, f64)> = if has_victory {
-        let bottom = 484.0;
+        let bottom = if is_legacy { 510.0 } else { 484.0 };
         vec![(90.0, 234.0), (645.0, 234.0), (716.0, 270.0), (716.0, 458.0),
              (538.0, bottom), (190.0, bottom), (20.0, 458.0), (20.0, 270.0)]
     } else {
-        let bottom = 510.0;
+        let bottom = if is_legacy { 540.0 } else { 510.0 };
         vec![(90.0, 234.0), (645.0, 234.0), (716.0, 270.0), (716.0, 458.0),
              (538.0, bottom), (190.0, bottom), (20.0, 458.0), (20.0, 270.0)]
     };
@@ -388,8 +406,8 @@ fn weakness_enemy(
         .and_then(|v| v.as_i64())
         .unwrap_or(0);
     if health > 0 || horror > 0 {
-        // 官网 2.0 版式：伤害/恐惧图标水平排在“敌人”徽标左右两侧
-        card.enemy_icon_horizontal = true;
+        // 1.0 旧版斜向扇形；2.0 水平排在“敌人”徽标左右两侧
+        card.enemy_icon_horizontal = !is_legacy;
         card.set_health_and_horror(ctx.font_manager, ctx.image_manager, health, horror)?;
     }
     super::encounter::draw_enemy_numbers(ctx, card, data)?;

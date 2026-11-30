@@ -60,7 +60,10 @@ pub fn create_player_cards(
         }
         name
     } else {
-        format!("{card_type}-{card_class}")
+        format!(
+            "{card_type}-{card_class}{}",
+            common::art_version_suffix(data)
+        )
     };
     if let Some(frame) = ctx.image_manager.get_image(&frame_name).cloned() {
         // transparent_encounter 的透明洞列表（语料不触发）
@@ -147,7 +150,8 @@ fn setup_skill_content(
     body: &str,
 ) -> Result<()> {
     let name = data.get("name").and_then(|v| v.as_str()).unwrap_or("");
-    // 官网 2.0 技能卡羊皮纸文本框左侧贴边，各职阶统一取 left=22 的直线边界
+    let is_legacy = common::art_version_suffix(data) == "-1.0";
+    // 1.0 保留旧版内缩文本框；2.0 羊皮纸左侧贴边，各职阶统一 left=22
     card.draw_left_text(
         ctx.font_manager,
         ctx.image_manager,
@@ -156,7 +160,7 @@ fn setup_skill_content(
         "标题字体",
         48,
         ColorSpec::Rgb([0, 0, 0]),
-        &TextStyle { max_length: Some(480), ..TextStyle::default() },
+        &TextStyle { max_length: Some(if is_legacy { 580 } else { 480 }), ..TextStyle::default() },
     )?;
     card.draw_centered_text(
         ctx.font_manager,
@@ -169,9 +173,21 @@ fn setup_skill_content(
         &TextStyle { max_length: Some(580), ..TextStyle::default() },
     )?;
     let vertices: Vec<(f64, f64)> = if has_victory(data) {
+        if is_legacy {
+            vec![
+                (75.0, 725.0), (682.0, 725.0), (692.0, 770.0), (704.0, 838.0), (701.0, 914.0),
+                (682.0, 970.0), (77.0, 970.0), (91.0, 920.0), (96.0, 844.0),
+            ]
+        } else {
+            vec![
+                (22.0, 725.0), (682.0, 725.0), (692.0, 770.0), (704.0, 838.0), (701.0, 914.0),
+                (682.0, 970.0), (22.0, 970.0), (22.0, 920.0), (22.0, 844.0),
+            ]
+        }
+    } else if is_legacy {
         vec![
-            (22.0, 725.0), (682.0, 725.0), (692.0, 770.0), (704.0, 838.0), (701.0, 914.0),
-            (682.0, 970.0), (22.0, 970.0), (22.0, 920.0), (22.0, 844.0),
+            (75.0, 725.0), (682.0, 725.0), (692.0, 770.0), (704.0, 838.0), (701.0, 914.0),
+            (679.0, 995.0), (74.0, 995.0), (91.0, 920.0), (96.0, 844.0),
         ]
     } else {
         vec![

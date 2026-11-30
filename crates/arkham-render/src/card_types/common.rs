@@ -9,6 +9,15 @@ use crate::compose;
 use crate::json::py_truthy;
 use crate::resources::{FontManager, PilImage};
 
+/// 官网卡图版本后缀：1.0 使用旧版卡图/版式，缺省 2.0。
+pub fn art_version_suffix(data: &Value) -> &'static str {
+    if data.get("art_version").and_then(|v| v.as_str()) == Some("1.0") {
+        "-1.0"
+    } else {
+        ""
+    }
+}
+
 /// _open_picture 对等：路径或已解码图 → PilImage（失败返回 None，与旧实现吞错一致）
 pub fn open_picture(card_json: &Value, picture: Option<&Picture>) -> Result<Option<PilImage>> {
     let Some(picture) = picture else {

@@ -53,6 +53,8 @@ pub struct Card {
     pub enemy_icon_offset_y: i64,
     /// 伤害/恐惧图标是否水平排在徽标两侧（官网 2.0 版式）
     pub enemy_icon_horizontal: bool,
+    /// 卡图版本：1.0 / 2.0
+    pub art_version: String,
     pub subclass_num: i64,
     /// 最近一次渲染项（前端交互/文字层元数据用）
     pub last_render_list: Vec<CardRenderItem>,
@@ -84,6 +86,7 @@ impl Card {
             slots_index: 0,
             enemy_icon_offset_y: 0,
             enemy_icon_horizontal: false,
+            art_version: "2.0".to_string(),
             subclass_num: 0,
             last_render_list: Vec::new(),
             last_render_images: Vec::new(),
@@ -110,6 +113,7 @@ impl Card {
             slots_index: 0,
             enemy_icon_offset_y: 0,
             enemy_icon_horizontal: false,
+            art_version: "2.0".to_string(),
             subclass_num: 0,
             last_render_list: Vec::new(),
             last_render_images: Vec::new(),
@@ -723,7 +727,11 @@ impl Card {
     pub fn set_basic_weakness_icon(&mut self, image_manager: &mut ImageManager) {
         let (im, ps): (Option<PilImage>, (i64, i64)) = match self.card_type.as_str() {
             "技能卡" => (image_manager.get_image("遭遇组-基础弱点-1").cloned(), (631, 15)),
-            "事件卡" => (image_manager.get_image("遭遇组-基础弱点-1").cloned(), (324, 495)),
+            "事件卡" => (
+                image_manager.get_image("遭遇组-基础弱点-1").cloned(),
+                // 2.0 放右上角与其它玩家卡职阶图标对齐；1.0 保持居中
+                if self.art_version == "1.0" { (324, 495) } else { (631, 15) },
+            ),
             "支援卡" => (image_manager.get_image("遭遇组-基础弱点-1").cloned(), (637, 3)),
             "诡计卡" => (image_manager.get_image("遭遇组-基础弱点-2").cloned(), (311, 490)),
             _ => (None, (0, 0)),
