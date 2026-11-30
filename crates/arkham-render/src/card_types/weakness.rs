@@ -323,21 +323,19 @@ fn weakness_enemy(
     }
     let mut ui_name = format!("{}-{}", s(data, "class"), s(data, "type"));
     let is_basic = s(data, "weakness_type") == "基础弱点";
-    if data.get("is_encounter").map(py_truthy).unwrap_or(false) || is_basic {
+    let encounter_art =
+        data.get("is_encounter").map(py_truthy).unwrap_or(false) || is_basic;
+    if encounter_art {
         ui_name.push_str("-遭遇");
     }
     if let Some(frame) = ctx.image_manager.get_image(&ui_name).cloned() {
+        // 官网 2.0 起普通版/遭遇版共用同一张新版敌人弱点图
         card.paste_image(&frame, &[0, 0], "contain", &[], 0);
     }
-    if is_basic {
-        card.draw_centered_text(
-            ctx.font_manager, ctx.image_manager, (367, 572), "0",
-            "arkham-icons", 50, BLACK, &TextStyle::default(),
-        )?;
-    }
     let label = ctx.font_manager.get_font_text("敌人");
+    // 新版图的“敌人”标签页位置（旧版基础弱点图标已由卡图自带徽标取代）
     card.draw_centered_text(
-        ctx.font_manager, ctx.image_manager, (370, 618), &label,
+        ctx.font_manager, ctx.image_manager, (370, 594), &label,
         "卡牌类型字体", 24, BLACK, &TextStyle::default(),
     )?;
     card.draw_centered_text(
@@ -363,17 +361,20 @@ fn weakness_enemy(
     if has_victory {
         if let Some(victory) = victory_from_json(data.get("victory")) {
             card.draw_victory_points(
-                ctx.font_manager, ctx.image_manager, (380, 512), &victory,
+                ctx.font_manager, ctx.image_manager, (380, 486), &victory,
                 "加粗字体", 28, BLACK,
             )?;
         }
     }
+    // 官网 2.0 敌人的“敌人”菱形徽标上移（顶点约 y=513），正文框底边随之上收
     let vertices: Vec<(f64, f64)> = if has_victory {
+        let bottom = 484.0;
         vec![(90.0, 234.0), (645.0, 234.0), (716.0, 270.0), (716.0, 458.0),
-             (538.0, 510.0), (190.0, 510.0), (20.0, 458.0), (20.0, 270.0)]
+             (538.0, bottom), (190.0, bottom), (20.0, 458.0), (20.0, 270.0)]
     } else {
+        let bottom = 510.0;
         vec![(90.0, 234.0), (645.0, 234.0), (716.0, 270.0), (716.0, 458.0),
-             (538.0, 540.0), (190.0, 540.0), (20.0, 458.0), (20.0, 270.0)]
+             (538.0, bottom), (190.0, bottom), (20.0, 458.0), (20.0, 270.0)]
     };
     let boundary_offset = common::get_text_boundary_offset(data, "body");
     card.draw_text(
@@ -387,6 +388,8 @@ fn weakness_enemy(
         .and_then(|v| v.as_i64())
         .unwrap_or(0);
     if health > 0 || horror > 0 {
+        // 官网 2.0 版式：伤害/恐惧图标水平排在“敌人”徽标左右两侧
+        card.enemy_icon_horizontal = true;
         card.set_health_and_horror(ctx.font_manager, ctx.image_manager, health, horror)?;
     }
     super::encounter::draw_enemy_numbers(ctx, card, data)?;

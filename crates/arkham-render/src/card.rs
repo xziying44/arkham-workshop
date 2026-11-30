@@ -49,6 +49,10 @@ pub struct Card {
     pub is_mirror: bool,
     pub submit_index: i64,
     pub slots_index: i64,
+    /// 敌人卡伤害/恐惧图标的纵向偏移
+    pub enemy_icon_offset_y: i64,
+    /// 伤害/恐惧图标是否水平排在徽标两侧（官网 2.0 版式）
+    pub enemy_icon_horizontal: bool,
     pub subclass_num: i64,
     /// 最近一次渲染项（前端交互/文字层元数据用）
     pub last_render_list: Vec<CardRenderItem>,
@@ -78,6 +82,8 @@ impl Card {
             is_mirror: false,
             submit_index: 0,
             slots_index: 0,
+            enemy_icon_offset_y: 0,
+            enemy_icon_horizontal: false,
             subclass_num: 0,
             last_render_list: Vec::new(),
             last_render_images: Vec::new(),
@@ -102,6 +108,8 @@ impl Card {
             is_mirror: false,
             submit_index: 0,
             slots_index: 0,
+            enemy_icon_offset_y: 0,
+            enemy_icon_horizontal: false,
             subclass_num: 0,
             last_render_list: Vec::new(),
             last_render_images: Vec::new(),
@@ -1053,12 +1061,38 @@ impl Card {
             return Ok(());
         } else if self.card_type == "敌人卡" {
             let curve: [i64; 5] = [15, 6, 0, 4, 12];
+            let icon_offset = self.enemy_icon_offset_y;
+            if self.enemy_icon_horizontal {
+                // 官网 2.0 版式：伤害在徽标左侧、恐惧在右侧。
+                // 坐标直接对齐官方参考图（739×1049），从徽标向外排列。
+                const DAMAGE_POS: [(i64, i64); 5] =
+                    [(270, 523), (224, 519), (178, 515), (132, 511), (90, 499)];
+                const HORROR_POS: [(i64, i64); 5] =
+                    [(430, 527), (476, 523), (522, 519), (568, 515), (610, 500)];
+                if (1..6).contains(&health) {
+                    for i in 0..health {
+                        if let Some(img) = image_manager.get_image("UI-伤害").cloned() {
+                            let (x, y) = DAMAGE_POS[i as usize];
+                            self.paste_image(&img, &[x, y + icon_offset], "contain", &[], 0);
+                        }
+                    }
+                }
+                if (1..6).contains(&horror) {
+                    for i in 0..horror {
+                        if let Some(img) = image_manager.get_image("UI-恐惧").cloned() {
+                            let (x, y) = HORROR_POS[i as usize];
+                            self.paste_image(&img, &[x, y + icon_offset], "contain", &[], 0);
+                        }
+                    }
+                }
+                return Ok(());
+            }
             if (1..6).contains(&health) {
                 for i in 0..health {
                     if let Some(img) = image_manager.get_image("UI-伤害").cloned() {
                         self.paste_image(
                             &img,
-                            &[260 - i * 45, 583 - i * 23 - curve[i as usize]],
+                            &[260 - i * 45, 583 - i * 23 - curve[i as usize] + icon_offset],
                             "contain",
                             &[],
                             0,
@@ -1071,7 +1105,7 @@ impl Card {
                     if let Some(img) = image_manager.get_image("UI-恐惧").cloned() {
                         self.paste_image(
                             &img,
-                            &[440 + i * 45, 583 - i * 23 - curve[i as usize] + 4],
+                            &[440 + i * 45, 583 - i * 23 - curve[i as usize] + 4 + icon_offset],
                             "contain",
                             &[],
                             0,
