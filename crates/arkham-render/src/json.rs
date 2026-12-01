@@ -248,8 +248,15 @@ impl CardAdapter {
             .unwrap_or("")
             .to_string();
         let is_back = card.get("is_back").map(py_truthy).unwrap_or(false);
+        let season2 = |v: &Value| match v.get("art_version") {
+            Some(Value::String(s)) => s == "2.0",
+            Some(Value::Number(n)) => n.as_f64() == Some(2.0),
+            _ => false,
+        };
+        let is_season2 = season2(&card)
+            || card.get("back").map(season2).unwrap_or(false);
         if let Some(Value::String(body)) = card.get("body") {
-            if !body.is_empty() {
+            if !body.is_empty() && !is_season2 {
                 static BRACKET: OnceLock<Regex> = OnceLock::new();
                 let re =
                     BRACKET.get_or_init(|| Regex::new(r"(?s)(?<!\\)\[([^]]+)]").unwrap());

@@ -58,7 +58,7 @@ export function useFileTree() {
         createFile(
           parent,
           name.endsWith('.card') ? name : `${name}.card`,
-          JSON.stringify({ type: cardType, name }, null, 2),
+          JSON.stringify({ type: cardType, name, art_version: '2.0' }, null, 2),
         ),
       ),
     rename: (path: string, newName: string) => run(() => renameItem(path, newName)),
